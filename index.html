@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  汽配展示页 · 中/俄双语 · 单文件 · 双击即开（无 CDN、无联网）
+  ------------------------------------------------------------
+  现在只有 1 个商品（大众 ID.4/6/7 门把手）。要加自己的货：
+    1) 在 PRODUCTS 里复制 {...} 那一段，改 id / cn / ru / price / cat
+    2) 图片：多图放 GAL['你的id']=["data:image/jpeg;base64,..",".."]
+              单图放 IMG['你的id']="data:image/jpeg;base64,.."
+    3) cat 可选 brake|filter|ign|susp|body|engine，分类栏会自动只显示有货的
+    4) 价格：price + cur:'CNY' 或 'USD'；人民币想带美元参考就加 usd:33
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автозапчасти · 汽车配件</title>
+<link rel="preload" as="image" href="imgs/j7x_glass/1.jpg"><link rel="preload" as="image" href="imgs/j001_roof/1.jpg"><link rel="preload" as="image" href="imgs/deepal_s07_bat/1.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c1e7fbad6b2f4ffc819401ee98e26b85"}'></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">AZ</div>
+    <div class="brand">
+      <b id="storeName">Автозапчасти из Китая</b>
+      <span id="storeSub">Доставка в Беларусь · цены в USD</span>
+    </div>
+    <div class="hsearch">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aa3af" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off">
+    </div>
+    <div class="lang">
+      <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="RU / 中文"></button>
+      <div class="langmenu" id="langMenu">
+        <button type="button" data-lang="ru">Русский</button>
+        <button type="button" data-lang="cn">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="notice"><div class="wrap"><i>ⓘ</i><span id="noticeText"></span></div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1 id="heroTitle"></h1>
+    <p id="heroSub"></p>
+    <div class="meta" id="heroMeta"></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer><div class="wrap">
+  <div class="ftxt"><b id="fStore">Автозапчасти из Китая</b><span id="fSep"> · </span><span id="fNote"></span></div>
+  <div id="fRight"></div>
+  <a class="flab" id="fLab" href="#"></a>
+  <div class="fci" id="fCI">
+    <a data-fc="tg" target="_blank" rel="noopener" aria-label="Telegram"><img alt="Telegram" width="22" height="22"></a>
+    <a data-fc="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><img alt="WhatsApp" width="22" height="22"></a>
+    <a data-fc="vb" target="_blank" rel="noopener" aria-label="Viber"><img alt="Viber" width="22" height="22"></a>
+    <a data-fc="ig" target="_blank" rel="noopener" aria-label="Instagram"><img alt="Instagram" width="22" height="22"></a>
+    <a data-fc="ph" class="tel" id="fPH" aria-label="phone"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="bub" x="4" y="3" width="40" height="35" rx="12"/><path class="bub" d="M27.5 34h9l-3.5 11-4-11z"/><path class="hs" d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1l-2.3 2.1z" transform="translate(12 8.5)"/></svg></a>
+  </div>
+  <button class="ftop" id="fTop" type="button" aria-label="回到顶部">↑</button>
+</div></footer>
+
+<!-- 联系渠道选择面板 -->
+<div class="cs" id="cs">
+  <div class="csbox">
+    <div class="cst" id="csTitle"></div>
+    <a class="crow" id="csTG" target="_blank" rel="noopener"><span class="ci"><img src="assets/icons/tg.webp" alt="Telegram" width="30" height="30"></span><b>Telegram</b><em id="csTGnum"></em></a>
+    <a class="crow" id="csWA" target="_blank" rel="noopener"><span class="ci"><img src="assets/icons/wa.webp" alt="WhatsApp" width="30" height="30"></span><b>WhatsApp</b><em id="csWAnum"></em></a>
+    <a class="crow" id="csVB" target="_blank" rel="noopener"><span class="ci"><img src="assets/icons/vb.webp" alt="Viber" width="30" height="30"></span><b>Viber</b><em id="csVBnum"></em></a>
+    <a class="crow" id="csIG" target="_blank" rel="noopener"><span class="ci"><img src="assets/icons/ig.webp" alt="Instagram" width="30" height="30"></span><b>Instagram</b><em id="csIGat"></em></a>
+    <a class="crow" id="csPH" href="#"><span class="ci tel"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="bub" x="4" y="3" width="40" height="35" rx="12"/><path class="bub" d="M27.5 34h9l-3.5 11-4-11z"/><path class="hs" d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1l-2.3 2.1z" transform="translate(12 8.5)"/></svg></span><b id="csPHb"></b><em id="csPHnum"></em></a>
+    <button class="csx" id="csX"></button>
+  </div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="sheet">
+    <button class="x" id="ovx">×</button>
+    <div class="gal">
+      <button class="mnav prev" id="mprev" aria-label="prev">‹</button>
+      <img id="galMain" alt="">
+      <button class="mnav next" id="mnext" aria-label="next">›</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="sbody">
+      <h2 id="ovTitle"></h2>
+      <div class="ovalt" id="ovAlt"></div>
+      <div class="spec" id="ovSpec"></div>
+      <div class="ovfoot">
+        <div class="price" id="ovPrice"></div>
+        <a class="btn" id="ovCta" data-contact target="_blank" rel="noopener"></a>
+      </div>
+      <div class="dnote" id="ovNote"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
