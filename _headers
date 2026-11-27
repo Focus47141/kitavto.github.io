@@ -1,0 +1,18 @@
+# Netlify / Cloudflare Pages 用的缓存规则（放到站点根目录，文件名就叫 _headers）
+# 语法：先写路径，缩进写头。Pages 会自动把 404.html 当作未命中页返回。
+
+/index.html
+  Cache-Control: no-cache
+
+/404.html
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/imgs/*
+  Cache-Control: public, max-age=2592000
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
