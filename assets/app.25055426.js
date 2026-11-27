@@ -1,0 +1,862 @@
+
+/* ================== 1) 这里改配置 ================== */
+const CONFIG = {
+  tg: "https://t.me/haizideyipiantian",   // ← Telegram 用户名链接（客户点开就能聊）
+  contacts: {
+    tgUser: "haizideyipiantian",   // 面板里显示成 @用户名
+    wa:    "https://wa.me/375339180801",
+    viber: "viber://chat?number=%2B375339180801",
+    ig:    "https://instagram.com/huan.auto",
+    phoneText: "+375 33 918-08-01",
+    igText:    "huan.auto"
+  },
+  storeCN: "中国汽配直供",
+  storeRU: "Автозапчасти из Китая",
+  rateCNY: 6.71,        // ← 汇率：1 美元 = 多少人民币。改这一个数字，全站美元参考价跟着变
+  rateBYNtoCNY: 2.2,    // ← 白俄卢布：1 BYN = 多少人民币（≈ 1 USD = 3.05 BYN）。改这一处，全站卢布价跟着变
+};
+/* ================== 2) 商品数据 ================== */
+/* cat: brake|filter|ign|susp|body|engine   price: 美元 */
+/* @@PRODUCTS_START@@ */
+const PRODUCTS = [
+ {
+  "id": "j7x_glass",
+  "img": "j7x_glass",
+  "cat": "glass",
+  "price": 2604,
+  "cur": "CNY",
+  "cn": "极氪 7X 后车门玻璃 原厂",
+  "ru": "Стекло задней левой двери Zeekr 7X (2025), оригинал",
+  "kw": "Зикр Zeekr 7X стекло двери левое заднее боковое 极氪"
+ },
+ {
+  "id": "j001_roof",
+  "img": "j001_roof",
+  "cat": "glass",
+  "price": 1036,
+  "cur": "CNY",
+  "cn": "极氪 001 全景天幕玻璃 固定式天窗 原厂",
+  "ru": "Стекло панорамной крыши (люка) Zeekr 001, оригинал",
+  "kw": "Зикр Zeekr 001 панорама крыша люк стекло 极氪"
+ },
+ {
+  "id": "deepal_s07_bat",
+  "img": "deepal_s07_bat",
+  "cat": "plate",
+  "price": 692,
+  "cur": "CNY",
+  "cn": "深蓝 S07 底盘电池护板 铝镁合金",
+  "ru": "Защита батареи (днище) Deepal S07, алюминиево-магниевый сплав, EREV 200 км",
+  "kw": "Дипал Deepal S07 защита батареи днище броня картер 深蓝"
+ },
+ {
+  "id": "deepal_s07_eng",
+  "img": "deepal_s07_eng",
+  "cat": "plate",
+  "price": 326,
+  "cur": "CNY",
+  "cn": "深蓝 S07 底盘发动机护板 铝镁合金",
+  "ru": "Защита двигателя (днище) Deepal S07, алюминиево-магниевый сплав",
+  "kw": "Дипал Deepal S07 защита двигателя картер броня 深蓝"
+ },
+ {
+  "id": "deepal_s07_mud",
+  "img": "deepal_s07_mud",
+  "cat": "acc",
+  "price": 90,
+  "cur": "CNY",
+  "cn": "深蓝 S07 挡泥板×4",
+  "ru": "Брызговики Deepal S07, комплект 4 шт.",
+  "kw": "Дипал Deepal S07 брызговики подкрылок подкрылки комплект 深蓝"
+ },
+ {
+  "id": "mb_glb_tail_l",
+  "img": "mb_glb_tail_l",
+  "cat": "light",
+  "price": 589,
+  "cur": "CNY",
+  "cn": "奔驰 GLB 2021款 后尾灯 外侧 原厂",
+  "ru": "Фонарь задний левый наружный Mercedes-Benz GLB (2021), оригинал",
+  "kw": "Мерседес Mercedes GLB фонарь задний левый наружный стоп 奔驰"
+ },
+ {
+  "id": "vw_handle",
+  "img": "vw_handle",
+  "cat": "body",
+  "price": 186,
+  "cur": "CNY",
+  "cn": "适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂",
+  "ru": "Ручка двери наружная с заглушкой VW ID.4 C/4X, ID.6 C/6X, ID.7, оригинал",
+  "kw": "Фольксваген ФВ VW ID.4 ID.6 ID.7 ручка двери наружная 大众"
+ },
+ {
+  "id": "a5_led_head",
+  "img": "a5_led_head",
+  "cat": "light",
+  "price": 4185,
+  "cur": "CNY",
+  "cn": "美规奥迪A5 LED前大灯",
+  "ru": "Фара LED (светодиодная) Audi A5, US-версия",
+  "kw": "Ауди Audi A5 фара передняя LED светодиодная 奥迪"
+ },
+ {
+  "id": "a5_sline_bumper",
+  "img": "a5_sline_bumper",
+  "cat": "body",
+  "price": 3023,
+  "cur": "CNY",
+  "cn": "美规奥迪A5 S-line运动版前保险杠总成",
+  "ru": "Бампер передний в сборе Audi A5 S-line, US-версия",
+  "kw": "Ауди Audi A5 бампер передний S-line 奥迪"
+ },
+ {
+  "id": "a5_hood",
+  "img": "a5_hood",
+  "cat": "body",
+  "price": 1705,
+  "cur": "CNY",
+  "cn": "美规奥迪A5 引擎盖 机盖",
+  "ru": "Капот Audi A5, US-версия",
+  "kw": "Ауди Audi A5 капот 奥迪"
+ },
+ {
+  "id": "m9_exhaust_trim",
+  "img": "m9_exhaust_trim",
+  "cat": "acc",
+  "price": 207,
+  "cur": "CNY",
+  "cn": "吉利银河M9 排气口饰条",
+  "ru": "Накладка на выхлопную трубу Geely Galaxy M9 (2025)",
+  "kw": "Джили Geely Galaxy M9 накладка выхлопная труба 吉利"
+ },
+ {
+  "id": "li_r21_wheel",
+  "img": "li_r21_wheel",
+  "cat": "wheel",
+  "price": 1442,
+  "cur": "CNY",
+  "cn": "理想L6 L7 L8 L9 原厂轮毂 21寸 石墨灰",
+  "ru": "Литой диск R21 оригинал, графит (Graphite Grey), Li Auto L6/L7/L8/L9",
+  "kw": "Лисян Ли Авто Lixiang Li Auto L6 L7 L8 L9 литой диск диски R21 колесо 理想"
+ },
+ {
+  "id": "byd_yuan_ws",
+  "img": "byd_yuan_ws",
+  "cat": "glass",
+  "price": 1947,
+  "cur": "CNY",
+  "cn": "比亚迪元PLUS 前挡风玻璃",
+  "ru": "Лобовое стекло (ветровое) BYD Yuan Plus",
+  "kw": "БИД BYD Yuan Plus Атто Atto 3 лобовое стекло ветровое 比亚迪 元"
+ },
+ {
+  "id": "byd_sl06_brake",
+  "img": "byd_sl06_brake",
+  "cat": "brake",
+  "price": 185,
+  "cur": "CNY",
+  "cn": "比亚迪海狮06 EV 刹车片 前轮×2",
+  "ru": "Колодки тормозные передние BYD Sea Lion 06 EV, 2 шт.",
+  "kw": "БИД BYD Sea Lion 06 Си Лайон колодки тормозные передние 比亚迪 海狮"
+ },
+ {
+  "id": "byd_hanl_mud",
+  "img": "byd_hanl_mud",
+  "cat": "acc",
+  "price": 90,
+  "cur": "CNY",
+  "cn": "比亚迪汉L 挡泥板×4",
+  "ru": "Брызговики BYD Han L, комплект 4 шт.",
+  "kw": "БИД BYD Han L Хань брызговики подкрылок подкрылки 比亚迪 汉"
+ },
+ {
+  "id": "geely_hub_cap",
+  "img": "geely_hub_cap",
+  "cat": "acc",
+  "price": 93,
+  "cur": "CNY",
+  "cn": "吉利轮毂中心盖×4",
+  "ru": "Колпачки-заглушки на литые диски Geely, 4 шт.",
+  "kw": "Джили Geely колпачки колпачок заглушки литой диск диски колесо 吉利"
+ },
+ {
+  "id": "byd_hanl_wheel_cover",
+  "img": "byd_hanl_wheel_cover",
+  "cat": "acc",
+  "price": 233,
+  "cur": "CNY",
+  "cn": "比亚迪汉L 轮拱内衬（隔音罩）",
+  "ru": "Подкрылок (локер) колеса BYD Han L",
+  "kw": "БИД BYD Han L Хань подкрылок локер шумоизоляция арки 比亚迪 汉"
+ },
+ {
+  "id": "geely_bolt_cap",
+  "img": "geely_bolt_cap",
+  "cat": "acc",
+  "price": 62,
+  "cur": "CNY",
+  "cn": "吉利原厂螺栓帽×20",
+  "ru": "Колпачки на колёсные болты, оригинал Geely, 20 шт.",
+  "kw": "Джили Geely колпачки колпачок болты гайки секретки 吉利"
+ },
+ {
+  "id": "n7_brake_oe",
+  "img": "n7_brake_oe",
+  "cat": "brake",
+  "price": 577,
+  "cur": "CNY",
+  "cn": "日产N7 刹车片 原厂",
+  "ru": "Колодки тормозные Nissan N7, оригинал",
+  "kw": "Ниссан Nissan N7 колодки тормозные передние 日产"
+ },
+ {
+  "id": "e5_ball_joint",
+  "img": "e5_ball_joint",
+  "cat": "susp",
+  "price": 62,
+  "cur": "CNY",
+  "cn": "吉利银河E5 前悬挂下球头 前平衡杆球头",
+  "ru": "Шаровая опора нижняя и стойка стабилизатора Geely Galaxy E5",
+  "kw": "Джили Geely Galaxy E5 шаровая опора стойка стабилизатора 吉利"
+ },
+ {
+  "id": "bz3x_hub_bearing",
+  "img": "bz3x_hub_bearing",
+  "cat": "wheel",
+  "price": 2223,
+  "cur": "CNY",
+  "cn": "广汽丰田铂智3X 轮毂轴承",
+  "ru": "Ступичный подшипник GAC Toyota bZ3X",
+  "kw": "Тойота Toyota ГАК GAC bZ3X подшипник ступичный ступица 丰田 铂智"
+ },
+ {
+  "id": "n7_console_mat",
+  "img": "n7_console_mat",
+  "cat": "acc",
+  "price": 58,
+  "cur": "CNY",
+  "cn": "日产N7 中控硅胶垫",
+  "ru": "Коврик силиконовый на центральную консоль Nissan N7",
+  "kw": "Ниссан Nissan N7 коврик коврики консоль силиконовый 日产"
+ },
+ {
+  "id": "n7_ws",
+  "img": "n7_ws",
+  "cat": "glass",
+  "price": 2666,
+  "cur": "CNY",
+  "cn": "日产N7 前挡风玻璃",
+  "ru": "Лобовое стекло (ветровое) Nissan N7",
+  "kw": "Ниссан Nissan N7 лобовое стекло ветровое 日产"
+ },
+ {
+  "id": "n7_rear_glass",
+  "img": "n7_rear_glass",
+  "cat": "glass",
+  "price": 1442,
+  "cur": "CNY",
+  "cn": "日产N7 后挡风玻璃",
+  "ru": "Стекло заднее Nissan N7",
+  "kw": "Ниссан Nissan N7 стекло заднее 日产"
+ },
+ {
+  "id": "n7_wheel",
+  "img": "n7_wheel",
+  "cat": "wheel",
+  "price": 1085,
+  "cur": "CNY",
+  "cn": "日产N7 轮毂",
+  "ru": "Литой диск Nissan N7",
+  "kw": "Ниссан Nissan N7 диск диски литой колесо штамп 日产"
+ },
+ {
+  "id": "n7_window_visor",
+  "img": "n7_window_visor",
+  "cat": "acc",
+  "price": 93,
+  "cur": "CNY",
+  "cn": "日产N7 晴雨挡×4",
+  "ru": "Дефлекторы окон (ветровики) Nissan N7, 4 шт.",
+  "kw": "Ниссан Nissan N7 дефлекторы окон ветровики 日产"
+ },
+ {
+  "id": "n7_floor_mat",
+  "img": "n7_floor_mat",
+  "cat": "acc",
+  "price": 165,
+  "cur": "CNY",
+  "cn": "日产N7 前排及后排脚垫",
+  "ru": "Коврики в салон, передние и задние, Nissan N7",
+  "kw": "Ниссан Nissan N7 коврики коврик салон резиновые 日产"
+ },
+ {
+  "id": "n7_seat_guard",
+  "img": "n7_seat_guard",
+  "cat": "acc",
+  "price": 120,
+  "cur": "CNY",
+  "cn": "日产N7 前排座椅背部防踢垫×2",
+  "ru": "Защита спинок передних сидений (накладки) Nissan N7, 2 шт.",
+  "kw": "Ниссан Nissan N7 защита спинки сиденья накладки 日产"
+ },
+ {
+  "id": "n7_trunk_lid",
+  "img": "n7_trunk_lid",
+  "cat": "body",
+  "price": 814,
+  "cur": "CNY",
+  "cn": "日产N7 后备箱盖",
+  "ru": "Крышка багажника Nissan N7",
+  "kw": "Ниссан Nissan N7 крышка багажника 日产"
+ },
+ {
+  "id": "n7_rear_beam",
+  "img": "n7_rear_beam",
+  "cat": "body",
+  "price": 326,
+  "cur": "CNY",
+  "cn": "日产N7 后保险杠加强梁",
+  "ru": "Усилитель заднего бампера (балка) Nissan N7",
+  "kw": "Ниссан Nissan N7 усилитель бампера балка 日产"
+ },
+ {
+  "id": "n7_rear_bumper",
+  "img": "n7_rear_bumper",
+  "cat": "body",
+  "price": 682,
+  "cur": "CNY",
+  "cn": "日产N7 后保险杠总成(包含上体和下体)",
+  "ru": "Бампер задний в сборе Nissan N7 (верхняя и нижняя части)",
+  "kw": "Ниссан Nissan N7 бампер бампера задний в сборе 日产"
+ },
+ {
+  "id": "n7_tow_cover",
+  "img": "n7_tow_cover",
+  "cat": "body",
+  "price": 55,
+  "cur": "CNY",
+  "cn": "日产N7 后保险杠拖车钩盖板",
+  "ru": "Заглушка буксировочного крюка заднего бампера Nissan N7",
+  "kw": "Ниссан Nissan N7 заглушка буксировочного крюка бампер 日产"
+ },
+ {
+  "id": "n7_trunk_hinge",
+  "img": "n7_trunk_hinge",
+  "cat": "body",
+  "price": 279,
+  "cur": "CNY",
+  "cn": "日产N7 后备箱盖铰链",
+  "ru": "Петля крышки багажника Nissan N7 (левая)",
+  "kw": "Ниссан Nissan N7 петля крышки багажника 日产"
+ },
+ {
+  "id": "n7_trunk_seal",
+  "img": "n7_trunk_seal",
+  "cat": "acc",
+  "price": 30,
+  "cur": "CNY",
+  "cn": "日产N7 后备箱盖密封胶条",
+  "ru": "Уплотнитель крышки багажника Nissan N7",
+  "kw": "Ниссан Nissan N7 уплотнитель багажника резинка 日产"
+ },
+ {
+  "id": "n7_tail_outer",
+  "img": "n7_tail_outer",
+  "cat": "light",
+  "price": 1085,
+  "cur": "CNY",
+  "cn": "日产N7 后外侧尾灯",
+  "ru": "Фонарь задний наружный левый Nissan N7",
+  "kw": "Ниссан Nissan N7 фонарь задний левый наружный 日产"
+ },
+ {
+  "id": "n7_bumper_light_l",
+  "img": "n7_bumper_light_l",
+  "cat": "light",
+  "price": 155,
+  "cur": "CNY",
+  "cn": "日产N7 后保险杠左侧灯",
+  "ru": "Фонарь в заднем бампере левый Nissan N7",
+  "kw": "Ниссан Nissan N7 фонарь заднего бампера левый 日产"
+ }
+];
+/* @@PRODUCTS_END@@ */
+
+
+/* ================== 3) 图片（内嵌，改图请替换 data: 串） ================== */
+const IMG = {};   /* 单图商品写这里：IMG.yourId = "data:image/jpeg;base64,..." */
+
+/* 大众门把手 8 图实拍（780px, jpeg q82） */
+/* @@GAL_START@@ */
+const GAL = {"j7x_glass":["imgs/j7x_glass/1.jpg?v=f590410e"],"j001_roof":["imgs/j001_roof/1.jpg?v=d38c4c96","imgs/j001_roof/2.jpg?v=39f8c38b","imgs/j001_roof/3.jpg?v=95b85594","imgs/j001_roof/4.jpg?v=338f8c66"],"deepal_s07_bat":["imgs/deepal_s07_bat/1.jpg?v=3b6a0d3f"],"deepal_s07_eng":["imgs/deepal_s07_eng/1.jpg?v=f7d0c6e8"],"deepal_s07_mud":["imgs/deepal_s07_mud/1.jpg?v=a5e5e074","imgs/deepal_s07_mud/2.jpg?v=39e113bf","imgs/deepal_s07_mud/3.jpg?v=f25678ea","imgs/deepal_s07_mud/4.jpg?v=2b6a16bb"],"mb_glb_tail_l":["imgs/mb_glb_tail_l/1.jpg?v=16a4a066","imgs/mb_glb_tail_l/2.jpg?v=3c8467e8","imgs/mb_glb_tail_l/3.jpg?v=da7e6b02","imgs/mb_glb_tail_l/4.jpg?v=9373129f"],"vw_handle":["imgs/vw_handle/1.jpg?v=5a26ae47","imgs/vw_handle/2.jpg?v=28ebaf1e","imgs/vw_handle/3.jpg?v=2568b494","imgs/vw_handle/4.jpg?v=19c511f4","imgs/vw_handle/5.jpg?v=556966d3"],"a5_led_head":["imgs/a5_led_head/1.jpg?v=6eb4e416"],"a5_sline_bumper":["imgs/a5_sline_bumper/1.jpg?v=f0762a52"],"a5_hood":["imgs/a5_hood/1.jpg?v=fe3773a1"],"m9_exhaust_trim":["imgs/m9_exhaust_trim/1.jpg?v=19c971b4","imgs/m9_exhaust_trim/2.jpg?v=de310d95","imgs/m9_exhaust_trim/3.jpg?v=e81ba6b5","imgs/m9_exhaust_trim/4.jpg?v=c5bcca83","imgs/m9_exhaust_trim/5.jpg?v=dfa17eac","imgs/m9_exhaust_trim/6.jpg?v=2d65c8b7"],"li_r21_wheel":["imgs/li_r21_wheel/1.jpg?v=677bb9c5","imgs/li_r21_wheel/2.jpg?v=e4d95884","imgs/li_r21_wheel/3.jpg?v=6796d9b4"],"byd_yuan_ws":["imgs/byd_yuan_ws/1.jpg?v=d3619105","imgs/byd_yuan_ws/2.jpg?v=0354611d"],"byd_sl06_brake":["imgs/byd_sl06_brake/1.jpg?v=d824d1d4","imgs/byd_sl06_brake/2.jpg?v=19aeea47","imgs/byd_sl06_brake/3.jpg?v=6391d737","imgs/byd_sl06_brake/4.jpg?v=3cdbc2d0","imgs/byd_sl06_brake/5.jpg?v=5f0a5a95"],"byd_hanl_mud":["imgs/byd_hanl_mud/1.jpg?v=124d2fcb","imgs/byd_hanl_mud/2.jpg?v=359a8606","imgs/byd_hanl_mud/3.jpg?v=693973f2","imgs/byd_hanl_mud/4.jpg?v=cd7f3722","imgs/byd_hanl_mud/5.jpg?v=488cadc1"],"geely_hub_cap":["imgs/geely_hub_cap/1.jpg?v=c1f2f16f","imgs/geely_hub_cap/2.jpg?v=d2500f25","imgs/geely_hub_cap/3.jpg?v=d5b27eaa"],"byd_hanl_wheel_cover":["imgs/byd_hanl_wheel_cover/1.jpg?v=a4e33baa","imgs/byd_hanl_wheel_cover/2.jpg?v=872fe974","imgs/byd_hanl_wheel_cover/3.jpg?v=514726de"],"geely_bolt_cap":["imgs/geely_bolt_cap/1.jpg?v=2ff97376"],"n7_brake_oe":["imgs/n7_brake_oe/1.jpg?v=85a1cf5c","imgs/n7_brake_oe/2.jpg?v=3d50336f"],"e5_ball_joint":["imgs/e5_ball_joint/1.jpg?v=10a157b0","imgs/e5_ball_joint/2.jpg?v=7febb228","imgs/e5_ball_joint/3.jpg?v=c118f530"],"bz3x_hub_bearing":["imgs/bz3x_hub_bearing/1.jpg?v=6795fd6c","imgs/bz3x_hub_bearing/2.jpg?v=348d1388","imgs/bz3x_hub_bearing/3.jpg?v=9f818704","imgs/bz3x_hub_bearing/4.jpg?v=eed16cdd","imgs/bz3x_hub_bearing/5.jpg?v=3ea58102","imgs/bz3x_hub_bearing/6.jpg?v=b3f2ee48"],"n7_console_mat":["imgs/n7_console_mat/1.jpg?v=20619622","imgs/n7_console_mat/2.jpg?v=b54c93ef","imgs/n7_console_mat/3.jpg?v=f6af5a7d"],"n7_ws":["imgs/n7_ws/1.jpg?v=185a1aad"],"n7_rear_glass":["imgs/n7_rear_glass/1.jpg?v=efa89712"],"n7_wheel":["imgs/n7_wheel/1.jpg?v=d00d9c5f","imgs/n7_wheel/2.jpg?v=b56d34c7","imgs/n7_wheel/3.jpg?v=40fbcbe3"],"n7_window_visor":["imgs/n7_window_visor/1.jpg?v=1b4ecda0","imgs/n7_window_visor/2.jpg?v=9de51fec","imgs/n7_window_visor/3.jpg?v=df7dfe23"],"n7_floor_mat":["imgs/n7_floor_mat/1.jpg?v=f84e83d1"],"n7_seat_guard":["imgs/n7_seat_guard/1.jpg?v=2eaf74bc"],"n7_trunk_lid":["imgs/n7_trunk_lid/1.jpg?v=9305f269","imgs/n7_trunk_lid/2.jpg?v=345590ce","imgs/n7_trunk_lid/3.jpg?v=61df186b","imgs/n7_trunk_lid/4.jpg?v=fd778fac"],"n7_rear_beam":["imgs/n7_rear_beam/1.jpg?v=94682af0"],"n7_rear_bumper":["imgs/n7_rear_bumper/1.jpg?v=478977ea","imgs/n7_rear_bumper/2.jpg?v=49ee9225","imgs/n7_rear_bumper/3.jpg?v=6ac3f7e0","imgs/n7_rear_bumper/4.jpg?v=904d1420"],"n7_tow_cover":["imgs/n7_tow_cover/1.jpg?v=818b2f50","imgs/n7_tow_cover/2.jpg?v=1f9997bb"],"n7_trunk_hinge":["imgs/n7_trunk_hinge/1.jpg?v=2445f1e3","imgs/n7_trunk_hinge/2.jpg?v=9c14491a","imgs/n7_trunk_hinge/3.jpg?v=0e34c4a1","imgs/n7_trunk_hinge/4.jpg?v=29033c2d","imgs/n7_trunk_hinge/5.jpg?v=80ef2103"],"n7_trunk_seal":["imgs/n7_trunk_seal/1.jpg?v=d1349d8f","imgs/n7_trunk_seal/2.jpg?v=d17fe3cc","imgs/n7_trunk_seal/3.jpg?v=a30fd3fc"],"n7_tail_outer":["imgs/n7_tail_outer/1.jpg?v=152031bc","imgs/n7_tail_outer/2.jpg?v=23523362","imgs/n7_tail_outer/3.jpg?v=64831f9a"],"n7_bumper_light_l":["imgs/n7_bumper_light_l/1.jpg?v=f667d63e","imgs/n7_bumper_light_l/2.jpg?v=8042d138","imgs/n7_bumper_light_l/3.jpg?v=adbfe38c","imgs/n7_bumper_light_l/4.jpg?v=91f687d9"]};
+/* @@GAL_END@@ */
+
+/* ================== 4) 文案 ================== */
+const T = {
+  cn:{
+    store:CONFIG.storeCN, sub:'白俄罗斯 · 现货与期货 · 人民币/美元/卢布三币报价',
+    notice:'实物拍摄。价格与库存以最终确认为准，量大可谈。',
+    h1:'热门汽车配件', h2:'按品类浏览，看中直接询价。支持白俄罗斯全境送货，量大可谈。',
+    meta:['📦 现货 + 预订','🔧 适配多品牌'],
+    search:'搜索配件名称…', all:'全部',
+    cta:'购买', empty:'没有找到相关配件，换个词试试',
+    fnote:'图片为实物拍摄，实际到货以实物为准。',
+    fright:'报价与库存请私信询价',
+    cats:{brake:'制动系',filter:'滤清器',ign:'点火与电气',susp:'悬挂与底盘',body:'车身',light:'灯具',plate:'底盘护板',engine:'发动机',glass:'玻璃',wheel:'轮毂轮胎',acc:'配饰'},
+    dApp:'适用车型', dOe:'零件号参考', dCat:'品类', dDetail:'图文详情',
+    dHint:'点开看实拍图 →', dNote:'图片为实拍，实物以实际到货为准。', ask:'价格面议', dPack:'包装 Packing',
+    settle:'美元价为参考，实际按付款当天汇率结算',
+    contact:'选择联系方式', close:'关闭', fcontact:'联系方式', phone:'电话咨询', fcontactUs:'联系我们', top:'回到顶部',
+  },
+  ru:{
+    store:CONFIG.storeRU, sub:'Доставка в Беларусь · цены в BYN и USD',
+    notice:'Фото реального товара. Цены и наличие уточняйте, скидки на объём.',
+    h1:'Популярные автозапчасти', h2:'Выберите категорию и запросите цену. Доставка по всей Беларуси, скидки на объём.',
+    meta:['📦 Со склада и под заказ','🔧 Для разных марок'],
+    search:'Поиск по названию…', all:'Все',
+    cta:'Купить', empty:'Ничего не найдено, попробуйте другое слово',
+    fnote:'Фото реального товара, комплектация — по факту поставки.',
+    fright:'Цены и наличие — по запросу', phone:'Позвонить',
+    cats:{brake:'Тормозная система',filter:'Фильтры',ign:'Зажигание и электрика',susp:'Подвеска',body:'Кузов',light:'Оптика',plate:'Защита днища',engine:'Двигатель',glass:'Стекло',wheel:'Диски и колёса',acc:'Аксессуары'},
+    dApp:'Применимость', dOe:'Артикул (OE)', dCat:'Категория', dDetail:'Фото товара',
+    dHint:'Фото — нажмите', dNote:'Фото реального товара, комплектация — по факту поставки.', ask:'Цена по запросу', dPack:'Упаковка',
+    settle:'Цена в USD — ориентировочно, окончательный расчёт по курсу на день оплаты',
+    contact:'Как с вами связаться', close:'Закрыть', fcontact:'Контакты', fcontactUs:'Связаться', top:'Наверх',
+  }
+};
+let lang='ru', cat='all', q='';
+
+const $=s=>document.querySelector(s);
+const grid=$('#grid'), chips=$('#chips');
+
+function applyText(){
+  const t=T[lang];
+  document.documentElement.lang = lang==='cn'?'zh-CN':'ru';
+  $('#storeName').textContent=t.store;
+  $('#storeSub').textContent=t.sub;
+  $('#storeName').nextElementSibling.textContent=t.sub;
+  $('#noticeText').textContent = (lang==='cn') ? (t.notice+'　·　'+rateLine()) : '';
+  // 这些免责/汇率说明只在中文界面（自己看）显示，俄文界面不出现
+  const showNotes = (lang==='cn');
+  const nb=document.querySelector('.notice'); if(nb) nb.style.display=showNotes?'':'none';
+  const fn=$('#fNote'); if(fn){ fn.textContent = showNotes ? t.fnote : ''; fn.style.display = showNotes?'':'none'; }
+  const fs=$('#fSep'); if(fs) fs.style.display = showNotes?'':'none';
+  $('#heroTitle').textContent=t.h1;
+  $('#heroSub').textContent=t.h2;
+  $('#heroMeta').innerHTML=t.meta.map(m=>'<span>'+m+'</span>').join('');
+  $('#q').placeholder=t.search;
+  $('#fStore').textContent=t.store;
+  $('#fNote').textContent = showNotes ? t.fnote : '';
+  $('#fRight').innerHTML='<a href="#" class="flink" id="fContact">'+t.fcontact+'</a> · '+t.fright;
+  const fl=$('#fLab'); if(fl) fl.textContent=t.fcontactUs||t.fcontact;
+  const ftb=$('#fTop'); if(ftb) ftb.setAttribute('aria-label',t.top||'回到顶部');
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  const lb=document.getElementById('langBtn'), lt=document.getElementById('langTxt');
+  if(lt) lt.textContent = (lang==='ru'?'RU':'中文');
+  if(lb){ const tip=(lang==='ru'?'Сменить язык':'切换语言');
+    lb.setAttribute('title', tip); lb.setAttribute('aria-label', tip+' / RU / 中文'); }
+  document.title=(lang==='cn'?'汽车配件 · ':'Автозапчасти · ')+t.store;
+}
+
+/* 价格显示：没填 price 就显示“询价” */
+function usdOf(p){
+  if(p.usd!=null) return p.usd;                       // 手填的美元价优先
+  if(p.price==null) return null;
+  if(p.cur==='USD') return p.price;
+  return Math.ceil(p.price/(CONFIG.rateCNY||7));       // 向上取整，报价不显低
+}
+function bynOf(p){
+  const r=CONFIG.rateBYNtoCNY||0;                     // 1 BYN = r 人民币
+  if(!r||p.price==null) return null;
+  const cny = (p.cur==='CNY') ? p.price : p.price*(CONFIG.rateCNY||7);
+  return Math.ceil(cny/r);                            // 人民币 → 白俄卢布，向上取整
+}
+function rateLine(){
+  const c=CONFIG.rateCNY||7, b=CONFIG.rateBYNtoCNY||0;
+  const r='1 USD = '+c+' CNY'+(b?' · 1 BYN = '+b+' CNY':'');
+  return lang==='cn' ? '参考汇率 '+r+'，美元/卢布价均为参考，实际按付款当天汇率结算'
+                     : 'Курс '+r+', цены — ориентировочно, расчёт по курсу на день оплаты';
+}
+/* Telegram 联系链接：带上商品名，客户点开就是“你好，我想问这个配件的价格和货期：XXX” */
+function tgLink(p){
+  const base=CONFIG.tg||'';
+  if(!p || !base) return base;
+  const nm = (lang==='cn'? p.cn : p.ru) || '';
+  const txt = (lang==='cn' ? '你好，我想问这个配件的价格和货期：' : 'Здравствуйте! Интересует наличие и цена: ') + nm;
+  const sep = base.includes('?') ? '&' : '?';
+  return base + sep + 'text=' + encodeURIComponent(txt);
+}
+function waLink(p){
+  const base=(CONFIG.contacts&&CONFIG.contacts.wa)||'';
+  if(!p || !base) return base;
+  const nm = (lang==='cn'? p.cn : p.ru) || '';
+  const txt = (lang==='cn' ? '你好，我想问这个配件的价格和货期：' : 'Здравствуйте! Интересует наличие и цена: ') + nm;
+  return base + (base.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(txt);
+}
+/* 联系渠道面板：四个渠道都在这里，点哪个开哪个 */
+function openContacts(p){
+  const c=CONFIG.contacts||{}, t=T[lang];
+  $('#csTitle').textContent=t.contact;
+  $('#csTG').href=tgLink(p);  $('#csTGnum').textContent=c.tgUser?('@'+c.tgUser):(c.phoneText||'');
+  $('#csWA').href=waLink(p);  $('#csWAnum').textContent=c.phoneText||'';
+  $('#csVB').href=c.viber||'';$('#csVBnum').textContent=c.phoneText||'';
+  $('#csIG').href=c.ig||'';   $('#csIGat').textContent=c.igText?('@'+c.igText):'';
+  $('#csPH').href='tel:'+((c.phone||c.phoneText||'').replace(/[^\d+]/g,''));
+  $('#csPHnum').textContent=c.phoneText||'';
+  $('#csPHb').textContent=t.phone||'电话';
+  $('#csX').textContent=t.close;
+  $('#cs').classList.add('on');
+}
+function closeContacts(){ $('#cs').classList.remove('on'); }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-contact]');
+  if(b){
+    e.preventDefault();
+    const card=b.closest('.card');
+    const p=card?PRODUCTS.find(x=>x.id===card.dataset.id):(ovCur||null);
+    openContacts(p);
+    return;
+  }
+  if(e.target.closest('#fContact')||e.target.closest('#fLab')){ e.preventDefault(); openContacts(null); return; }
+  if(e.target.id==='csX' || e.target.id==='cs') closeContacts();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('#cs').classList.contains('on')) closeContacts();
+});
+function priceHTML(p){
+  if(p.price==null) return `<span class="ask">${T[lang].ask}</span>`;
+  const isCNY=(p.cur==='CNY'), u=usdOf(p), b=bynOf(p);
+  const cny = isCNY ? p.price : Math.round(p.price*(CONFIG.rateCNY||7));
+  let main, refs=[];
+  if(lang==='ru' && b!=null){          // 俄语界面：卢布在前，然后美元（不再显示人民币）
+    main = b+'<em>BYN</em>';
+    if(u!=null) refs.push('$'+u);
+  } else if(isCNY){                    // 中文界面：人民币在前，然后美元，卢布
+    main = '¥'+p.price+'<em>CNY</em>';
+    if(u!=null) refs.push('$'+u);
+    if(b!=null) refs.push(b+' BYN');
+  } else {
+    main = '$'+p.price+'<em>USD</em>';
+    refs.push('¥'+cny);
+    if(b!=null) refs.push(b+' BYN');
+  }
+  return main + (refs.length? '<span class="eq">'+refs.map(r=>'<i>'+r+'</i>').join('')+'</span>' : '');
+}
+
+function renderChips(){
+  const t=T[lang];
+  const keys=['all','body','light','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
+    .filter(k=>k==='all'||PRODUCTS.some(p=>p.cat===k));
+  if(cat!=='all' && !keys.includes(cat)) cat='all';
+  chips.innerHTML=keys.map(k=>{
+    const n=k==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===k).length;
+    return `<button class="chip ${cat===k?'on':''}" data-cat="${k}">${k==='all'?t.all:t.cats[k]}<small>${n}</small></button>`;
+  }).join('');
+}
+
+function render(){
+  const t=T[lang];
+  const qs=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat) &&
+    qs.every(k=>(p.cn+p.ru+(p.kw||'')).toLowerCase().includes(k)));
+  if(!list.length){grid.innerHTML=`<div class="empty">${t.empty}</div>`;return;}
+  grid.classList.toggle('few', list.length<=3);
+  grid.innerHTML=list.map(p=>{
+    const main = lang==='cn'?p.cn:p.ru;
+    const alt  = lang==='cn'?p.ru:'';        // 俄文界面不显示中文标题（老外看不懂）
+    const single = !GAL[p.img] || GAL[p.img].length < 2;
+    const cover = GAL[p.img] ? GAL[p.img][0] : IMG[p.img];
+    return `<article class="card" data-id="${p.id}">
+      <div class="ph"><img data-src="${cover}" alt="${main}" loading="lazy" decoding="async" data-k="0">${single?'':`
+        <button class="nav prev" data-dir="-1" aria-label="prev">‹</button>
+        <button class="nav next" data-dir="1" aria-label="next">›</button>
+        <span class="gnum">1 / ${GAL[p.img].length}</span>
+        <span class="dots">${GAL[p.img].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`}</div>
+      <div class="body">
+        <div class="cat">${t.cats[p.cat]}</div>
+        <div class="name">${main}</div>
+        ${alt?`<div class="alt">${alt}</div>`:''}
+        <div class="foot">
+          <div class="price">${priceHTML(p)}</div>
+          <a class="btn" data-contact href="${tgLink(p)}" target="_blank" rel="noopener">${t.cta}</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  cat=b.dataset.cat; renderChips(); render();
+});
+
+/* ---------- 手机端：左右滑动翻商品图 ---------- */
+let _tx=0,_ty=0,_swiped=false,_multi=false;
+function syncDots(ph,k){
+  const d=ph.querySelector('.dots'); if(!d) return;
+  [...d.children].forEach((x,i)=>x.classList.toggle('on',i===k));
+}
+function _swipeStart(e){
+  if(e.touches.length!==1){ _multi=true; return; }
+  _multi=false;
+  _tx=e.touches[0].clientX; _ty=e.touches[0].clientY; _swiped=false;
+}
+function _swipeEnd(e){
+  if(_multi || zoom>1){ _multi=false; return; }        // 双指缩放/放大状态下不翻图
+  const t=e.changedTouches && e.changedTouches[0]; if(!t) return;
+  const dx=t.clientX-_tx, dy=t.clientY-_ty;
+  if(Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*1.4) return;   // 竖着滑=滚页面，不算翻图
+  _swiped=true;
+  _lastTap=0;                                                    // 避免紧接着的一下点击被当成双击缩放
+  setTimeout(()=>{_swiped=false;},400);                          // 防止滑动结束误触打开详情
+  const dir = dx<0 ? 1 : -1;
+  if($('#ov').classList.contains('on')){ showOvImg(ovIdx+dir); return; }
+  const card=e.target.closest ? e.target.closest('.card') : null;
+  if(!card) return;
+  if(e.target.closest('.foot')) return;        // 在价格/购买按钮上滑不动图
+  const ph=card.querySelector('.ph'); if(!ph) return;
+  const p=PRODUCTS.find(x=>x.id===card.dataset.id); if(!p) return;
+  const imgs=GAL[p.img]; if(!imgs||imgs.length<2) return;
+  const img=ph.querySelector('img');
+  const k=(+img.dataset.k + dir + imgs.length)%imgs.length;
+  img.dataset.k=k; img.src=imgs[k];
+  const g=ph.querySelector('.gnum'); if(g) g.textContent=(k+1)+' / '+imgs.length;
+  syncDots(ph,k);
+}
+grid.addEventListener('touchstart',_swipeStart,{passive:true});
+grid.addEventListener('touchend',_swipeEnd);
+$('#ov').addEventListener('touchstart',_swipeStart,{passive:true});
+$('#ov').addEventListener('touchend',_swipeEnd);
+
+/* ---------- 详情大图：双指缩放 / 双击放大 ---------- */
+let zoom=1, zx=0, zy=0, _pinch0=0, _pinchScale=1, _pan0=null, _lastTap=0;
+function applyZoom(){
+  const img=$('#galMain'); if(!img) return;
+  img.style.transform = (zoom<=1.001) ? '' : `translate(${zx}px,${zy}px) scale(${zoom})`;
+  img.style.touchAction = (zoom>1) ? 'none' : 'pan-y';
+}
+function resetZoom(){
+  zoom=1; zx=0; zy=0;
+  const img=$('#galMain'); if(img){ img.style.transform=''; img.style.touchAction='pan-y'; }
+}
+function clampPan(){
+  const img=$('#galMain'), box=img.closest('.gal'); if(!img||!box) return;
+  const keep=img.style.transform;
+  img.style.transform='';
+  const b=img.getBoundingClientRect(), g=box.getBoundingClientRect();
+  const maxX=Math.max(0,(b.width*zoom-g.width)/2), maxY=Math.max(0,(b.height*zoom-g.height)/2);
+  zx=Math.min(maxX,Math.max(-maxX,zx));
+  zy=Math.min(maxY,Math.max(-maxY,zy));
+  img.style.transform=keep; applyZoom();
+}
+function _dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
+(function(){
+  const gal=document.querySelector('#ov .gal'); if(!gal) return;
+  gal.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){
+      _multi=true; _pinch0=_dist(e.touches); _pinchScale=zoom;
+      $('#galMain').style.touchAction='none';
+      e.preventDefault();
+    }else if(e.touches.length===1){
+      _pan0 = zoom>1 ? {x:e.touches[0].clientX,y:e.touches[0].clientY,zx:zx,zy:zy} : null;
+      const now=Date.now();
+      if(now-_lastTap<300){                       // 双击放大 / 还原
+        if(zoom<=1.001){
+          const r=$('#galMain').getBoundingClientRect();
+          const cx=e.touches[0].clientX-(r.left+r.width/2);
+          const cy=e.touches[0].clientY-(r.top+r.height/2);
+          zoom=2.5; zx=-cx*(zoom-1); zy=-cy*(zoom-1); clampPan();
+        }else{ resetZoom(); }
+        e.preventDefault();
+      }
+      _lastTap=now;
+    }
+  },{passive:false});
+  gal.addEventListener('touchmove',e=>{
+    if(e.touches.length===2 && _pinch0){
+      e.preventDefault();
+      zoom=Math.min(4,Math.max(1,_pinchScale*_dist(e.touches)/_pinch0));
+      clampPan();
+    }else if(e.touches.length===1 && _pan0 && zoom>1){
+      e.preventDefault();
+      zx=_pan0.zx+(e.touches[0].clientX-_pan0.x);
+      zy=_pan0.zy+(e.touches[0].clientY-_pan0.y);
+      clampPan();
+    }
+  },{passive:false});
+  gal.addEventListener('touchend',e=>{
+    if(e.touches.length===0){
+      _pinch0=0; _pan0=null; _multi=false;
+      if(zoom<=1.02) resetZoom();
+    }else if(e.touches.length===1){
+      _pinch0=0;
+      _pan0={x:e.touches[0].clientX, y:e.touches[0].clientY, zx:zx, zy:zy};
+    }
+  });
+})();
+grid.addEventListener('click',e=>{
+  if(_swiped) return;                 // 刚才那一下是滑动翻图，不是点击
+  const nav=e.target.closest('.nav');
+  if(nav){
+    e.preventDefault(); e.stopPropagation();
+    const card=nav.closest('.card');
+    const p=PRODUCTS.find(x=>x.id===card.dataset.id);
+    const imgs=GAL[p.img]; if(!imgs||imgs.length<2) return;
+    const img=card.querySelector('.ph img');
+    let k=(+img.dataset.k + +nav.dataset.dir + imgs.length) % imgs.length;
+    img.dataset.k=k; img.src=imgs[k];
+    card.querySelector('.gnum').textContent=(k+1)+' / '+imgs.length;
+    syncDots(card.querySelector('.ph'),k);
+    return;
+  }
+  if(e.target.closest('a')) return;
+  const c=e.target.closest('.card'); if(!c) return;
+  const p=PRODUCTS.find(x=>x.id===c.dataset.id); if(p) openProduct(p);
+});
+document.querySelector('.lang').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-lang]'); if(!b)return;
+  lang=b.dataset.lang; applyText(); renderChips(); render();
+});
+/* 语言切换：只露一个按钮，点开才看到可选项，避免客户误点后回不去 */
+(function(){
+  const lb=document.getElementById('langBtn'), lm=document.getElementById('langMenu');
+  if(!lb||!lm) return;
+  const close=()=>{ lm.classList.remove('on'); lb.setAttribute('aria-expanded','false'); };
+  lb.addEventListener('click',e=>{
+    e.stopPropagation();
+    const on=lm.classList.toggle('on');
+    lb.setAttribute('aria-expanded', on?'true':'false');
+  });
+  lm.addEventListener('click',e=>{ if(e.target.closest('button[data-lang]')) close(); });
+  document.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+})();
+$('#q').addEventListener('input',e=>{q=e.target.value.trim(); render();});
+
+/* ---------- 商品详情（画廊） ---------- */
+const ov=$('#ov');
+function money(p){ return (p.cur==='CNY'?'¥':'$')+p.price+(p.cur==='CNY'?' CNY':' USD'); }
+let ovImgs=[], ovIdx=0, ovCur=null;
+function showOvImg(i){
+  if(!ovImgs.length) return;
+  resetZoom();
+  ovIdx=(i+ovImgs.length)%ovImgs.length;
+  $('#galMain').src=ovImgs[ovIdx];
+  [...$('#thumbs').children].forEach((x,k)=>x.classList.toggle('on',k===ovIdx));
+}
+function openProduct(p){
+  const t=T[lang];
+  ovCur=p;
+  const main = lang==='cn'?p.cn:p.ru;
+  const alt  = lang==='cn'?p.ru:'';     // 俄文界面不显示中文
+  const imgs = GAL[p.img] || [IMG[p.img]];
+  ovImgs=imgs; ovIdx=0;
+  $('#galMain').src=imgs[0];
+  resetZoom();
+  $('#thumbs').innerHTML=imgs.map((g,i)=>`<button data-i="${i}" class="${i===0?'on':''}"><img src="${g}" alt="" loading="lazy" decoding="async"></button>`).join('');
+  $('#thumbs').style.display=imgs.length>1?'flex':'none';
+  $('#mprev').style.display=$('#mnext').style.display=imgs.length>1?'flex':'none';
+  $('#ovTitle').textContent=main;
+  $('#ovAlt').textContent=alt;
+  $('#ovAlt').style.display=alt?'':'none';
+  const rows=[];
+  rows.push(`<div><span>${t.dCat}</span><b>${t.cats[p.cat]}</b></div>`);
+  if(p.app) rows.push(`<div><span>${t.dApp}</span><b>${p.app}</b></div>`);
+  if(p.oe)  rows.push(`<div><span>${t.dOe}</span><b>${p.oe}</b></div>`);
+  if(p.pack) rows.push(`<div><span>${t.dPack}</span><b>${p.pack}</b></div>`);
+  $('#ovSpec').innerHTML=rows.join('');
+  $('#ovPrice').innerHTML=priceHTML(p);
+  const cta=$('#ovCta'); cta.href=tgLink(p); cta.textContent=t.cta;
+  $('#ovNote').textContent='';
+  $('#ovNote').style.display='none';   // 商品详情里不显示这类说明（中/俄都不显示）
+  ov.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeProduct(){ ov.classList.remove('on'); document.body.style.overflow=''; }
+$('#ovx').addEventListener('click',closeProduct);
+ov.addEventListener('click',e=>{ if(e.target===ov) closeProduct(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ov.classList.contains('on')) closeProduct(); });
+$('#thumbs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  showOvImg(+b.dataset.i);
+});
+$('#mprev').addEventListener('click',()=>showOvImg(ovIdx-1));
+$('#mnext').addEventListener('click',()=>showOvImg(ovIdx+1));
+document.addEventListener('keydown',e=>{
+  if(!ov.classList.contains('on')) return;
+  if(e.key==='ArrowLeft') showOvImg(ovIdx-1);
+  if(e.key==='ArrowRight') showOvImg(ovIdx+1);
+});
+
+/* 默认语言：调试阶段用中文；对外发布时把 cn 改成 ru */
+applyText(); renderChips(); render();
+/* 页脚吸附条：图标复用面板里内嵌的 base64，不重复占体积；顺手量一次高度给 body 留白 */
+function fillFooter(){
+  const c=CONFIG.contacts||{};
+  const ph=$('#csPH'), telHref='tel:'+((c.phone||c.phoneText||'').replace(/[^\d+]/g,''));
+  if(ph&&telHref.length>4) ph.href=telHref;
+  const hrefs={tg:CONFIG.tg||'', wa:c.wa||'', vb:c.viber||'', ig:c.ig||''};
+  const panel={tg:'#csTG', wa:'#csWA', vb:'#csVB', ig:'#csIG'};
+  document.querySelectorAll('.fci a[data-fc]').forEach(a=>{
+    const k=a.dataset.fc;
+    if(k==='ph'){ a.href='tel:'+((c.phone||c.phoneText||'').replace(/[^\d+]/g,'')); return; }
+    if(hrefs[k]) a.href=hrefs[k];
+    const srcImg=document.querySelector(panel[k]+' img');
+    const im=a.querySelector('img');
+    if(srcImg&&im) im.src=srcImg.getAttribute('src');
+  });
+  const f=document.querySelector('footer');
+  if(f) document.documentElement.style.setProperty('--footH',(f.offsetHeight+8)+'px');
+  const hd=document.querySelector('header');
+  if(hd) document.documentElement.style.setProperty('--headH',hd.offsetHeight+'px');
+}
+fillFooter();
+/* 回到顶部：滚过 400px 才出现，点了平滑回顶 */
+(function(){
+  const ft=document.getElementById('fTop');
+  if(!ft) return;
+  const upd=()=>{ ft.classList.toggle('on', window.scrollY>400); };
+  window.addEventListener('scroll',upd,{passive:true});
+  ft.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  upd();
+})();
+window.addEventListener('resize',fillFooter);
+window.addEventListener('load',fillFooter);
+
+/* ---------- 懒加载：进入视口前 400px 才真正下载图片 ---------- */
+(function(){
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var im=e.target, u=im.dataset.src;
+      if(u){ im.src=u; delete im.dataset.src; }
+      io.unobserve(im);
+    });
+  },{rootMargin:'400px 0px'}) : null;
+  var M = 400;                       // 视口外 400px 就开始预取
+  function load(im){ if(im.dataset.src){ im.src=im.dataset.src; delete im.dataset.src; } }
+  function sweep(){                  // 几何兜底：不支持 IO 或 IO 没触发时的保险
+    var vh = window.innerHeight || 800;
+    document.querySelectorAll('.card img[data-src]').forEach(function(im){
+      var r = im.getBoundingClientRect();
+      if(r.top < vh + M && r.bottom > -M) load(im);
+    });
+  }
+  function bind(){
+    document.querySelectorAll('.card img[data-src]').forEach(function(im){
+      if(io){ io.observe(im); } else { load(im); }
+    });
+    sweep();
+  }
+  window.__lazySweep = sweep;
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    (window.requestAnimationFrame || setTimeout)(function(){ sweep(); ticking = false; });
+  }, {passive:true});
+  bind();
+  var g=document.getElementById('grid');
+  if(g && 'MutationObserver' in window) new MutationObserver(bind).observe(g,{childList:true});
+  window.addEventListener('resize',bind);
+})();
