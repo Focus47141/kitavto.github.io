@@ -201,6 +201,10 @@ header{background:#111418;color:#fff;position:sticky;top:0;z-index:50;
 .gnum{position:absolute;right:8px;bottom:8px;background:rgba(17,20,24,.72);color:#fff;
   font-size:10.5px;padding:2px 7px;border-radius:999px;letter-spacing:.2px;z-index:3}
 .card .ph{position:relative}
+/* 新品角标 */
+.badge-new{position:absolute;left:8px;top:8px;z-index:4;pointer-events:none;
+  background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.5px;
+  padding:3px 7px;border-radius:6px;line-height:1.15;box-shadow:0 2px 6px rgba(217,45,32,.35)}
 /* 手机端：可左右滑动的提示小圆点 */
 .dots{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:7px;gap:5px;z-index:3}
 .dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(17,20,24,.25);

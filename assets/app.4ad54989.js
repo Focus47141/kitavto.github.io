@@ -399,7 +399,7 @@ const T = {
     notice:'实物拍摄。价格与库存以最终确认为准，量大可谈。',
     h1:'热门汽车配件', h2:'按品类浏览，看中直接询价。支持白俄罗斯全境送货，量大可谈。',
     meta:['📦 现货 + 预订','🔧 适配多品牌'],
-    search:'搜索配件名称…', all:'全部',
+    search:'搜索配件名称…', all:'全部', newLabel:'NEW',
     cta:'购买', empty:'没有找到相关配件，换个词试试',
     fnote:'图片为实物拍摄，实际到货以实物为准。',
     fright:'报价与库存请私信询价',
@@ -414,7 +414,7 @@ const T = {
     notice:'Фото реального товара. Цены и наличие уточняйте, скидки на объём.',
     h1:'Популярные автозапчасти', h2:'Выберите категорию и запросите цену. Доставка по всей Беларуси, скидки на объём.',
     meta:['📦 Со склада и под заказ','🔧 Для разных марок'],
-    search:'Поиск по названию…', all:'Все',
+    search:'Поиск по названию…', all:'Все', newLabel:'НОВИНКА',
     cta:'Купить', empty:'Ничего не найдено, попробуйте другое слово',
     fnote:'Фото реального товара, комплектация — по факту поставки.',
     fright:'Цены и наличие — по запросу', phone:'Позвонить',
@@ -429,6 +429,10 @@ let lang='ru', cat='all', q='';
 
 const $=s=>document.querySelector(s);
 const grid=$('#grid'), chips=$('#chips');
+
+/* 新品角标：PRODUCTS 已经是新货在前，取最前面 N 个 */
+const NEW_BADGE_N = 6;
+const NEW_IDS = new Set(PRODUCTS.slice(0, NEW_BADGE_N).map(p=>p.id));
 
 /* ---------- 图片预加载：翻图时不再等网络 ---------- */
 const _preloaded=new Set();
@@ -607,7 +611,7 @@ function render(){
     const single = !GAL[p.img] || GAL[p.img].length < 2;
     const cover = ((typeof THUMB!=='undefined' && THUMB[p.img]) ? THUMB[p.img][0] : (GAL[p.img] ? GAL[p.img][0] : IMG[p.img]));
     return `<article class="card" data-id="${p.id}">
-      <div class="ph"><img data-src="${cover}" alt="${main}" loading="lazy" decoding="async" data-k="0">${single?'':`
+      <div class="ph"><img data-src="${cover}" alt="${main}" loading="lazy" decoding="async" data-k="0">${NEW_IDS.has(p.id)?`<span class="badge-new">${t.newLabel}</span>`:''}${single?'':`
         <button class="nav prev" data-dir="-1" aria-label="prev">‹</button>
         <button class="nav next" data-dir="1" aria-label="next">›</button>
         <span class="gnum">1 / ${GAL[p.img].length}</span>
