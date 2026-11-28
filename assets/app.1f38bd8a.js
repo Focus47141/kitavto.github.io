@@ -429,6 +429,41 @@ let lang='ru', cat='all', q='';
 const $=s=>document.querySelector(s);
 const grid=$('#grid'), chips=$('#chips');
 
+/* ---------- 图片预加载：翻图时不再等网络 ---------- */
+const _preloaded=new Set();
+function preloadImg(src){
+  if(!src || _preloaded.has(src)) return;
+  _preloaded.add(src);
+  const im=new Image(); im.decoding='async'; im.src=src;
+}
+function preloadProduct(p, maxN){
+  if(!p) return;
+  const arr=GAL[p.img] || (IMG[p.img]?[IMG[p.img]]:null);
+  if(!arr) return;
+  const n = maxN ? Math.min(arr.length, maxN) : arr.length;
+  for(let i=0;i<n;i++) preloadImg(arr[i]);
+}
+const _cardIO = ('IntersectionObserver' in window) ? new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const card=en.target;
+    const p=PRODUCTS.find(x=>x.id===card.dataset.id);
+    if(p) preloadProduct(p, 2);          // 先备好第 2 张，覆盖“翻一下”的常见操作
+    _cardIO.unobserve(card);
+  });
+},{rootMargin:'250px 0px'}) : null;
+function observeCards(){
+  if(!_cardIO){ PRODUCTS.forEach(p=>preloadProduct(p,2)); return; }
+  _cardIO.disconnect();
+  document.querySelectorAll('.card').forEach(c=>_cardIO.observe(c));
+}
+/* 手指一碰/鼠标一进这张卡，就把它剩下的角度全预载好 */
+function _warmCard(e){
+  const c=e.target && e.target.closest ? e.target.closest('.card') : null;
+  if(!c) return;
+  preloadProduct(PRODUCTS.find(x=>x.id===c.dataset.id));
+}
+
 function applyText(){
   const t=T[lang];
   document.documentElement.lang = lang==='cn'?'zh-CN':'ru';
@@ -584,6 +619,7 @@ function render(){
       </div>
     </article>`;
   }).join('');
+  observeCards();
 }
 
 chips.addEventListener('click',e=>{
@@ -647,6 +683,8 @@ function _swipeEnd(e){
 }
 grid.addEventListener('touchstart',_swipeStart,{passive:true});
 grid.addEventListener('touchend',_swipeEnd);
+grid.addEventListener('pointerenter',_warmCard,true);
+grid.addEventListener('touchstart',_warmCard,{passive:true});
 $('#ov').addEventListener('touchstart',_swipeStart,{passive:true});
 $('#ov').addEventListener('touchend',_swipeEnd);
 
@@ -774,6 +812,7 @@ function openProduct(p){
   const imgs = GAL[p.img] || [IMG[p.img]];
   ovImgs=imgs; ovIdx=0;
   $('#galMain').src=imgs[0];
+  preloadProduct(p);            // 详情图一次性备好，左右翻大图不卡
   resetZoom();
   $('#thumbs').innerHTML=imgs.map((g,i)=>`<button data-i="${i}" class="${i===0?'on':''}"><img src="${g}" alt="" loading="lazy" decoding="async"></button>`).join('');
   $('#thumbs').style.display=imgs.length>1?'flex':'none';
