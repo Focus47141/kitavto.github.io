@@ -431,7 +431,7 @@ const $=s=>document.querySelector(s);
 const grid=$('#grid'), chips=$('#chips');
 
 /* 新品角标：PRODUCTS 已经是新货在前，取最前面 N 个 */
-const NEW_BADGE_N = 6;
+const NEW_BADGE_N = 3;
 const NEW_IDS = new Set(PRODUCTS.slice(0, NEW_BADGE_N).map(p=>p.id));
 
 /* ---------- 图片预加载：翻图时不再等网络 ---------- */
