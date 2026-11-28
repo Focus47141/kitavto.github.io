@@ -100,6 +100,8 @@ header{background:#111418;color:#fff;position:sticky;top:0;z-index:50;
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;
   padding:7px 14px;font-size:13px;cursor:pointer;color:#3f4650;font-family:inherit;white-space:nowrap}
 .chip.on{background:#111418;color:#fff;border-color:#111418}
+.chip.model{border-color:var(--accent);color:var(--accent);font-weight:650}
+.chip.model.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip small{opacity:.55;margin-left:5px;font-size:11px}
 
 /* ---------- grid ---------- */

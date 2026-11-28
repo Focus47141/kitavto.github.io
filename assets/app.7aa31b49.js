@@ -416,7 +416,7 @@ const T = {
     cta:'Купить', empty:'Ничего не найдено, попробуйте другое слово',
     fnote:'Фото реального товара, комплектация — по факту поставки.',
     fright:'Цены и наличие — по запросу', phone:'Позвонить',
-    cats:{brake:'Тормозная система',filter:'Фильтры',ign:'Зажигание и электрика',susp:'Подвеска',body:'Кузов',light:'Оптика',plate:'Защита днища',engine:'Двигатель',glass:'Стекло',wheel:'Диски и колёса',acc:'Аксессуары'},
+    cats:{brake:'Тормозная система',filter:'Фильтры',ign:'Зажигание и электрика',susp:'Подвеска',body:'Кузов',light:'Оптика',plate:'Защита днища',engine:'Двигатель',glass:'Стекло',wheel:'Диски и шины',acc:'Аксессуары'},
     dApp:'Применимость', dOe:'Артикул (OE)', dCat:'Категория', dDetail:'Фото товара',
     dHint:'Фото — нажмите', dNote:'Фото реального товара, комплектация — по факту поставки.', ask:'Цена по запросу', dPack:'Упаковка',
     settle:'Цена в USD — ориентировочно, окончательный расчёт по курсу на день оплаты',
@@ -431,6 +431,11 @@ const grid=$('#grid'), chips=$('#chips');
 /* 新品角标：PRODUCTS 已经是新货在前，取最前面 N 个 */
 const NEW_BADGE_N = 3;
 const NEW_IDS = new Set(PRODUCTS.slice(0, NEW_BADGE_N).map(p=>p.id));
+
+/* 车型专栏：按商品 ID 前缀归集。以后要加新车型专栏，在这里加一行就行 */
+const MODELS = [
+  {key:'m_n7', pre:'n7_', cn:'日产 N7 专区', ru:'Nissan N7'},
+];
 
 /* ---------- 图片预加载：翻图时不再等网络 ---------- */
 const _preloaded=new Set();
@@ -566,6 +571,7 @@ document.addEventListener('keydown',e=>{
 function priceHTML(p){
   if(p.price==null) return `<span class="ask">${T[lang].ask}</span>`;
   const u=usdOf(p), b=bynOf(p);
+  const cny = (p.cur==='CNY') ? p.price : Math.round(p.price*(CONFIG.rateCNY||7));
   let main, refs=[];
   /* 中俄界面统一：卢布为主、美元参考，两个界面看到的报价完全一样 */
   if(b!=null){
@@ -577,25 +583,43 @@ function priceHTML(p){
     main = '¥'+p.price+'<em>CNY</em>';
     if(u!=null) refs.push('$'+u);
   }
+  // 只有中文界面额外挂一个人民币参考，方便自己核算；俄文界面不给客户看
+  if(lang!=='ru' && !(b==null && p.cur!=='USD')) refs.push('¥'+cny);
   return main + (refs.length? '<span class="eq">'+refs.map(r=>'<i>'+r+'</i>').join('')+'</span>' : '');
 }
 
 function renderChips(){
   const t=T[lang];
-  const keys=['all','body','light','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
-    .filter(k=>k==='all'||PRODUCTS.some(p=>p.cat===k));
-  if(cat!=='all' && !keys.includes(cat)) cat='all';
+  const models=MODELS.filter(m=>PRODUCTS.some(p=>p.id.indexOf(m.pre)===0));
+  const catKeys=['body','light','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
+    .filter(k=>PRODUCTS.some(p=>p.cat===k));
+  const keys=['all'].concat(models.map(m=>m.key), catKeys);
+  if(keys.indexOf(cat)<0) cat='all';
   chips.innerHTML=keys.map(k=>{
-    const n=k==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===k).length;
-    return `<button class="chip ${cat===k?'on':''}" data-cat="${k}">${k==='all'?t.all:t.cats[k]}<small>${n}</small></button>`;
+    let label, n, extra='';
+    if(k==='all'){ label=t.all; n=PRODUCTS.length; }
+    else if(k.indexOf('m_')===0){
+      const m=MODELS.find(x=>x.key===k);
+      label=(lang==='cn'?m.cn:m.ru); extra=' model';
+      n=PRODUCTS.filter(p=>p.id.indexOf(m.pre)===0).length;
+    } else { label=t.cats[k]; n=PRODUCTS.filter(p=>p.cat===k).length; }
+    return `<button class="chip${extra} ${cat===k?'on':''}" data-cat="${k}">${label}<small>${n}</small></button>`;
   }).join('');
   setTimeout(function(){ try{ syncFade(); }catch(e){} }, 0);
 }
 
+function inCat(p){
+  if(cat==='all') return true;
+  if(cat.indexOf('m_')===0){
+    const m=MODELS.find(x=>x.key===cat);
+    return m ? p.id.indexOf(m.pre)===0 : false;
+  }
+  return p.cat===cat;
+}
 function render(){
   const t=T[lang];
   const qs=q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat) &&
+  const list=PRODUCTS.filter(p=>inCat(p) &&
     qs.every(k=>(p.cn+p.ru+(p.kw||'')).toLowerCase().includes(k)));
   if(!list.length){grid.innerHTML=`<div class="empty">${t.empty}</div>`;return;}
   grid.classList.toggle('few', list.length<=3);
