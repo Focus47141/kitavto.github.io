@@ -1,3 +1,4 @@
+const THUMB = {"j7x_glass":["imgs/j7x_glass/t1.jpg?v=f590410e"],"j001_roof":["imgs/j001_roof/t1.jpg?v=d38c4c96","imgs/j001_roof/t2.jpg?v=39f8c38b","imgs/j001_roof/t3.jpg?v=95b85594","imgs/j001_roof/t4.jpg?v=338f8c66"],"deepal_s07_bat":["imgs/deepal_s07_bat/t1.jpg?v=3b6a0d3f"],"deepal_s07_eng":["imgs/deepal_s07_eng/t1.jpg?v=f7d0c6e8"],"deepal_s07_mud":["imgs/deepal_s07_mud/t1.jpg?v=a5e5e074","imgs/deepal_s07_mud/t2.jpg?v=39e113bf","imgs/deepal_s07_mud/t3.jpg?v=f25678ea","imgs/deepal_s07_mud/t4.jpg?v=2b6a16bb"],"mb_glb_tail_l":["imgs/mb_glb_tail_l/t1.jpg?v=16a4a066","imgs/mb_glb_tail_l/t2.jpg?v=3c8467e8","imgs/mb_glb_tail_l/t3.jpg?v=da7e6b02","imgs/mb_glb_tail_l/t4.jpg?v=9373129f"],"vw_handle":["imgs/vw_handle/t1.jpg?v=5a26ae47","imgs/vw_handle/t2.jpg?v=28ebaf1e","imgs/vw_handle/t3.jpg?v=2568b494","imgs/vw_handle/t4.jpg?v=19c511f4","imgs/vw_handle/t5.jpg?v=556966d3"],"a5_led_head":["imgs/a5_led_head/t1.jpg?v=6eb4e416"],"a5_sline_bumper":["imgs/a5_sline_bumper/t1.jpg?v=f0762a52"],"a5_hood":["imgs/a5_hood/t1.jpg?v=fe3773a1"],"m9_exhaust_trim":["imgs/m9_exhaust_trim/t1.jpg?v=19c971b4","imgs/m9_exhaust_trim/t2.jpg?v=de310d95","imgs/m9_exhaust_trim/t3.jpg?v=e81ba6b5","imgs/m9_exhaust_trim/t4.jpg?v=c5bcca83","imgs/m9_exhaust_trim/t5.jpg?v=dfa17eac","imgs/m9_exhaust_trim/t6.jpg?v=2d65c8b7"],"li_r21_wheel":["imgs/li_r21_wheel/t1.jpg?v=677bb9c5","imgs/li_r21_wheel/t2.jpg?v=e4d95884","imgs/li_r21_wheel/t3.jpg?v=6796d9b4"],"byd_yuan_ws":["imgs/byd_yuan_ws/t1.jpg?v=d3619105","imgs/byd_yuan_ws/t2.jpg?v=0354611d"],"byd_sl06_brake":["imgs/byd_sl06_brake/t1.jpg?v=d824d1d4","imgs/byd_sl06_brake/t2.jpg?v=19aeea47","imgs/byd_sl06_brake/t3.jpg?v=6391d737","imgs/byd_sl06_brake/t4.jpg?v=3cdbc2d0","imgs/byd_sl06_brake/t5.jpg?v=5f0a5a95"],"byd_hanl_mud":["imgs/byd_hanl_mud/t1.jpg?v=124d2fcb","imgs/byd_hanl_mud/t2.jpg?v=359a8606","imgs/byd_hanl_mud/t3.jpg?v=693973f2","imgs/byd_hanl_mud/t4.jpg?v=cd7f3722","imgs/byd_hanl_mud/t5.jpg?v=488cadc1"],"geely_hub_cap":["imgs/geely_hub_cap/t1.jpg?v=c1f2f16f","imgs/geely_hub_cap/t2.jpg?v=d2500f25","imgs/geely_hub_cap/t3.jpg?v=d5b27eaa"],"byd_hanl_wheel_cover":["imgs/byd_hanl_wheel_cover/t1.jpg?v=a4e33baa","imgs/byd_hanl_wheel_cover/t2.jpg?v=872fe974","imgs/byd_hanl_wheel_cover/t3.jpg?v=514726de"],"geely_bolt_cap":["imgs/geely_bolt_cap/t1.jpg?v=2ff97376"],"n7_brake_oe":["imgs/n7_brake_oe/t1.jpg?v=85a1cf5c","imgs/n7_brake_oe/t2.jpg?v=3d50336f"],"e5_ball_joint":["imgs/e5_ball_joint/t1.jpg?v=10a157b0","imgs/e5_ball_joint/t2.jpg?v=7febb228","imgs/e5_ball_joint/t3.jpg?v=c118f530"],"bz3x_hub_bearing":["imgs/bz3x_hub_bearing/t1.jpg?v=6795fd6c","imgs/bz3x_hub_bearing/t2.jpg?v=348d1388","imgs/bz3x_hub_bearing/t3.jpg?v=9f818704","imgs/bz3x_hub_bearing/t4.jpg?v=eed16cdd","imgs/bz3x_hub_bearing/t5.jpg?v=3ea58102","imgs/bz3x_hub_bearing/t6.jpg?v=b3f2ee48"],"n7_console_mat":["imgs/n7_console_mat/t1.jpg?v=20619622","imgs/n7_console_mat/t2.jpg?v=b54c93ef","imgs/n7_console_mat/t3.jpg?v=f6af5a7d"],"n7_ws":["imgs/n7_ws/t1.jpg?v=185a1aad"],"n7_rear_glass":["imgs/n7_rear_glass/t1.jpg?v=efa89712"],"n7_wheel":["imgs/n7_wheel/t1.jpg?v=d00d9c5f","imgs/n7_wheel/t2.jpg?v=b56d34c7","imgs/n7_wheel/t3.jpg?v=40fbcbe3"],"n7_window_visor":["imgs/n7_window_visor/t1.jpg?v=1b4ecda0","imgs/n7_window_visor/t2.jpg?v=9de51fec","imgs/n7_window_visor/t3.jpg?v=df7dfe23"],"n7_floor_mat":["imgs/n7_floor_mat/t1.jpg?v=f84e83d1"],"n7_seat_guard":["imgs/n7_seat_guard/t1.jpg?v=2eaf74bc"],"n7_trunk_lid":["imgs/n7_trunk_lid/t1.jpg?v=9305f269","imgs/n7_trunk_lid/t2.jpg?v=345590ce","imgs/n7_trunk_lid/t3.jpg?v=61df186b","imgs/n7_trunk_lid/t4.jpg?v=fd778fac"],"n7_rear_beam":["imgs/n7_rear_beam/t1.jpg?v=94682af0"],"n7_rear_bumper":["imgs/n7_rear_bumper/t1.jpg?v=478977ea","imgs/n7_rear_bumper/t2.jpg?v=49ee9225","imgs/n7_rear_bumper/t3.jpg?v=6ac3f7e0","imgs/n7_rear_bumper/t4.jpg?v=904d1420"],"n7_tow_cover":["imgs/n7_tow_cover/t1.jpg?v=818b2f50","imgs/n7_tow_cover/t2.jpg?v=1f9997bb"],"n7_trunk_hinge":["imgs/n7_trunk_hinge/t1.jpg?v=2445f1e3","imgs/n7_trunk_hinge/t2.jpg?v=9c14491a","imgs/n7_trunk_hinge/t3.jpg?v=0e34c4a1","imgs/n7_trunk_hinge/t4.jpg?v=29033c2d","imgs/n7_trunk_hinge/t5.jpg?v=80ef2103"],"n7_trunk_seal":["imgs/n7_trunk_seal/t1.jpg?v=d1349d8f","imgs/n7_trunk_seal/t2.jpg?v=d17fe3cc","imgs/n7_trunk_seal/t3.jpg?v=a30fd3fc"],"n7_tail_outer":["imgs/n7_tail_outer/t1.jpg?v=152031bc","imgs/n7_tail_outer/t2.jpg?v=23523362","imgs/n7_tail_outer/t3.jpg?v=64831f9a"],"n7_bumper_light_l":["imgs/n7_bumper_light_l/t1.jpg?v=f667d63e","imgs/n7_bumper_light_l/t2.jpg?v=8042d138","imgs/n7_bumper_light_l/t3.jpg?v=adbfe38c","imgs/n7_bumper_light_l/t4.jpg?v=91f687d9"]};
 
 /* ================== 1) 这里改配置 ================== */
 const CONFIG = {
@@ -436,13 +437,16 @@ function preloadImg(src){
   _preloaded.add(src);
   const im=new Image(); im.decoding='async'; im.src=src;
 }
-function preloadProduct(p, maxN){
-  if(!p) return;
-  const arr=GAL[p.img] || (IMG[p.img]?[IMG[p.img]]:null);
+/* 卡片用缩略图（THUMB 只有分文件版才有），详情弹层用原图 */
+function thumbArr(p){ return ((typeof THUMB!=='undefined' && THUMB[p.img]) || GAL[p.img] || (IMG[p.img]?[IMG[p.img]]:null)); }
+function fullArr(p){ return (GAL[p.img] || (IMG[p.img]?[IMG[p.img]]:null)); }
+function preloadList(arr, maxN){
   if(!arr) return;
   const n = maxN ? Math.min(arr.length, maxN) : arr.length;
   for(let i=0;i<n;i++) preloadImg(arr[i]);
 }
+function preloadProduct(p, maxN){ if(p) preloadList(thumbArr(p), maxN); }
+function preloadFull(p){ if(p) preloadList(fullArr(p)); }
 const _cardIO = ('IntersectionObserver' in window) ? new IntersectionObserver(es=>{
   es.forEach(en=>{
     if(!en.isIntersecting) return;
@@ -451,7 +455,7 @@ const _cardIO = ('IntersectionObserver' in window) ? new IntersectionObserver(es
     if(p) preloadProduct(p, 2);          // 先备好第 2 张，覆盖“翻一下”的常见操作
     _cardIO.unobserve(card);
   });
-},{rootMargin:'250px 0px'}) : null;
+},{rootMargin:'900px 0px'}) : null;
 function observeCards(){
   if(!_cardIO){ PRODUCTS.forEach(p=>preloadProduct(p,2)); return; }
   _cardIO.disconnect();
@@ -601,7 +605,7 @@ function render(){
     const main = lang==='cn'?p.cn:p.ru;
     const alt  = lang==='cn'?p.ru:'';        // 俄文界面不显示中文标题（老外看不懂）
     const single = !GAL[p.img] || GAL[p.img].length < 2;
-    const cover = GAL[p.img] ? GAL[p.img][0] : IMG[p.img];
+    const cover = ((typeof THUMB!=='undefined' && THUMB[p.img]) ? THUMB[p.img][0] : (GAL[p.img] ? GAL[p.img][0] : IMG[p.img]));
     return `<article class="card" data-id="${p.id}">
       <div class="ph"><img data-src="${cover}" alt="${main}" loading="lazy" decoding="async" data-k="0">${single?'':`
         <button class="nav prev" data-dir="-1" aria-label="prev">‹</button>
@@ -677,7 +681,7 @@ function _swipeEnd(e){
   const imgs=GAL[p.img]; if(!imgs||imgs.length<2) return;
   const img=ph.querySelector('img');
   const k=(+img.dataset.k + dir + imgs.length)%imgs.length;
-  img.dataset.k=k; img.src=imgs[k];
+  img.dataset.k=k; img.src=((typeof THUMB!=='undefined' && THUMB[p.img])||imgs)[k];
   const g=ph.querySelector('.gnum'); if(g) g.textContent=(k+1)+' / '+imgs.length;
   syncDots(ph,k);
 }
@@ -764,7 +768,7 @@ grid.addEventListener('click',e=>{
     const imgs=GAL[p.img]; if(!imgs||imgs.length<2) return;
     const img=card.querySelector('.ph img');
     let k=(+img.dataset.k + +nav.dataset.dir + imgs.length) % imgs.length;
-    img.dataset.k=k; img.src=imgs[k];
+    img.dataset.k=k; img.src=((typeof THUMB!=='undefined' && THUMB[p.img])||imgs)[k];
     card.querySelector('.gnum').textContent=(k+1)+' / '+imgs.length;
     syncDots(card.querySelector('.ph'),k);
     return;
@@ -812,7 +816,7 @@ function openProduct(p){
   const imgs = GAL[p.img] || [IMG[p.img]];
   ovImgs=imgs; ovIdx=0;
   $('#galMain').src=imgs[0];
-  preloadProduct(p);            // 详情图一次性备好，左右翻大图不卡
+  preloadFull(p);               // 详情图一次性备好，左右翻大图不卡
   resetZoom();
   $('#thumbs').innerHTML=imgs.map((g,i)=>`<button data-i="${i}" class="${i===0?'on':''}"><img src="${g}" alt="" loading="lazy" decoding="async"></button>`).join('');
   $('#thumbs').style.display=imgs.length>1?'flex':'none';
@@ -893,8 +897,8 @@ window.addEventListener('load',fillFooter);
       if(u){ im.src=u; delete im.dataset.src; }
       io.unobserve(im);
     });
-  },{rootMargin:'400px 0px'}) : null;
-  var M = 400;                       // 视口外 400px 就开始预取
+  },{rootMargin:'1400px 0px'}) : null;
+  var M = 1400;                      // 视口外 1400px 就开始预取（快速下拉也不至于空白）
   function load(im){ if(im.dataset.src){ im.src=im.dataset.src; delete im.dataset.src; } }
   function sweep(){                  // 几何兜底：不支持 IO 或 IO 没触发时的保险
     var vh = window.innerHeight || 800;
