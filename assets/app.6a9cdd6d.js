@@ -395,17 +395,16 @@ const GAL = {"n7_bumper_light_l":["imgs/n7_bumper_light_l/1.jpg?v=f667d63e","img
 /* ================== 4) 文案 ================== */
 const T = {
   cn:{
-    store:CONFIG.storeCN, sub:'白俄罗斯 · 现货与期货 · 人民币/美元/卢布三币报价',
+    store:CONFIG.storeCN, sub:'白俄罗斯 · 现货与期货 · 卢布与美元报价',
     notice:'实物拍摄。价格与库存以最终确认为准，量大可谈。',
     h1:'热门汽车配件', h2:'按品类浏览，看中直接询价。支持白俄罗斯全境送货，量大可谈。',
-    meta:['📦 现货 + 预订','🔧 适配多品牌'],
     search:'搜索配件名称…', all:'全部', newLabel:'NEW',
     cta:'购买', empty:'没有找到相关配件，换个词试试',
     fnote:'图片为实物拍摄，实际到货以实物为准。',
     fright:'报价与库存请私信询价',
     cats:{brake:'制动系',filter:'滤清器',ign:'点火与电气',susp:'悬挂与底盘',body:'车身',light:'灯具',plate:'底盘护板',engine:'发动机',glass:'玻璃',wheel:'轮毂轮胎',acc:'配饰'},
     dApp:'适用车型', dOe:'零件号参考', dCat:'品类', dDetail:'图文详情',
-    dHint:'点开看实拍图 →', dNote:'图片为实拍，实物以实际到货为准。', ask:'价格面议', dPack:'包装 Packing',
+    dHint:'点开看实拍图 →', dNote:'图片为实拍，实物以实际到货为准。', ask:'价格面议', dPack:'包装',
     settle:'美元价为参考，实际按付款当天汇率结算',
     contact:'选择联系方式', close:'关闭', fcontact:'联系方式', phone:'电话咨询', fcontactUs:'联系我们', top:'回到顶部',
   },
@@ -413,7 +412,6 @@ const T = {
     store:CONFIG.storeRU, sub:'Доставка в Беларусь · цены в BYN и USD',
     notice:'Фото реального товара. Цены и наличие уточняйте, скидки на объём.',
     h1:'Популярные автозапчасти', h2:'Выберите категорию и запросите цену. Доставка по всей Беларуси, скидки на объём.',
-    meta:['📦 Со склада и под заказ','🔧 Для разных марок'],
     search:'Поиск по названию…', all:'Все', newLabel:'НОВИНКА',
     cta:'Купить', empty:'Ничего не найдено, попробуйте другое слово',
     fnote:'Фото реального товара, комплектация — по факту поставки.',
@@ -478,15 +476,14 @@ function applyText(){
   $('#storeName').textContent=t.store;
   $('#storeSub').textContent=t.sub;
   $('#storeName').nextElementSibling.textContent=t.sub;
-  $('#noticeText').textContent = (lang==='cn') ? (t.notice+'　·　'+rateLine()) : '';
+  $('#noticeText').textContent = '';
   // 这些免责/汇率说明只在中文界面（自己看）显示，俄文界面不出现
-  const showNotes = (lang==='cn');
+  const showNotes = false;   // 中俄界面统一：不再显示中文专属的免责条
   const nb=document.querySelector('.notice'); if(nb) nb.style.display=showNotes?'':'none';
   const fn=$('#fNote'); if(fn){ fn.textContent = showNotes ? t.fnote : ''; fn.style.display = showNotes?'':'none'; }
   const fs=$('#fSep'); if(fs) fs.style.display = showNotes?'':'none';
   $('#heroTitle').textContent=t.h1;
   $('#heroSub').textContent=t.h2;
-  $('#heroMeta').innerHTML=t.meta.map(m=>'<span>'+m+'</span>').join('');
   $('#q').placeholder=t.search;
   $('#fStore').textContent=t.store;
   $('#fNote').textContent = showNotes ? t.fnote : '';
@@ -568,20 +565,17 @@ document.addEventListener('keydown',e=>{
 });
 function priceHTML(p){
   if(p.price==null) return `<span class="ask">${T[lang].ask}</span>`;
-  const isCNY=(p.cur==='CNY'), u=usdOf(p), b=bynOf(p);
-  const cny = isCNY ? p.price : Math.round(p.price*(CONFIG.rateCNY||7));
+  const u=usdOf(p), b=bynOf(p);
   let main, refs=[];
-  if(lang==='ru' && b!=null){          // 俄语界面：卢布在前，然后美元（不再显示人民币）
+  /* 中俄界面统一：卢布为主、美元参考，两个界面看到的报价完全一样 */
+  if(b!=null){
     main = b+'<em>BYN</em>';
     if(u!=null) refs.push('$'+u);
-  } else if(isCNY){                    // 中文界面：人民币在前，然后美元，卢布
+  } else if(p.cur==='USD'){
+    main = '$'+p.price+'<em>USD</em>';
+  } else {
     main = '¥'+p.price+'<em>CNY</em>';
     if(u!=null) refs.push('$'+u);
-    if(b!=null) refs.push(b+' BYN');
-  } else {
-    main = '$'+p.price+'<em>USD</em>';
-    refs.push('¥'+cny);
-    if(b!=null) refs.push(b+' BYN');
   }
   return main + (refs.length? '<span class="eq">'+refs.map(r=>'<i>'+r+'</i>').join('')+'</span>' : '');
 }
