@@ -23,11 +23,12 @@ const PRODUCTS = [
  {
   "id": "p37",
   "img": "p37",
-  "cat": "body",
-  "price": 171,
+  "cat": "plate",
+  "price": 233,
   "cur": "CNY",
-  "cn": "",
-  "ru": ""
+  "cn": "日产N7 水箱下护板",
+  "ru": "Защита радиатора Nissan N7",
+  "kw": "日产N7 水箱下护板 Nissan N7"
  },
  {
   "id": "n7_bumper_light_l",
@@ -443,8 +444,15 @@ const NEW_IDS = new Set(PRODUCTS.slice(0, NEW_BADGE_N).map(p=>p.id));
 
 /* 车型专栏：按商品 ID 前缀归集。以后要加新车型专栏，在这里加一行就行 */
 const MODELS = [
-  {key:'m_n7', pre:'n7_', cn:'日产 N7 专区', ru:'Nissan N7'},
+  {key:'m_n7', pre:'n7_', cn:'日产 N7 专区', ru:'Nissan N7',
+   re:/nissan\s*n7|日产\s*n7/i},
 ];
+/* 车型归属：ID 前缀命中，或标题里出现该车型 */
+function inModel(p, m){
+  if(!p || !m) return false;
+  if(m.pre && p.id.indexOf(m.pre)===0) return true;
+  return !!(m.re && m.re.test((p.cn||'')+' '+(p.ru||'')));
+}
 
 /* ---------- 图片预加载：翻图时不再等网络 ---------- */
 const _preloaded=new Set();
@@ -599,7 +607,7 @@ function priceHTML(p){
 
 function renderChips(){
   const t=T[lang];
-  const models=MODELS.filter(m=>PRODUCTS.some(p=>p.id.indexOf(m.pre)===0));
+  const models=MODELS.filter(m=>PRODUCTS.some(p=>inModel(p,m)));
   const catKeys=['body','light','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
     .filter(k=>PRODUCTS.some(p=>p.cat===k));
   const keys=['all'].concat(models.map(m=>m.key), catKeys);
@@ -610,7 +618,7 @@ function renderChips(){
     else if(k.indexOf('m_')===0){
       const m=MODELS.find(x=>x.key===k);
       label=(lang==='cn'?m.cn:m.ru); extra=' model';
-      n=PRODUCTS.filter(p=>p.id.indexOf(m.pre)===0).length;
+      n=PRODUCTS.filter(p=>inModel(p,m)).length;
     } else { label=t.cats[k]; n=PRODUCTS.filter(p=>p.cat===k).length; }
     return `<button class="chip${extra} ${cat===k?'on':''}" data-cat="${k}">${label}<small>${n}</small></button>`;
   }).join('');
@@ -621,7 +629,7 @@ function inCat(p){
   if(cat==='all') return true;
   if(cat.indexOf('m_')===0){
     const m=MODELS.find(x=>x.key===cat);
-    return m ? p.id.indexOf(m.pre)===0 : false;
+    return m ? inModel(p, m) : false;
   }
   return p.cat===cat;
 }
