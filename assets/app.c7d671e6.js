@@ -15,6 +15,7 @@ const CONFIG = {
   storeRU: "Автозапчасти из Китая",
   rateCNY: 6.71,        // ← 汇率：1 美元 = 多少人民币。改这一个数字，全站美元参考价跟着变
   rateBYNtoCNY: 2.2,    // ← 白俄卢布：1 BYN = 多少人民币（≈ 1 USD = 3.05 BYN）。改这一处，全站卢布价跟着变
+  rateDate: "2026-11-29",   // ← 汇率设定的日期（中文界面会显示，方便你判断该不该更新）
 };
 /* ================== 2) 商品数据 ================== */
 /* cat: brake|filter|ign|susp|body|engine   price: 美元 */
@@ -506,6 +507,14 @@ function applyText(){
   const fs=$('#fSep'); if(fs) fs.style.display = showNotes?'':'none';
   $('#heroTitle').textContent=t.h1;
   $('#heroSub').textContent=t.h2;
+  const rn=$('#rateNote');
+  if(rn){
+    if(lang==='cn'){
+      rn.style.display='';
+      rn.textContent='汇率：1 USD = '+CONFIG.rateCNY+' CNY　｜　1 BYN = '+CONFIG.rateBYNtoCNY+' CNY'
+        +(CONFIG.rateDate?'（'+CONFIG.rateDate+' 设定）':'');
+    } else { rn.style.display='none'; rn.textContent=''; }
+  }
   $('#q').placeholder=t.search;
   $('#fStore').textContent=t.store;
   $('#fNote').textContent = showNotes ? t.fnote : '';
