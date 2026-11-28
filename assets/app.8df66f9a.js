@@ -552,6 +552,7 @@ function renderChips(){
     const n=k==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===k).length;
     return `<button class="chip ${cat===k?'on':''}" data-cat="${k}">${k==='all'?t.all:t.cats[k]}<small>${n}</small></button>`;
   }).join('');
+  setTimeout(function(){ try{ syncFade(); }catch(e){} }, 0);
 }
 
 function render(){
@@ -589,6 +590,27 @@ chips.addEventListener('click',e=>{
   const b=e.target.closest('.chip'); if(!b)return;
   cat=b.dataset.cat; renderChips(); render();
 });
+
+/* ---------- 分类栏右侧提示：还有更多，往左滑 ---------- */
+const chipWrap=$('#chipswrap'), chipMore=$('#chipmore');
+function syncFade(){
+  if(!chips||!chipWrap) return;
+  const max=chips.scrollWidth-chips.clientWidth, x=chips.scrollLeft;
+  const hasMore = max>8;
+  chipWrap.classList.toggle('more', hasMore);
+  chipWrap.classList.toggle('scrolled', x>8);
+  chipWrap.classList.toggle('end', hasMore && x>=max-8);
+}
+chips.addEventListener('scroll', syncFade, {passive:true});
+window.addEventListener('resize', syncFade);
+if(window.ResizeObserver){ new ResizeObserver(syncFade).observe(chips); }
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncFade); }
+setTimeout(syncFade, 80);
+setTimeout(syncFade, 400);
+if(chipMore){ chipMore.addEventListener('click', e=>{
+  e.preventDefault(); e.stopPropagation();
+  chips.scrollBy({left: Math.max(150, Math.round(chips.clientWidth*0.6)), behavior:'smooth'});
+}); }
 
 /* ---------- 手机端：左右滑动翻商品图 ---------- */
 let _tx=0,_ty=0,_swiped=false,_multi=false;
