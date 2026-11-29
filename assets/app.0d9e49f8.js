@@ -24,7 +24,7 @@ const PRODUCTS = [
  {
   "id": "charger",
   "img": "charger",
-  "cat": "acc",
+  "cat": "charge",
   "price": 531,
   "cur": "CNY",
   "cn": "欧标充电桩 Type2 - GB/T 32A/7kW 5米 三相",
@@ -503,7 +503,7 @@ const T = {
     cta:'购买', empty:'没有找到相关配件，换个词试试',
     fnote:'图片为实物拍摄，实际到货以实物为准。',
     fright:'报价与库存请私信询价',
-    cats:{brake:'制动系',filter:'滤清器',ign:'点火与电气',susp:'悬挂与底盘',body:'车身',light:'灯具',plate:'底盘护板',engine:'发动机',glass:'玻璃',wheel:'轮毂轮胎',acc:'配饰',display:'显示屏',ac:'空调'},
+    cats:{brake:'制动系',filter:'滤清器',ign:'点火与电气',susp:'悬挂与底盘',body:'车身',light:'灯具',plate:'底盘护板',engine:'发动机',glass:'玻璃',wheel:'轮毂轮胎',acc:'配饰',display:'显示屏',ac:'空调',charge:'充电设备'},
     dApp:'适用车型', dOe:'零件号参考', dCat:'品类', dDetail:'图文详情',
     dHint:'点开看实拍图 →', dNote:'图片为实拍，实物以实际到货为准。', ask:'价格面议', dPack:'包装',
     settle:'美元价为参考，实际按付款当天汇率结算',
@@ -517,7 +517,7 @@ const T = {
     cta:'Купить', empty:'Ничего не найдено, попробуйте другое слово',
     fnote:'Фото реального товара, комплектация — по факту поставки.',
     fright:'Цены и наличие — по запросу', phone:'Позвонить',
-    cats:{brake:'Тормозная система',filter:'Фильтры',ign:'Зажигание и электрика',susp:'Подвеска',body:'Кузов',light:'Оптика',plate:'Защита днища',engine:'Двигатель',glass:'Стекло',wheel:'Диски и шины',acc:'Аксессуары',display:'Дисплеи',ac:'Кондиционер'},
+    cats:{brake:'Тормозная система',filter:'Фильтры',ign:'Зажигание и электрика',susp:'Подвеска',body:'Кузов',light:'Оптика',plate:'Защита днища',engine:'Двигатель',glass:'Стекло',wheel:'Диски и шины',acc:'Аксессуары',display:'Дисплеи',ac:'Кондиционер',charge:'Зарядные устройства'},
     dApp:'Применимость', dOe:'Артикул (OE)', dCat:'Категория', dDetail:'Фото товара',
     dHint:'Фото — нажмите', dNote:'Фото реального товара, комплектация — по факту поставки.', ask:'Цена по запросу', dPack:'Упаковка',
     settle:'Цена в USD — ориентировочно, окончательный расчёт по курсу на день оплаты',
@@ -707,7 +707,7 @@ function priceHTML(p){
 function renderChips(){
   const t=T[lang];
   const models=MODELS.filter(m=>PRODUCTS.some(p=>inModel(p,m)));
-  const catKeys=['body','light','display','ac','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
+  const catKeys=['body','light','display','ac','charge','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
     .filter(k=>PRODUCTS.some(p=>p.cat===k));
   const keys=['all'].concat(models.map(m=>m.key), catKeys);
   if(keys.indexOf(cat)<0) cat='all';
