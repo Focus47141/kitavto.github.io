@@ -105,7 +105,7 @@ const PRODUCTS = [
   "id": "n7_trunk_lid",
   "img": "n7_trunk_lid",
   "cat": "body",
-  "price": 814,
+  "price": 2001,
   "cur": "CNY",
   "cn": "日产N7 后备箱盖",
   "ru": "Крышка багажника Nissan N7",
