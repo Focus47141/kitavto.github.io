@@ -805,9 +805,15 @@ function syncFade(){
   if(!chips||!chipWrap) return;
   const max=chips.scrollWidth-chips.clientWidth, x=chips.scrollLeft;
   const hasMore = max>8;
+  const atEnd = hasMore && x>=max-8;
   chipWrap.classList.toggle('more', hasMore);
   chipWrap.classList.toggle('scrolled', x>8);
-  chipWrap.classList.toggle('end', hasMore && x>=max-8);
+  chipWrap.classList.toggle('end', atEnd);
+  if(chipMore){
+    const ic=chipMore.querySelector('i');
+    if(ic) ic.textContent = atEnd ? '\u2039' : '\u203a';
+    chipMore.setAttribute('aria-label', atEnd ? '回到分类开头' : '更多分类');
+  }
 }
 chips.addEventListener('scroll', syncFade, {passive:true});
 window.addEventListener('resize', syncFade);
@@ -817,7 +823,12 @@ setTimeout(syncFade, 80);
 setTimeout(syncFade, 400);
 if(chipMore){ chipMore.addEventListener('click', e=>{
   e.preventDefault(); e.stopPropagation();
-  chips.scrollBy({left: Math.max(150, Math.round(chips.clientWidth*0.6)), behavior:'smooth'});
+  const max=chips.scrollWidth-chips.clientWidth;
+  if(chipWrap.classList.contains('end') || chips.scrollLeft >= max-12){
+    chips.scrollTo({left:0, behavior:'smooth'});          // 已在最右：回到开头
+  }else{
+    chips.scrollBy({left: Math.max(150, Math.round(chips.clientWidth*0.6)), behavior:'smooth'});
+  }
 }); }
 
 /* ---------- 手机端：左右滑动翻商品图 ---------- */
