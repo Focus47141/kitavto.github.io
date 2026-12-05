@@ -129,6 +129,8 @@ header{background:#111418;color:#fff;position:sticky;top:0;z-index:50;
   .foot .btn{padding:9px 8px;font-size:13.5px}}
 @media(max-width:400px){.body{padding:10px}.name{font-size:14.5px}.price{font-size:15.5px}.price .eq i{font-size:9.5px;padding:1px 5px}}
 
+.grphead{grid-column:1/-1;margin:8px 0 -2px;padding:6px 2px 4px;font-size:15px;font-weight:700;border-bottom:1px solid var(--line);letter-spacing:.3px}
+.grphead:first-child{margin-top:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,25,35,.10)}
