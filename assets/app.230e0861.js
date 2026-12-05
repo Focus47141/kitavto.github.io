@@ -33,39 +33,6 @@ const PRODUCTS = [
   "grp": "轮毂"
  },
  {
-  "id": "n7_wheel_plum",
-  "img": "n7_wheel_plum",
-  "cat": "wheel",
-  "price": 1318,
-  "cur": "CNY",
-  "cn": "日产N7 铝合金轮毂 梅花型",
-  "ru": "Диск колесный (рисунок «цветок») Nissan N7",
-  "kw": "Ниссан 日产N7 铝合金轮毂 梅花型 Диск колесный (рисунок «цветок») Nissan N7",
-  "grp": "轮毂"
- },
- {
-  "id": "n7_wheel",
-  "img": "n7_wheel",
-  "cat": "wheel",
-  "price": 1085,
-  "cur": "CNY",
-  "cn": "日产N7 铝合金轮毂 花键型",
-  "ru": "Литой диск Nissan N7",
-  "kw": "Ниссан 日产N7 铝合金轮毂 花键型 Литой диск Nissan N7",
-  "grp": "轮毂"
- },
- {
-  "id": "li_wheel_oem",
-  "img": "li_wheel_oem",
-  "cat": "wheel",
-  "price": 1442,
-  "cur": "CNY",
-  "cn": "理想L6 L7 L8 L9 原厂轮毂 21寸 石墨灰",
-  "ru": "Литой диск R21 оригинал, графит (Graphite Grey), Li Auto L6/L7/L8/L9",
-  "kw": "Ли 理想L6 L7 L8 L9 原厂轮毂 21寸 石墨灰 Литой диск R21 оригинал, графит (Graphite Grey), Li Auto L6/L7/L8/L9",
-  "grp": "轮毂"
- },
- {
   "id": "n7_rear_bumper_r",
   "img": "n7_rear_bumper_r",
   "cat": "light",
@@ -86,6 +53,83 @@ const PRODUCTS = [
   "ru": "Фонарь в заднем бампере левый Nissan N7, оригинал",
   "kw": "Ниссан 日产N7 后保险杠左侧灯 原厂 Фонарь в заднем бампере левый Nissan N7, оригинал",
   "grp": "车灯"
+ },
+ {
+  "id": "byd_ball_joint_control_arm",
+  "img": "byd_ball_joint_control_arm",
+  "cat": "susp",
+  "price": 93,
+  "cur": "CNY",
+  "cn": "比亚迪元PLUS 下支臂球头 下摆臂球头",
+  "ru": "Шаровая опора нижнего рычага BYD Yuan Plus",
+  "kw": "БИД 比亚迪元PLUS 下支臂球头 下摆臂球头 Шаровая опора нижнего рычага BYD Yuan Plus",
+  "grp": "底盘悬挂"
+ },
+ {
+  "id": "byd_suspension",
+  "img": "byd_suspension",
+  "cat": "susp",
+  "price": 39,
+  "cur": "CNY",
+  "cn": "比亚迪后悬挂液压衬套",
+  "ru": "Гидравлическая втулка задней подвески BYD",
+  "kw": "БИД 比亚迪后悬挂液压衬套 Гидравлическая втулка задней подвески BYD",
+  "grp": "底盘悬挂"
+ },
+ {
+  "id": "byd_ball_joint_suspension_oem",
+  "img": "byd_ball_joint_suspension_oem",
+  "cat": "susp",
+  "price": 62,
+  "cur": "CNY",
+  "cn": "比亚迪元PLUS 前悬挂球头 原厂",
+  "ru": "Шаровая опора передней подвески (оригинал) BYD Yuan Plus",
+  "kw": "БИД 比亚迪元PLUS 前悬挂球头 原厂 Шаровая опора передней подвески (оригинал) BYD Yuan Plus",
+  "grp": "底盘悬挂"
+ },
+ {
+  "id": "byd_battery",
+  "img": "byd_battery",
+  "cat": "ign",
+  "price": 775,
+  "cur": "CNY",
+  "cn": "比亚迪 小电瓶",
+  "ru": "Аккумулятор BYD",
+  "kw": "БИД 比亚迪 小电瓶 Аккумулятор BYD",
+  "grp": "电器空调"
+ },
+ {
+  "id": "yuanplus_sensor_oem",
+  "img": "yuanplus_sensor_oem",
+  "cat": "ign",
+  "price": 83,
+  "cur": "CNY",
+  "cn": "比亚迪元PLUS 胎压传感器 原厂",
+  "ru": "Датчик (оригинал) BYD Yuan Plus",
+  "kw": "БИД 比亚迪元PLUS 胎压传感器 原厂 Датчик (оригинал) BYD Yuan Plus",
+  "grp": "电器空调"
+ },
+ {
+  "id": "byd_washer_pump",
+  "img": "byd_washer_pump",
+  "cat": "acc",
+  "price": 47,
+  "cur": "CNY",
+  "cn": "比亚迪 雨刮器喷水电机",
+  "ru": "Моторчик насоса омывателя BYD",
+  "kw": "БИД 比亚迪 雨刮器喷水电机 Моторчик насоса омывателя BYD",
+  "grp": "电器空调"
+ },
+ {
+  "id": "byd_gear_oil_oem",
+  "img": "byd_gear_oil_oem",
+  "cat": "engine",
+  "price": 62,
+  "cur": "CNY",
+  "cn": "比亚迪原厂 差速器油 齿轮油 减速器油 1L",
+  "ru": "Масло редуктора (оригинал) 1 л BYD",
+  "kw": "БИД 比亚迪原厂 差速器油 齿轮油 减速器油 1L Масло редуктора (оригинал) 1 л BYD",
+  "grp": "油液"
  },
  {
   "id": "bmw_tail_light_tuning_2023",
@@ -143,6 +187,72 @@ const PRODUCTS = [
   "grp": "车灯"
  },
  {
+  "id": "byd_arch_trim",
+  "img": "byd_arch_trim",
+  "cat": "wheel",
+  "price": 188,
+  "cur": "CNY",
+  "cn": "比亚迪海狮05EV 后轮眉总成",
+  "ru": "Накладки на арки BYD Sea Lion 05 EV",
+  "kw": "БИД 比亚迪海狮05EV 后轮眉总成 Накладки на арки BYD Sea Lion 05 EV",
+  "grp": "护板挡泥板"
+ },
+ {
+  "id": "n7_aroma_filter_oem",
+  "img": "n7_aroma_filter_oem",
+  "cat": "acc",
+  "price": 217,
+  "cur": "CNY",
+  "cn": "日产N7 香氛滤芯 原厂(3个装)",
+  "ru": "Сменный фильтр ароматизатора (оригинал), 3 шт. Nissan N7",
+  "kw": "Ниссан 日产N7 香氛滤芯 原厂(3个装) Сменный фильтр ароматизатора (оригинал), 3 шт. Nissan N7",
+  "grp": "香氛"
+ },
+ {
+  "id": "n7_aroma_kit_oem",
+  "img": "n7_aroma_kit_oem",
+  "cat": "acc",
+  "price": 388,
+  "cur": "CNY",
+  "cn": "日产N7 香氛套装 原厂(附赠3个滤芯)",
+  "ru": "Комплект ароматизаторов салона (оригинал), в комплекте 3 фильтра Nissan N7",
+  "kw": "Ниссан 日产N7 香氛套装 原厂(附赠3个滤芯) Комплект ароматизаторов салона (оригинал), в комплекте 3 фильтра Nissan N7",
+  "grp": "香氛"
+ },
+ {
+  "id": "charger",
+  "img": "charger",
+  "cat": "charge",
+  "price": 531,
+  "cur": "CNY",
+  "cn": "欧标充电桩 Type2 - GB/T 32A/7kW 5米 三相",
+  "ru": "Зарядное устройство трёхфазный евростандарт 7 кВт 32A 5 м Type2 GB/T",
+  "kw": "欧标充电桩 Type2 - GB/T 32A/7kW 5米 三相 Зарядное устройство трёхфазный евростандарт 7 кВт 32A 5 м Type2 GB/T",
+  "grp": "电器空调"
+ },
+ {
+  "id": "yaris_ac_compressor",
+  "img": "yaris_ac_compressor",
+  "cat": "ac",
+  "price": 1092,
+  "cur": "CNY",
+  "cn": "丰田雅力士 2010款 空调压缩机",
+  "ru": "Компрессор кондиционера (2010) Toyota Yaris",
+  "kw": "Тойота 丰田雅力士 2010款 空调压缩机 Компрессор кондиционера (2010) Toyota Yaris",
+  "grp": "电器空调"
+ },
+ {
+  "id": "n7_wheel_plum",
+  "img": "n7_wheel_plum",
+  "cat": "wheel",
+  "price": 1318,
+  "cur": "CNY",
+  "cn": "日产N7 铝合金轮毂 梅花型",
+  "ru": "Диск колесный (рисунок «цветок») Nissan N7",
+  "kw": "Ниссан 日产N7 铝合金轮毂 梅花型 Диск колесный (рисунок «цветок») Nissan N7",
+  "grp": "轮毂"
+ },
+ {
   "id": "n7_tail_outer",
   "img": "n7_tail_outer",
   "cat": "light",
@@ -152,83 +262,6 @@ const PRODUCTS = [
   "ru": "Фонарь задний наружный Nissan N7, оригинал",
   "kw": "Ниссан 日产N7 后外侧尾灯 原厂 Фонарь задний наружный Nissan N7, оригинал",
   "grp": "车灯"
- },
- {
-  "id": "a5_led_head",
-  "img": "a5_led_head",
-  "cat": "light",
-  "price": 4185,
-  "cur": "CNY",
-  "cn": "美规奥迪A5 LED前大灯 原厂",
-  "ru": "Фара LED (светодиодная) Audi A5, US-версия, оригинал",
-  "kw": "Ауди 美规奥迪A5 LED前大灯 原厂 Фара LED (светодиодная) Audi A5, US-версия, оригинал",
-  "grp": "车灯"
- },
- {
-  "id": "mb_glb_tail_l",
-  "img": "mb_glb_tail_l",
-  "cat": "light",
-  "price": 589,
-  "cur": "CNY",
-  "cn": "奔驰 GLB 2021款 后尾灯 外侧 原厂",
-  "ru": "Фонарь задний наружный Mercedes-Benz GLB (2021), оригинал",
-  "kw": "Мерседес 奔驰 GLB 2021款 后尾灯 外侧 原厂 Фонарь задний наружный Mercedes-Benz GLB (2021), оригинал",
-  "grp": "车灯"
- },
- {
-  "id": "n7_rear_glass",
-  "img": "n7_rear_glass",
-  "cat": "glass",
-  "price": 1442,
-  "cur": "CNY",
-  "cn": "日产N7 后挡风玻璃",
-  "ru": "Стекло заднее Nissan N7",
-  "kw": "Ниссан 日产N7 后挡风玻璃 Стекло заднее Nissan N7",
-  "grp": "玻璃"
- },
- {
-  "id": "n7_ws",
-  "img": "n7_ws",
-  "cat": "glass",
-  "price": 2666,
-  "cur": "CNY",
-  "cn": "日产N7 前挡风玻璃",
-  "ru": "Лобовое стекло (ветровое) Nissan N7",
-  "kw": "Ниссан 日产N7 前挡风玻璃 Лобовое стекло (ветровое) Nissan N7",
-  "grp": "玻璃"
- },
- {
-  "id": "byd_yuan_ws",
-  "img": "byd_yuan_ws",
-  "cat": "glass",
-  "price": 1947,
-  "cur": "CNY",
-  "cn": "比亚迪元PLUS 前挡风玻璃",
-  "ru": "Лобовое стекло (ветровое) BYD Yuan Plus",
-  "kw": "БИД 比亚迪元PLUS 前挡风玻璃 Лобовое стекло (ветровое) BYD Yuan Plus",
-  "grp": "玻璃"
- },
- {
-  "id": "j001_roof",
-  "img": "j001_roof",
-  "cat": "glass",
-  "price": 1036,
-  "cur": "CNY",
-  "cn": "极氪 001 全景天幕玻璃 固定式天窗 原厂",
-  "ru": "Стекло панорамной крыши (люка) Zeekr 001, оригинал",
-  "kw": "Зикр 极氪 001 全景天幕玻璃 固定式天窗 原厂 Стекло панорамной крыши (люка) Zeekr 001, оригинал",
-  "grp": "玻璃"
- },
- {
-  "id": "j7x_door_glass_oem",
-  "img": "j7x_door_glass_oem",
-  "cat": "glass",
-  "price": 2604,
-  "cur": "CNY",
-  "cn": "极氪 7X 后车门玻璃 原厂",
-  "ru": "Стекло задней двери Zeekr 7X, оригинал",
-  "kw": "Зикр 极氪 7X 后车门玻璃 原厂 Стекло задней двери Zeekr 7X, оригинал",
-  "grp": "玻璃"
  },
  {
   "id": "n7_tow_cover",
@@ -261,17 +294,6 @@ const PRODUCTS = [
   "cn": "日产N7 后保险杠加强梁",
   "ru": "Усилитель заднего бампера (балка) Nissan N7",
   "kw": "Ниссан 日产N7 后保险杠加强梁 Усилитель заднего бампера (балка) Nissan N7",
-  "grp": "保险杠"
- },
- {
-  "id": "a5_sline_bumper",
-  "img": "a5_sline_bumper",
-  "cat": "body",
-  "price": 3023,
-  "cur": "CNY",
-  "cn": "美规奥迪A5 S-line运动版前保险杠总成 原厂",
-  "ru": "Бампер передний в сборе Audi A5 S-line, US-версия, оригинал",
-  "kw": "Ауди 美规奥迪A5 S-line运动版前保险杠总成 原厂 Бампер передний в сборе Audi A5 S-line, US-версия, оригинал",
   "grp": "保险杠"
  },
  {
@@ -308,26 +330,59 @@ const PRODUCTS = [
   "grp": "车身覆盖件"
  },
  {
-  "id": "a5_hood",
-  "img": "a5_hood",
-  "cat": "body",
-  "price": 1705,
+  "id": "n7_radiator_guard",
+  "img": "n7_radiator_guard",
+  "cat": "plate",
+  "price": 233,
   "cur": "CNY",
-  "cn": "美规奥迪A5 引擎盖 机盖 原厂",
-  "ru": "Капот Audi A5, US-версия, оригинал",
-  "kw": "Ауди 美规奥迪A5 引擎盖 机盖 原厂 Капот Audi A5, US-версия, оригинал",
-  "grp": "车身覆盖件"
+  "cn": "日产N7 水箱下护板",
+  "ru": "Защита радиатора Nissan N7",
+  "kw": "Ниссан 日产N7 水箱下护板 Защита радиатора Nissan N7",
+  "grp": "护板挡泥板"
  },
  {
-  "id": "vw_handle",
-  "img": "vw_handle",
-  "cat": "body",
-  "price": 186,
+  "id": "n7_instrument_display_oem",
+  "img": "n7_instrument_display_oem",
+  "cat": "display",
+  "price": 1550,
   "cur": "CNY",
-  "cn": "适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂",
-  "ru": "Ручка двери наружная с заглушкой VW ID.4 C/4X, ID.6 C/6X, ID.7, оригинал",
-  "kw": "Фольксваген 适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂 Ручка двери наружная с заглушкой VW ID.4 C/4X, ID.6 C/6X, ID.7, оригинал",
-  "grp": "车身覆盖件"
+  "cn": "日产N7，N6仪表盘显示屏 原厂",
+  "ru": "Дисплей приборной панели Nissan N7/N6, оригинал",
+  "kw": "Ниссан 日产N7，N6仪表盘显示屏 原厂 Дисплей приборной панели Nissan N7/N6, оригинал",
+  "grp": "电器空调"
+ },
+ {
+  "id": "n7_wheel",
+  "img": "n7_wheel",
+  "cat": "wheel",
+  "price": 1085,
+  "cur": "CNY",
+  "cn": "日产N7 铝合金轮毂 花键型",
+  "ru": "Литой диск Nissan N7",
+  "kw": "Ниссан 日产N7 铝合金轮毂 花键型 Литой диск Nissan N7",
+  "grp": "轮毂"
+ },
+ {
+  "id": "n7_rear_glass",
+  "img": "n7_rear_glass",
+  "cat": "glass",
+  "price": 1442,
+  "cur": "CNY",
+  "cn": "日产N7 后挡风玻璃",
+  "ru": "Стекло заднее Nissan N7",
+  "kw": "Ниссан 日产N7 后挡风玻璃 Стекло заднее Nissan N7",
+  "grp": "玻璃"
+ },
+ {
+  "id": "n7_ws",
+  "img": "n7_ws",
+  "cat": "glass",
+  "price": 2666,
+  "cur": "CNY",
+  "cn": "日产N7 前挡风玻璃",
+  "ru": "Лобовое стекло (ветровое) Nissan N7",
+  "kw": "Ниссан 日产N7 前挡风玻璃 Лобовое стекло (ветровое) Nissan N7",
+  "grp": "玻璃"
  },
  {
   "id": "n7_brake_oe",
@@ -339,50 +394,6 @@ const PRODUCTS = [
   "ru": "Колодки тормозные Nissan N7, оригинал",
   "kw": "Ниссан 日产N7 刹车片 原厂 Колодки тормозные Nissan N7, оригинал",
   "grp": "刹车"
- },
- {
-  "id": "sealion06_brake_pad",
-  "img": "sealion06_brake_pad",
-  "cat": "brake",
-  "price": 185,
-  "cur": "CNY",
-  "cn": "比亚迪海狮06 EV 刹车片 前轮×2",
-  "ru": "Колодки тормозные передние BYD Sea Lion 06 EV, 2 шт.",
-  "kw": "БИД 比亚迪海狮06 EV 刹车片 前轮×2 Колодки тормозные передние BYD Sea Lion 06 EV, 2 шт.",
-  "grp": "刹车"
- },
- {
-  "id": "byd_ball_joint_control_arm",
-  "img": "byd_ball_joint_control_arm",
-  "cat": "susp",
-  "price": 93,
-  "cur": "CNY",
-  "cn": "比亚迪元PLUS 下支臂球头 下摆臂球头",
-  "ru": "Шаровая опора нижнего рычага BYD Yuan Plus",
-  "kw": "БИД 比亚迪元PLUS 下支臂球头 下摆臂球头 Шаровая опора нижнего рычага BYD Yuan Plus",
-  "grp": "底盘悬挂"
- },
- {
-  "id": "byd_suspension",
-  "img": "byd_suspension",
-  "cat": "susp",
-  "price": 39,
-  "cur": "CNY",
-  "cn": "比亚迪后悬挂液压衬套",
-  "ru": "Гидравлическая втулка задней подвески BYD",
-  "kw": "БИД 比亚迪后悬挂液压衬套 Гидравлическая втулка задней подвески BYD",
-  "grp": "底盘悬挂"
- },
- {
-  "id": "byd_ball_joint_suspension_oem",
-  "img": "byd_ball_joint_suspension_oem",
-  "cat": "susp",
-  "price": 62,
-  "cur": "CNY",
-  "cn": "比亚迪元PLUS 前悬挂球头 原厂",
-  "ru": "Шаровая опора передней подвески (оригинал) BYD Yuan Plus",
-  "kw": "БИД 比亚迪元PLUS 前悬挂球头 原厂 Шаровая опора передней подвески (оригинал) BYD Yuan Plus",
-  "grp": "底盘悬挂"
  },
  {
   "id": "bz3x_hub_bearing",
@@ -405,83 +416,6 @@ const PRODUCTS = [
   "ru": "Шаровая опора нижняя и стойка стабилизатора Geely Galaxy E5",
   "kw": "Джили 吉利银河E5 前悬挂下球头 前平衡杆球头 Шаровая опора нижняя и стойка стабилизатора Geely Galaxy E5",
   "grp": "底盘悬挂"
- },
- {
-  "id": "byd_arch_trim",
-  "img": "byd_arch_trim",
-  "cat": "wheel",
-  "price": 188,
-  "cur": "CNY",
-  "cn": "比亚迪海狮05EV 后轮眉总成",
-  "ru": "Накладки на арки BYD Sea Lion 05 EV",
-  "kw": "БИД 比亚迪海狮05EV 后轮眉总成 Накладки на арки BYD Sea Lion 05 EV",
-  "grp": "护板挡泥板"
- },
- {
-  "id": "n7_radiator_guard",
-  "img": "n7_radiator_guard",
-  "cat": "plate",
-  "price": 233,
-  "cur": "CNY",
-  "cn": "日产N7 水箱下护板",
-  "ru": "Защита радиатора Nissan N7",
-  "kw": "Ниссан 日产N7 水箱下护板 Защита радиатора Nissan N7",
-  "grp": "护板挡泥板"
- },
- {
-  "id": "byd_hanl_wheel_cover",
-  "img": "byd_hanl_wheel_cover",
-  "cat": "acc",
-  "price": 233,
-  "cur": "CNY",
-  "cn": "比亚迪汉L 轮拱内衬（隔音罩）",
-  "ru": "Подкрылок (локер) колеса BYD Han L",
-  "kw": "БИД 比亚迪汉L 轮拱内衬（隔音罩） Подкрылок (локер) колеса BYD Han L",
-  "grp": "护板挡泥板"
- },
- {
-  "id": "byd_hanl_mud",
-  "img": "byd_hanl_mud",
-  "cat": "plate",
-  "price": 90,
-  "cur": "CNY",
-  "cn": "比亚迪汉L 挡泥板×4",
-  "ru": "Брызговики BYD Han L, комплект 4 шт.",
-  "kw": "БИД 比亚迪汉L 挡泥板×4 Брызговики BYD Han L, комплект 4 шт.",
-  "grp": "护板挡泥板"
- },
- {
-  "id": "deepal_s07_mud",
-  "img": "deepal_s07_mud",
-  "cat": "plate",
-  "price": 90,
-  "cur": "CNY",
-  "cn": "深蓝 S07 挡泥板×4",
-  "ru": "Брызговики Deepal S07, комплект 4 шт.",
-  "kw": "Дипал 深蓝 S07 挡泥板×4 Брызговики Deepal S07, комплект 4 шт.",
-  "grp": "护板挡泥板"
- },
- {
-  "id": "deepal_s07_eng",
-  "img": "deepal_s07_eng",
-  "cat": "plate",
-  "price": 326,
-  "cur": "CNY",
-  "cn": "深蓝 S07 底盘发动机护板 铝镁合金 原厂",
-  "ru": "Защита двигателя (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
-  "kw": "Дипал 深蓝 S07 底盘发动机护板 铝镁合金 原厂 Защита двигателя (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
-  "grp": "护板挡泥板"
- },
- {
-  "id": "deepal_s07_bat",
-  "img": "deepal_s07_bat",
-  "cat": "plate",
-  "price": 692,
-  "cur": "CNY",
-  "cn": "深蓝 S07 底盘电池护板 铝镁合金 原厂",
-  "ru": "Защита батареи (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
-  "kw": "Дипал 深蓝 S07 底盘电池护板 铝镁合金 原厂 Защита батареи (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
-  "grp": "护板挡泥板"
  },
  {
   "id": "n7_seat_guard",
@@ -517,28 +451,6 @@ const PRODUCTS = [
   "grp": "内饰脚垫"
  },
  {
-  "id": "n7_aroma_filter_oem",
-  "img": "n7_aroma_filter_oem",
-  "cat": "acc",
-  "price": 217,
-  "cur": "CNY",
-  "cn": "日产N7 香氛滤芯 原厂(3个装)",
-  "ru": "Сменный фильтр ароматизатора (оригинал), 3 шт. Nissan N7",
-  "kw": "Ниссан 日产N7 香氛滤芯 原厂(3个装) Сменный фильтр ароматизатора (оригинал), 3 шт. Nissan N7",
-  "grp": "香氛"
- },
- {
-  "id": "n7_aroma_kit_oem",
-  "img": "n7_aroma_kit_oem",
-  "cat": "acc",
-  "price": 388,
-  "cur": "CNY",
-  "cn": "日产N7 香氛套装 原厂(附赠3个滤芯)",
-  "ru": "Комплект ароматизаторов салона (оригинал), в комплекте 3 фильтра Nissan N7",
-  "kw": "Ниссан 日产N7 香氛套装 原厂(附赠3个滤芯) Комплект ароматизаторов салона (оригинал), в комплекте 3 фильтра Nissan N7",
-  "grp": "香氛"
- },
- {
   "id": "n7_window_visor",
   "img": "n7_window_visor",
   "cat": "acc",
@@ -548,6 +460,83 @@ const PRODUCTS = [
   "ru": "Дефлекторы окон (ветровики) Nissan N7, 4 шт.",
   "kw": "Ниссан 日产N7 晴雨挡×4 Дефлекторы окон (ветровики) Nissan N7, 4 шт.",
   "grp": "外观装饰"
+ },
+ {
+  "id": "li_wheel_oem",
+  "img": "li_wheel_oem",
+  "cat": "wheel",
+  "price": 1442,
+  "cur": "CNY",
+  "cn": "理想L6 L7 L8 L9 原厂轮毂 21寸 石墨灰",
+  "ru": "Литой диск R21 оригинал, графит (Graphite Grey), Li Auto L6/L7/L8/L9",
+  "kw": "Ли 理想L6 L7 L8 L9 原厂轮毂 21寸 石墨灰 Литой диск R21 оригинал, графит (Graphite Grey), Li Auto L6/L7/L8/L9",
+  "grp": "轮毂"
+ },
+ {
+  "id": "byd_yuan_ws",
+  "img": "byd_yuan_ws",
+  "cat": "glass",
+  "price": 1947,
+  "cur": "CNY",
+  "cn": "比亚迪元PLUS 前挡风玻璃",
+  "ru": "Лобовое стекло (ветровое) BYD Yuan Plus",
+  "kw": "БИД 比亚迪元PLUS 前挡风玻璃 Лобовое стекло (ветровое) BYD Yuan Plus",
+  "grp": "玻璃"
+ },
+ {
+  "id": "a5_sline_bumper",
+  "img": "a5_sline_bumper",
+  "cat": "body",
+  "price": 3023,
+  "cur": "CNY",
+  "cn": "美规奥迪A5 S-line运动版前保险杠总成 原厂",
+  "ru": "Бампер передний в сборе Audi A5 S-line, US-версия, оригинал",
+  "kw": "Ауди 美规奥迪A5 S-line运动版前保险杠总成 原厂 Бампер передний в сборе Audi A5 S-line, US-версия, оригинал",
+  "grp": "保险杠"
+ },
+ {
+  "id": "a5_hood",
+  "img": "a5_hood",
+  "cat": "body",
+  "price": 1705,
+  "cur": "CNY",
+  "cn": "美规奥迪A5 引擎盖 机盖 原厂",
+  "ru": "Капот Audi A5, US-версия, оригинал",
+  "kw": "Ауди 美规奥迪A5 引擎盖 机盖 原厂 Капот Audi A5, US-версия, оригинал",
+  "grp": "车身覆盖件"
+ },
+ {
+  "id": "sealion06_brake_pad",
+  "img": "sealion06_brake_pad",
+  "cat": "brake",
+  "price": 185,
+  "cur": "CNY",
+  "cn": "比亚迪海狮06 EV 刹车片 前轮×2",
+  "ru": "Колодки тормозные передние BYD Sea Lion 06 EV, 2 шт.",
+  "kw": "БИД 比亚迪海狮06 EV 刹车片 前轮×2 Колодки тормозные передние BYD Sea Lion 06 EV, 2 шт.",
+  "grp": "刹车"
+ },
+ {
+  "id": "byd_hanl_wheel_cover",
+  "img": "byd_hanl_wheel_cover",
+  "cat": "acc",
+  "price": 233,
+  "cur": "CNY",
+  "cn": "比亚迪汉L 轮拱内衬（隔音罩）",
+  "ru": "Подкрылок (локер) колеса BYD Han L",
+  "kw": "БИД 比亚迪汉L 轮拱内衬（隔音罩） Подкрылок (локер) колеса BYD Han L",
+  "grp": "护板挡泥板"
+ },
+ {
+  "id": "byd_hanl_mud",
+  "img": "byd_hanl_mud",
+  "cat": "plate",
+  "price": 90,
+  "cur": "CNY",
+  "cn": "比亚迪汉L 挡泥板×4",
+  "ru": "Брызговики BYD Han L, комплект 4 шт.",
+  "kw": "БИД 比亚迪汉L 挡泥板×4 Брызговики BYD Han L, комплект 4 шт.",
+  "grp": "护板挡泥板"
  },
  {
   "id": "geely_bolt_cap",
@@ -583,81 +572,92 @@ const PRODUCTS = [
   "grp": "外观装饰"
  },
  {
-  "id": "byd_battery",
-  "img": "byd_battery",
-  "cat": "ign",
-  "price": 775,
+  "id": "a5_led_head",
+  "img": "a5_led_head",
+  "cat": "light",
+  "price": 4185,
   "cur": "CNY",
-  "cn": "比亚迪 小电瓶",
-  "ru": "Аккумулятор BYD",
-  "kw": "БИД 比亚迪 小电瓶 Аккумулятор BYD",
-  "grp": "电器空调"
+  "cn": "美规奥迪A5 LED前大灯 原厂",
+  "ru": "Фара LED (светодиодная) Audi A5, US-версия, оригинал",
+  "kw": "Ауди 美规奥迪A5 LED前大灯 原厂 Фара LED (светодиодная) Audi A5, US-версия, оригинал",
+  "grp": "车灯"
  },
  {
-  "id": "yuanplus_sensor_oem",
-  "img": "yuanplus_sensor_oem",
-  "cat": "ign",
-  "price": 83,
+  "id": "mb_glb_tail_l",
+  "img": "mb_glb_tail_l",
+  "cat": "light",
+  "price": 589,
   "cur": "CNY",
-  "cn": "比亚迪元PLUS 胎压传感器 原厂",
-  "ru": "Датчик (оригинал) BYD Yuan Plus",
-  "kw": "БИД 比亚迪元PLUS 胎压传感器 原厂 Датчик (оригинал) BYD Yuan Plus",
-  "grp": "电器空调"
+  "cn": "奔驰 GLB 2021款 后尾灯 外侧 原厂",
+  "ru": "Фонарь задний наружный Mercedes-Benz GLB (2021), оригинал",
+  "kw": "Мерседес 奔驰 GLB 2021款 后尾灯 外侧 原厂 Фонарь задний наружный Mercedes-Benz GLB (2021), оригинал",
+  "grp": "车灯"
  },
  {
-  "id": "byd_washer_pump",
-  "img": "byd_washer_pump",
-  "cat": "acc",
-  "price": 47,
+  "id": "j001_roof",
+  "img": "j001_roof",
+  "cat": "glass",
+  "price": 1036,
   "cur": "CNY",
-  "cn": "比亚迪 雨刮器喷水电机",
-  "ru": "Моторчик насоса омывателя BYD",
-  "kw": "БИД 比亚迪 雨刮器喷水电机 Моторчик насоса омывателя BYD",
-  "grp": "电器空调"
+  "cn": "极氪 001 全景天幕玻璃 固定式天窗 原厂",
+  "ru": "Стекло панорамной крыши (люка) Zeekr 001, оригинал",
+  "kw": "Зикр 极氪 001 全景天幕玻璃 固定式天窗 原厂 Стекло панорамной крыши (люка) Zeekr 001, оригинал",
+  "grp": "玻璃"
  },
  {
-  "id": "charger",
-  "img": "charger",
-  "cat": "charge",
-  "price": 531,
+  "id": "j7x_door_glass_oem",
+  "img": "j7x_door_glass_oem",
+  "cat": "glass",
+  "price": 2604,
   "cur": "CNY",
-  "cn": "欧标充电桩 Type2 - GB/T 32A/7kW 5米 三相",
-  "ru": "Зарядное устройство трёхфазный евростандарт 7 кВт 32A 5 м Type2 GB/T",
-  "kw": "欧标充电桩 Type2 - GB/T 32A/7kW 5米 三相 Зарядное устройство трёхфазный евростандарт 7 кВт 32A 5 м Type2 GB/T",
-  "grp": "电器空调"
+  "cn": "极氪 7X 后车门玻璃 原厂",
+  "ru": "Стекло задней двери Zeekr 7X, оригинал",
+  "kw": "Зикр 极氪 7X 后车门玻璃 原厂 Стекло задней двери Zeekr 7X, оригинал",
+  "grp": "玻璃"
  },
  {
-  "id": "yaris_ac_compressor",
-  "img": "yaris_ac_compressor",
-  "cat": "ac",
-  "price": 1092,
+  "id": "vw_handle",
+  "img": "vw_handle",
+  "cat": "body",
+  "price": 186,
   "cur": "CNY",
-  "cn": "丰田雅力士 2010款 空调压缩机",
-  "ru": "Компрессор кондиционера (2010) Toyota Yaris",
-  "kw": "Тойота 丰田雅力士 2010款 空调压缩机 Компрессор кондиционера (2010) Toyota Yaris",
-  "grp": "电器空调"
+  "cn": "适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂",
+  "ru": "Ручка двери наружная с заглушкой VW ID.4 C/4X, ID.6 C/6X, ID.7, оригинал",
+  "kw": "Фольксваген 适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂 Ручка двери наружная с заглушкой VW ID.4 C/4X, ID.6 C/6X, ID.7, оригинал",
+  "grp": "车身覆盖件"
  },
  {
-  "id": "n7_instrument_display_oem",
-  "img": "n7_instrument_display_oem",
-  "cat": "display",
-  "price": 1550,
+  "id": "deepal_s07_mud",
+  "img": "deepal_s07_mud",
+  "cat": "plate",
+  "price": 90,
   "cur": "CNY",
-  "cn": "日产N7，N6仪表盘显示屏 原厂",
-  "ru": "Дисплей приборной панели Nissan N7/N6, оригинал",
-  "kw": "Ниссан 日产N7，N6仪表盘显示屏 原厂 Дисплей приборной панели Nissan N7/N6, оригинал",
-  "grp": "电器空调"
+  "cn": "深蓝 S07 挡泥板×4",
+  "ru": "Брызговики Deepal S07, комплект 4 шт.",
+  "kw": "Дипал 深蓝 S07 挡泥板×4 Брызговики Deepal S07, комплект 4 шт.",
+  "grp": "护板挡泥板"
  },
  {
-  "id": "byd_gear_oil_oem",
-  "img": "byd_gear_oil_oem",
-  "cat": "engine",
-  "price": 62,
+  "id": "deepal_s07_eng",
+  "img": "deepal_s07_eng",
+  "cat": "plate",
+  "price": 326,
   "cur": "CNY",
-  "cn": "比亚迪原厂 差速器油 齿轮油 减速器油 1L",
-  "ru": "Масло редуктора (оригинал) 1 л BYD",
-  "kw": "БИД 比亚迪原厂 差速器油 齿轮油 减速器油 1L Масло редуктора (оригинал) 1 л BYD",
-  "grp": "油液"
+  "cn": "深蓝 S07 底盘发动机护板 铝镁合金 原厂",
+  "ru": "Защита двигателя (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
+  "kw": "Дипал 深蓝 S07 底盘发动机护板 铝镁合金 原厂 Защита двигателя (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
+  "grp": "护板挡泥板"
+ },
+ {
+  "id": "deepal_s07_bat",
+  "img": "deepal_s07_bat",
+  "cat": "plate",
+  "price": 692,
+  "cur": "CNY",
+  "cn": "深蓝 S07 底盘电池护板 铝镁合金 原厂",
+  "ru": "Защита батареи (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
+  "kw": "Дипал 深蓝 S07 底盘电池护板 铝镁合金 原厂 Защита батареи (днище) Deepal S07, алюминиево-магниевый сплав, оригинал",
+  "grp": "护板挡泥板"
  }
 ];
 /* @@PRODUCTS_END@@ */
