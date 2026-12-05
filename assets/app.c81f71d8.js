@@ -24,7 +24,7 @@ const PRODUCTS = [
  {
   "id": "byd_battery",
   "img": "byd_battery",
-  "cat": "ign",
+  "cat": "elec",
   "price": 775,
   "cur": "CNY",
   "cn": "比亚迪 小电瓶",
@@ -54,7 +54,7 @@ const PRODUCTS = [
  {
   "id": "yuanplus_sensor_oem",
   "img": "yuanplus_sensor_oem",
-  "cat": "ign",
+  "cat": "elec",
   "price": 83,
   "cur": "CNY",
   "cn": "比亚迪元PLUS 胎压传感器 原厂",
@@ -74,7 +74,7 @@ const PRODUCTS = [
  {
   "id": "byd_gear_oil_oem",
   "img": "byd_gear_oil_oem",
-  "cat": "engine",
+  "cat": "service",
   "price": 62,
   "cur": "CNY",
   "cn": "比亚迪原厂 差速器油 齿轮油 减速器油 1L",
@@ -84,7 +84,7 @@ const PRODUCTS = [
  {
   "id": "byd_ball_joint_control_arm",
   "img": "byd_ball_joint_control_arm",
-  "cat": "susp",
+  "cat": "chassis",
   "price": 93,
   "cur": "CNY",
   "cn": "比亚迪元PLUS 下支臂球头 下摆臂球头",
@@ -94,7 +94,7 @@ const PRODUCTS = [
  {
   "id": "byd_suspension",
   "img": "byd_suspension",
-  "cat": "susp",
+  "cat": "chassis",
   "price": 39,
   "cur": "CNY",
   "cn": "比亚迪后悬挂液压衬套",
@@ -114,7 +114,7 @@ const PRODUCTS = [
  {
   "id": "byd_ball_joint_suspension_oem",
   "img": "byd_ball_joint_suspension_oem",
-  "cat": "susp",
+  "cat": "chassis",
   "price": 62,
   "cur": "CNY",
   "cn": "比亚迪元PLUS 前悬挂球头 原厂",
@@ -154,7 +154,7 @@ const PRODUCTS = [
  {
   "id": "charger",
   "img": "charger",
-  "cat": "charge",
+  "cat": "elec",
   "price": 531,
   "cur": "CNY",
   "cn": "欧标充电桩 Type2 - GB/T 32A/7kW 5米 三相",
@@ -214,7 +214,7 @@ const PRODUCTS = [
  {
   "id": "yaris_ac_compressor",
   "img": "yaris_ac_compressor",
-  "cat": "ac",
+  "cat": "elec",
   "price": 1092,
   "cur": "CNY",
   "cn": "丰田雅力士 2010款 空调压缩机",
@@ -234,7 +234,7 @@ const PRODUCTS = [
  {
   "id": "n7_instrument_display_oem",
   "img": "n7_instrument_display_oem",
-  "cat": "display",
+  "cat": "elec",
   "price": 1550,
   "cur": "CNY",
   "cn": "日产N7，N6仪表盘显示屏 原厂",
@@ -244,7 +244,7 @@ const PRODUCTS = [
  {
   "id": "n7_radiator_guard",
   "img": "n7_radiator_guard",
-  "cat": "plate",
+  "cat": "chassis",
   "price": 233,
   "cur": "CNY",
   "cn": "日产N7 水箱下护板",
@@ -404,7 +404,7 @@ const PRODUCTS = [
  {
   "id": "e5_ball_joint",
   "img": "e5_ball_joint",
-  "cat": "susp",
+  "cat": "chassis",
   "price": 62,
   "cur": "CNY",
   "cn": "吉利银河E5 前悬挂下球头 前平衡杆球头",
@@ -414,7 +414,7 @@ const PRODUCTS = [
  {
   "id": "n7_brake_oe",
   "img": "n7_brake_oe",
-  "cat": "brake",
+  "cat": "service",
   "price": 577,
   "cur": "CNY",
   "cn": "日产N7 刹车片 原厂",
@@ -454,7 +454,7 @@ const PRODUCTS = [
  {
   "id": "byd_hanl_mud",
   "img": "byd_hanl_mud",
-  "cat": "plate",
+  "cat": "chassis",
   "price": 90,
   "cur": "CNY",
   "cn": "比亚迪汉L 挡泥板×4",
@@ -464,7 +464,7 @@ const PRODUCTS = [
  {
   "id": "sealion06_brake_pad",
   "img": "sealion06_brake_pad",
-  "cat": "brake",
+  "cat": "service",
   "price": 185,
   "cur": "CNY",
   "cn": "比亚迪海狮06 EV 刹车片 前轮×2",
@@ -554,7 +554,7 @@ const PRODUCTS = [
  {
   "id": "deepal_s07_mud",
   "img": "deepal_s07_mud",
-  "cat": "plate",
+  "cat": "chassis",
   "price": 90,
   "cur": "CNY",
   "cn": "深蓝 S07 挡泥板×4",
@@ -564,7 +564,7 @@ const PRODUCTS = [
  {
   "id": "deepal_s07_eng",
   "img": "deepal_s07_eng",
-  "cat": "plate",
+  "cat": "chassis",
   "price": 326,
   "cur": "CNY",
   "cn": "深蓝 S07 底盘发动机护板 铝镁合金 原厂",
@@ -574,7 +574,7 @@ const PRODUCTS = [
  {
   "id": "deepal_s07_bat",
   "img": "deepal_s07_bat",
-  "cat": "plate",
+  "cat": "chassis",
   "price": 692,
   "cur": "CNY",
   "cn": "深蓝 S07 底盘电池护板 铝镁合金 原厂",
@@ -635,7 +635,7 @@ const T = {
     cta:'购买', empty:'没有找到相关配件，换个词试试',
     fnote:'图片为实物拍摄，实际到货以实物为准。',
     fright:'报价与库存请私信询价',
-    cats:{brake:'制动系',filter:'滤清器',ign:'点火与电气',susp:'悬挂与底盘',body:'车身',light:'灯具',plate:'底盘护板',engine:'发动机',glass:'玻璃',wheel:'轮毂轮胎',acc:'配饰',display:'显示屏',ac:'空调',charge:'充电设备'},
+    cats:{light:'灯具',acc:'配饰',body:'车身',chassis:'底盘',wheel:'轮毂',glass:'玻璃',elec:'电器',service:'保养'},
     dApp:'适用车型', dOe:'零件号参考', dCat:'品类', dDetail:'图文详情',
     dHint:'点开看实拍图 →', dNote:'图片为实拍，实物以实际到货为准。', ask:'价格面议', dPack:'包装',
     settle:'美元价为参考，实际按付款当天汇率结算',
@@ -649,7 +649,7 @@ const T = {
     cta:'Купить', empty:'Ничего не найдено, попробуйте другое слово',
     fnote:'Фото реального товара, комплектация — по факту поставки.',
     fright:'Цены и наличие — по запросу', phone:'Позвонить',
-    cats:{brake:'Тормозная система',filter:'Фильтры',ign:'Зажигание и электрика',susp:'Подвеска',body:'Кузов',light:'Оптика',plate:'Защита днища',engine:'Двигатель',glass:'Стекло',wheel:'Диски и шины',acc:'Аксессуары',display:'Дисплеи',ac:'Кондиционер',charge:'Зарядные устройства'},
+    cats:{light:'Оптика',acc:'Аксессуары',body:'Кузов',chassis:'Подвеска и защита',wheel:'Диски и шины',glass:'Стёкла',elec:'Электрика',service:'ТО и масла'},
     dApp:'Применимость', dOe:'Артикул (OE)', dCat:'Категория', dDetail:'Фото товара',
     dHint:'Фото — нажмите', dNote:'Фото реального товара, комплектация — по факту поставки.', ask:'Цена по запросу', dPack:'Упаковка',
     settle:'Цена в USD — ориентировочно, окончательный расчёт по курсу на день оплаты',
@@ -839,8 +839,10 @@ function priceHTML(p){
 function renderChips(){
   const t=T[lang];
   const models=MODELS.filter(m=>PRODUCTS.some(p=>inModel(p,m)));
-  const catKeys=['body','light','display','ac','charge','plate','glass','wheel','brake','filter','ign','susp','engine','acc']
-    .filter(k=>PRODUCTS.some(p=>p.cat===k));
+  const cntOf=k=>PRODUCTS.filter(p=>p.cat===k).length;
+  const catKeys=Object.keys(t.cats)
+    .filter(k=>cntOf(k)>0)
+    .sort((a,b)=>cntOf(b)-cntOf(a));      // 数量多的排左边
   const keys=['all'].concat(models.map(m=>m.key), catKeys);
   if(keys.indexOf(cat)<0) cat='all';
   chips.innerHTML=keys.map(k=>{
