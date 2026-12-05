@@ -55,28 +55,6 @@ const PRODUCTS = [
   "grp": "轮毂"
  },
  {
-  "id": "geely_bolt_cap",
-  "img": "geely_bolt_cap",
-  "cat": "acc",
-  "price": 62,
-  "cur": "CNY",
-  "cn": "吉利原厂螺栓帽×20",
-  "ru": "Колпачки на колёсные болты, оригинал Geely, 20 шт.",
-  "kw": "Джили 吉利原厂螺栓帽×20 Колпачки на колёсные болты, оригинал Geely, 20 шт.",
-  "grp": "轮毂"
- },
- {
-  "id": "geely_hub_cap",
-  "img": "geely_hub_cap",
-  "cat": "wheel",
-  "price": 93,
-  "cur": "CNY",
-  "cn": "吉利轮毂中心盖×4",
-  "ru": "Колпачки-заглушки на литые диски Geely, 4 шт.",
-  "kw": "Джили 吉利轮毂中心盖×4 Колпачки-заглушки на литые диски Geely, 4 шт.",
-  "grp": "轮毂"
- },
- {
   "id": "li_wheel_oem",
   "img": "li_wheel_oem",
   "cat": "wheel",
@@ -572,6 +550,28 @@ const PRODUCTS = [
   "grp": "外观装饰"
  },
  {
+  "id": "geely_bolt_cap",
+  "img": "geely_bolt_cap",
+  "cat": "acc",
+  "price": 62,
+  "cur": "CNY",
+  "cn": "吉利原厂螺栓帽×20",
+  "ru": "Колпачки на колёсные болты, оригинал Geely, 20 шт.",
+  "kw": "Джили 吉利原厂螺栓帽×20 Колпачки на колёсные болты, оригинал Geely, 20 шт.",
+  "grp": "外观装饰"
+ },
+ {
+  "id": "geely_hub_cap",
+  "img": "geely_hub_cap",
+  "cat": "wheel",
+  "price": 93,
+  "cur": "CNY",
+  "cn": "吉利轮毂中心盖×4",
+  "ru": "Колпачки-заглушки на литые диски Geely, 4 шт.",
+  "kw": "Джили 吉利轮毂中心盖×4 Колпачки-заглушки на литые диски Geely, 4 шт.",
+  "grp": "外观装饰"
+ },
+ {
   "id": "m9_exhaust_trim",
   "img": "m9_exhaust_trim",
   "cat": "acc",
@@ -929,13 +929,8 @@ function render(){
     qs.every(k=>(p.cn+p.ru+(p.kw||'')).toLowerCase().includes(k)));
   if(!list.length){grid.innerHTML=`<div class="empty">${t.empty}</div>`;return;}
   grid.classList.toggle('few', list.length<=3);
-  let _lastGrp='';
   grid.innerHTML=list.map(p=>{
-    let _head='';
-    if(p.grp && p.grp!==_lastGrp){
-      _lastGrp=p.grp;
-      _head=`<div class="grphead">${(GRPL[lang]||GRPL.ru)[p.grp]||p.grp}</div>`;
-    }
+    const _head='';   // 不写分区标题（用户：不要分隔、不要空档，看着同类挨着就行）
     const main = lang==='cn'?p.cn:p.ru;
     const alt  = lang==='cn'?p.ru:'';        // 俄文界面不显示中文标题（老外看不懂）
     const single = !GAL[p.img] || GAL[p.img].length < 2;
