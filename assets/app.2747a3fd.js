@@ -65,7 +65,7 @@ const PRODUCTS = [
   "id": "byd_washer_pump",
   "img": "byd_washer_pump",
   "cat": "elec",
-  "price": 47,
+  "price": 78,
   "cur": "CNY",
   "cn": "比亚迪 雨刮器喷水电机",
   "ru": "Моторчик насоса омывателя BYD",
