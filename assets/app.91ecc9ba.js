@@ -68,8 +68,8 @@ const PRODUCTS = [
   "price": 202,
   "cur": "CNY",
   "cn": "吉利银河E5 后备箱遮物帘",
-  "ru": "Багажник Geely Galaxy E5",
-  "kw": "Джили 吉利银河E5 后备箱遮物帘 Багажник Geely Galaxy E5"
+  "ru": "Шторка багажника Geely Galaxy E5",
+  "kw": "Джили 吉利银河E5 后备箱遮物帘 Шторка багажника Geely Galaxy E5"
  },
  {
   "id": "han_acc",
