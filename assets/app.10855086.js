@@ -28,8 +28,8 @@ const PRODUCTS = [
   "price": 310,
   "cur": "CNY",
   "cn": "理想i6 全车脚垫",
-  "ru": "Коврики Li Auto",
-  "kw": "Ли 理想i6 全车脚垫 Коврики Li Auto"
+  "ru": "Коврики на весь салон Li i6",
+  "kw": "Ли 理想i6 全车脚垫 Коврики на весь салон Li i6"
  },
  {
   "id": "wheel_oem",
@@ -638,8 +638,8 @@ const PRODUCTS = [
   "price": 186,
   "cur": "CNY",
   "cn": "适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂",
-  "ru": "Дверь (оригинал) ID Volkswagen ID7",
-  "kw": "Фольксваген 适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂 Дверь (оригинал) ID Volkswagen ID7"
+  "ru": "Ручка двери (оригинал) Volkswagen ID.4 / ID.6 / ID.7",
+  "kw": "Фольксваген 适用大众 ID.4C/4X/ID6C/6X/ID7 车门把手 原厂 Ручка двери (оригинал) Volkswagen ID.4 / ID.6 / ID.7"
  },
  {
   "id": "mb_glb_tail_l",
