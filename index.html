@@ -111,24 +111,41 @@
 <script src="assets/app.6884e380.js" defer></script>
 
 <script>
-/* 线上改价：页面加载后拉 data/overrides.json，覆盖中文/俄文标题、分类、价格、上下架，再重绘 */
+/* 线上改价/新增商品：加载后拉 data/overrides.json，覆盖标题/分类/价格/上下架，追加新增商品，再重绘 */
 (function(){
   fetch('data/overrides.json?_='+Date.now(),{cache:'no-store'})
     .then(function(r){return r.ok?r.json():null})
     .then(function(j){
-      if(!j||!j.items)return;
-      var n=0;
+      if(!j)return;
+      var R=2.2;
+      try{ if(window.CONFIG&&CONFIG.rateBYNtoCNY) R=CONFIG.rateBYNtoCNY; }catch(e){}
+      var byn=function(p,o){
+        if(o&&o.priceBYN!==undefined&&o.priceBYN!==null&&o.priceBYN!==''){p.price=o.priceBYN*R;p.cur='CNY';}
+        else if(o&&o.price!==undefined){p.price=(o.price===''?null:o.price);}
+      };
+      var n=0, items=j.items||{};
       for(var i=(PRODUCTS.length-1);i>=0;i--){
-        var p=PRODUCTS[i], o=j.items[p.id];
+        var p=PRODUCTS[i], o=items[p.id];
         if(!o)continue;
-        if(o.hidden){PRODUCTS.splice(i,1);n++;continue}
+        if(o.hidden){PRODUCTS.splice(i,1);n++;continue;}
         if(o.cn)p.cn=o.cn;
         if(o.ru)p.ru=o.ru;
         if(o.cat)p.cat=o.cat;
-        if(o.price!==undefined)p.price=(o.price===''?null:o.price);
         if(o.kw)p.kw=o.kw;
-        n++;
+        byn(p,o); n++;
       }
+      var gone=j.removed||[];
+      (j.added||[]).forEach(function(a){
+        if(!a||!a.id||gone.indexOf(a.id)>=0)return;
+        if(PRODUCTS.some(function(x){return x.id===a.id}))return;
+        var p={id:a.id,img:a.img||a.id,cat:a.cat||'acc',price:(a.priceBYN?a.priceBYN*R:(a.price==null?null:a.price)),
+               cur:'CNY',cn:a.cn||'',ru:a.ru||'',kw:a.kw||((a.cn||'')+' '+(a.ru||'')).trim()};
+        if(a.images&&a.images.length){ GAL[p.img]=a.images.slice(); THUMB[p.img]=a.images.slice(); }
+        if(a.hidden)return;
+        PRODUCTS.unshift(p);
+        try{NEW_IDS.add(p.id)}catch(e){}
+        n++;
+      });
       if(!n)return;
       try{renderChips()}catch(e){}
       try{render()}catch(e){}

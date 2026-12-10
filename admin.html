@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>商品管理 · KitAvto</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--line:#e5e8ed;--txt:#1b1f24;--dim:#7a828e;--acc:#1f9d55;--bad:#d64545;--warn:#d9822b}
+:root{--bg:#f5f6f8;--card:#fff;--line:#e5e8ed;--txt:#1b1f24;--dim:#7a828e;--acc:#1f9d55;--bad:#d64545;--warn:#d9822b;--blue:#2f6fed}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 .hide{display:none!important}
-.wrap{max-width:1180px;margin:0 auto;padding:16px}
-.top{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.wrap{max-width:1320px;margin:0 auto;padding:14px}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
 .top b{font-size:16px}
 .sp{flex:1}
 .btn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer}
@@ -24,58 +24,67 @@ button,input,select{font:inherit;color:inherit}
 .field span{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
 .inp{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
 table{width:100%;border-collapse:collapse}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{background:#fafbfc;font-size:12px;color:var(--dim);position:sticky;top:0}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#fafbfc;font-size:12px;color:var(--dim);position:sticky;top:0;z-index:2}
 tbody tr:hover{background:#fbfcfd}
-td input[type=text],td input[type=number],td select{border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%;background:#fff}
+td input[type=text],td input[type=number],td select{border:1px solid var(--line);border-radius:7px;padding:6px 7px;width:100%;background:#fff;font-size:13px}
 td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
 .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;background:#eef1f5;color:#5b6672}
 .pill.ok{background:#e8f6ee;color:#158044}
 .pill.bad{background:#fdeaea;color:#b33535}
-.img{width:44px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#eee}
+.pill.new{background:#eaf1fe;color:#2657c4}
+.img{width:42px;height:32px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#eef1f5}
 .small{font-size:12px;color:var(--dim)}
 .center{max-width:420px;margin:12vh auto}
 .msg{margin-top:10px;font-size:13px}
-.msg.ok{color:#158044}
-.msg.bad{color:#b33535}
-.stickybar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-@media(max-width:760px){.wrap{padding:10px}th:nth-child(1),td:nth-child(1){display:none}}
+.msg.ok{color:#158044}.msg.bad{color:#b33535}
+.stickybar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:9}
+.mask{position:fixed;inset:0;background:rgba(15,20,26,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:20px 10px;overflow:auto}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:620px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.modal h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.modal .bd{padding:14px 18px}
+.modal .ft{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.thumbs img{width:70px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:820px){.wrap{padding:8px}th:nth-child(1),td:nth-child(1){display:none}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- 登录 -->
 <div id="login" class="center">
   <div class="card">
     <h2 style="margin:0 0 4px">商品管理 · KitAvto</h2>
     <div class="small" style="margin-bottom:14px">管理员登录后才能改价格和文案</div>
     <label class="field"><span>管理员密码</span>
-      <input class="inp" id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+      <input class="inp" id="pw" type="password" onkeydown="if(event.key==='Enter')doLogin()"></label>
     <button class="btn pri" style="width:100%" onclick="doLogin()">登录</button>
     <div class="msg" id="loginmsg"></div>
   </div>
 </div>
 
-<!-- 管理 -->
 <div id="app" class="hide">
   <div class="top">
     <b>商品管理</b><span class="pill" id="st"></span>
     <span class="sp"></span>
-    <input class="inp" id="q" placeholder="搜索标题 / ID" style="max-width:220px" oninput="renderTable()">
+    <input class="inp" id="q" placeholder="搜索标题 / ID" style="max-width:200px" oninput="renderTable()">
     <button class="btn sm" onclick="openCfg()">设置</button>
     <button class="btn sm" onclick="reload(true)">重新读取</button>
+    <button class="btn pri sm" onclick="openNew()">＋ 新增商品</button>
     <button class="btn pri sm" id="save" onclick="saveAll()">保存并上线</button>
   </div>
   <div class="wrap">
-    <div class="card" style="padding:10px 14px;margin-bottom:12px">
-      <span class="small" id="hint">改动会写成 data/overrides.json 提交到仓库，1 分钟后线上生效。原始数据来自 data/products.json（每次发布时更新）。</span>
+    <div class="card" style="padding:9px 13px;margin-bottom:10px">
+      <span class="small">改完点「保存并上线」，约 1 分钟线上生效。<b>俄方报价（BYN）</b>填了就按卢布报价显示，不填就按人民币价+汇率自动换算。</span>
     </div>
-    <div class="card" style="padding:0;overflow:auto;max-height:calc(100vh - 230px)">
+    <div class="card" style="padding:0;overflow:auto;max-height:calc(100vh - 210px)">
       <table>
         <thead><tr>
-          <th style="width:56px">图片</th><th style="width:140px">ID</th>
-          <th>中文标题</th><th>俄文标题</th><th style="width:110px">分类</th>
-          <th style="width:90px">价格(¥)</th><th style="width:60px">下架</th><th style="width:60px"></th>
+          <th style="width:52px">图</th><th style="width:120px">ID</th>
+          <th>中文标题</th><th>俄文标题</th><th style="width:100px">分类</th>
+          <th style="width:80px">人民币¥</th><th style="width:90px">俄方报价 BYN</th>
+          <th style="width:52px">下架</th><th style="width:46px"></th>
         </tr></thead>
         <tbody id="tb"></tbody>
       </table>
@@ -85,123 +94,212 @@ td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
     <span class="pill" id="cnt"></span>
     <span class="small" id="savemsg"></span>
     <span class="sp"></span>
-    <button class="btn sm" onclick="exportJSON()">导出 overrides.json</button>
     <button class="btn pri" onclick="saveAll()">保存并上线</button>
   </div>
 </div>
 
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()"></div>
+
 <script>
 /* ================= 配置 ================= */
-const PW_HASH='89cbd7feca59af40f44c61bf8f991dd994e30a3e8ef07777e420bc89f8105c62';                 // 管理员密码的 sha256（改密码就换这一行）
+const PW_HASH='89cbd7feca59af40f44c61bf8f991dd994e30a3e8ef07777e420bc89f8105c62';
 const REPO='Focus47141/kitavto.github.io';
-const BASE='data/products.json';             // 线上全量快照（发布时生成）
-const OVER='data/overrides.json';            // 只存改过的字段，发布不会覆盖
+const BASE='data/products.json';
+const OVER='data/overrides.json';
+const RATE=2.2;                                  // 1 BYN = 2.2 CNY（跟站点 CONFIG.rateBYNtoCNY 保持一致）
 const CATS={body:'车身/外观',light:'灯具',wheel:'轮毂轮胎',glass:'玻璃',acc:'配饰',chassis:'底盘',elec:'其他/电器',service:'保养油液'};
 const LS='kitavto_admin_v1';
 
-let base=[], ov={items:{}}, chg=new Set(), token='', who='';
+let base=[], ov={v:2,items:{},added:[],removed:[]}, chg=new Set(), token='', who='';
 
-/* ================= 工具 ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function sha256(t){const b=new TextEncoder().encode(t);const h=await crypto.subtle.digest('SHA-256',b);
   return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function loadLS(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
-function saveLS(o){localStorage.setItem(LS,JSON.stringify(o))}
+const loadLS=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
+const saveLS=o=>localStorage.setItem(LS,JSON.stringify(o));
+const setSt=(t,c)=>{const e=$('#st');e.textContent=t;e.className='pill '+(c||'')};
+const msg=(t,c)=>{const e=$('#savemsg');if(e){e.textContent=t;e.className='small '+(c||'')}};
+function closeModal(){$('#mask').classList.remove('on');$('#mask').innerHTML=''}
+function modal(html){$('#mask').innerHTML='<div class="modal">'+html+'</div>';$('#mask').classList.add('on')}
 
 /* ================= 登录 ================= */
 async function doLogin(){
-  const v=$('#pw').value.trim(); if(!v){return}
-  const h=await sha256(v);
-  if(h!==PW_HASH){$('#loginmsg').className='msg bad';$('#loginmsg').textContent='密码不对';return}
-  const c=loadLS(); c.auth=1; saveLS(c);
-  $('#login').classList.add('hide'); $('#app').classList.remove('hide');
-  if(c.token){token=c.token; who=c.who||''}
-  await reload();
+  const v=$('#pw').value.trim();if(!v)return;
+  if(await sha256(v)!==PW_HASH){$('#loginmsg').className='msg bad';$('#loginmsg').textContent='密码不对';return}
+  const c=loadLS();c.auth=1;saveLS(c);
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');
+  token=c.token||'';who=c.who||'';
+  reload();
 }
 
-/* ================= 读取数据 ================= */
-async function fetchJ(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error('HTTP '+r.status); return r.json()}
+/* ================= 读写 ================= */
+async function fetchJ(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function reload(manual){
   setSt('读取中…','');
-  const c=loadLS(); if(c.token){token=c.token;who=c.who||''}
+  const c=loadLS();token=c.token||token;who=c.who||who;
   try{
-    try{base=await fetchJ(BASE)}catch(e){base=await viaAPI(BASE)}
-    try{ov=await fetchJ(OVER)}catch(e){ ov={items:{}} }
-    if(!ov.items)ov.items={};
-    chg.clear(); renderTable(); setSt('已读取 '+base.length+' 个商品','ok'); if(manual)msg('已重新读取','ok');
-  }catch(e){
-    setSt('读取失败','bad'); msg('读取失败：'+e.message+'（本地打开 file:// 时读不到，请用线上地址）','bad');
-  }
-}
-async function viaAPI(path){
-  if(!token)throw new Error('需要 token');
-  const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const j=await r.json();
-  return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));
+    base=await fetchJ(BASE);
+    try{ov=await fetchJ(OVER)}catch(e){ov={v:2,items:{},added:[],removed:[]}}
+    ov.items=ov.items||{};ov.added=ov.added||[];ov.removed=ov.removed||[];
+    chg.clear();renderTable();setSt('已读取 '+base.length+' 个商品','ok');
+    if(manual)msg('已重新读取','ok');
+  }catch(e){setSt('读取失败','bad');msg('读取失败：'+e.message+'（用线上地址打开，别用 file://）','bad')}
 }
 
-/* ================= 渲染表格 ================= */
-function val(p,o,k){
-  if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];
-  return p[k];
+/* ================= 表格 ================= */
+function rowOf(p){                                  // 合并「基准 + 覆盖」后的显示值
+  const o=ov.items[p.id]||{};
+  const byn=(o.priceBYN!==undefined&&o.priceBYN!==null&&o.priceBYN!=='')?o.priceBYN:'';
+  return {id:p.id,img:p.img||p.id,cn:o.cn!==undefined?o.cn:p.cn,ru:o.ru!==undefined?o.ru:p.ru,
+          cat:o.cat||p.cat,price:(o.price!==undefined?o.price:p.price),byn:byn,hidden:!!o.hidden,isNew:false};
 }
 function renderTable(){
   const q=$('#q').value.trim().toLowerCase();
-  const rows=base.filter(p=>!q||((p.id||'')+(p.cn||'')+(p.ru||'')).toLowerCase().includes(q));
-  $('#tb').innerHTML=rows.map(p=>{
-    const o=ov.items[p.id]||{};
-    const cn=val(p,o,'cn'),ru=val(p,o,'ru'),cat=val(p,o,'cat'),pr=(o.price!==undefined?o.price:p.price);
-    const hidden=!!o.hidden, isChg=chg.has(p.id);
-    return `<tr data-id="${esc(p.id)}" class="${isChg?'chg':''}">
-      <td><img class="img" src="imgs/${esc(p.img||p.id)}/t1.jpg" onerror="this.style.visibility='hidden'"></td>
-      <td><code style="font-size:11.5px">${esc(p.id)}</code>${Object.keys(o).length?'<div class="pill" style="margin-top:3px">已改</div>':''}</td>
-      <td><input type="text" value="${esc(cn)}" oninput="onEdit('${esc(p.id)}','cn',this.value)"></td>
-      <td><input type="text" value="${esc(ru)}" oninput="onEdit('${esc(p.id)}','ru',this.value)"></td>
-      <td><select onchange="onEdit('${esc(p.id)}','cat',this.value)">
-        ${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${cat===k?'selected':''}>${v}</option>`).join('')}</select></td>
-      <td><input type="number" step="0.01" value="${pr==null?'':pr}" placeholder="面议" oninput="onEdit('${esc(p.id)}','price',this.value)"></td>
-      <td style="text-align:center"><input type="checkbox" ${hidden?'checked':''} onchange="onEdit('${esc(p.id)}','hidden',this.checked)"></td>
-      <td>${Object.keys(o).length?`<button class="btn sm" title="清除这条的覆盖" onclick="clearOne('${esc(p.id)}')">↺</button>`:''}</td>
+  const rows=base.map(rowOf).concat(ov.added.map(a=>({
+    id:a.id,img:a.id,cn:a.cn||'',ru:a.ru||'',cat:a.cat||'acc',price:a.price,byn:a.priceBYN||'',
+    hidden:!!a.hidden,isNew:true})));
+  const show=rows.filter(r=>!q||((r.id||'')+(r.cn||'')+(r.ru||'')).toLowerCase().includes(q));
+  $('#tb').innerHTML=show.map(r=>{
+    const isChg=chg.has(r.id)||r.isNew;
+    return `<tr class="${isChg?'chg':''}">
+      <td><img class="img" src="${r.isNew?esc((ov.added.find(a=>a.id===r.id)||{}).images?.[0]||''):('imgs/'+esc(r.img)+'/t1.jpg')}" onerror="this.style.visibility='hidden'"></td>
+      <td><code style="font-size:11px">${esc(r.id)}</code>${r.isNew?'<div class="pill new">新增</div>':(Object.keys(ov.items[r.id]||{}).length?'<div class="pill">已改</div>':'')}</td>
+      <td><input type="text" value="${esc(r.cn)}" oninput="edit('${esc(r.id)}','cn',this.value)"></td>
+      <td><input type="text" value="${esc(r.ru)}" oninput="edit('${esc(r.id)}','ru',this.value)"></td>
+      <td><select onchange="edit('${esc(r.id)}','cat',this.value)">
+        ${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${r.cat===k?'selected':''}>${v}</option>`).join('')}</select></td>
+      <td><input type="number" step="0.01" value="${r.price==null?'':r.price}" placeholder="面议" oninput="edit('${esc(r.id)}','price',this.value)"></td>
+      <td><input type="number" step="0.01" value="${r.byn}" placeholder="自动换算" oninput="edit('${esc(r.id)}','priceBYN',this.value)"></td>
+      <td style="text-align:center"><input type="checkbox" ${r.hidden?'checked':''} onchange="edit('${esc(r.id)}','hidden',this.checked)"></td>
+      <td>${r.isNew?`<button class="btn sm" onclick="delNew('${esc(r.id)}')">✕</button>`
+              :(Object.keys(ov.items[r.id]||{}).length?`<button class="btn sm" onclick="clearOne('${esc(r.id)}')">↺</button>`:'')}</td>
     </tr>`;
   }).join('');
-  $('#cnt').textContent='共 '+base.length+' 个商品，改了 '+chg.size+' 个';
+  $('#cnt').textContent='共 '+rows.length+' 个（新增 '+ov.added.length+'），改了 '+chg.size+' 个';
 }
-function onEdit(id,k,v){
-  const p=base.find(x=>x.id===id); if(!p)return;
+function edit(id,k,v){
+  const isNew=ov.added.some(a=>a.id===id);
+  if(isNew){
+    const a=ov.added.find(x=>x.id===id);
+    if(k==='price')a.price=(v===''?null:Number(v));
+    else if(k==='priceBYN')a.priceBYN=(v===''?null:Number(v));
+    else if(k==='hidden')a.hidden=!!v;
+    else a[k]=v;
+    a.at=new Date().toISOString();a.by=who||'admin';
+    chg.add(id);renderTable();return;
+  }
+  const p=base.find(x=>x.id===id);if(!p)return;
   const o=ov.items[id]||{};
-  if(k==='price'){ v=(v===''||v==null)?null:Number(v); if(v===p.price)delete o.price; else o.price=v; }
-  else if(k==='hidden'){ if(v)o.hidden=true; else delete o.hidden }
-  else { if(v===p[k])delete o[k]; else o[k]=v }
-  o.at=new Date().toISOString(); o.by=who||'admin';
-  ov.items[id]=o;
-  if(!Object.keys(o).filter(x=>x!=='at'&&x!=='by').length){delete ov.items[id];chg.delete(id)}
-  else chg.add(id);
+  if(k==='price'){v=(v===''?null:Number(v));if(v===p.price)delete o.price;else o.price=v}
+  else if(k==='priceBYN'){v=(v===''?null:Number(v));if(v==null)delete o.priceBYN;else o.priceBYN=v}
+  else if(k==='hidden'){if(v)o.hidden=true;else delete o.hidden}
+  else{if(v===p[k])delete o[k];else o[k]=v}
+  o.at=new Date().toISOString();o.by=who||'admin';
+  const real=Object.keys(o).filter(x=>x!=='at'&&x!=='by');
+  if(real.length){ov.items[id]=o;chg.add(id)}else{delete ov.items[id];chg.delete(id)}
   renderTable();
 }
 function clearOne(id){delete ov.items[id];chg.delete(id);renderTable();msg('已清除 '+id+' 的覆盖（记得保存）','ok')}
+function delNew(id){
+  if(!confirm('删除这个新增商品？'))return;
+  ov.added=ov.added.filter(a=>a.id!==id);
+  if(!ov.removed.includes(id))ov.removed.push(id);
+  chg.delete(id);renderTable();msg('已删除，记得点保存','ok');
+}
+
+/* ================= 新增商品 ================= */
+function openNew(){
+  modal(`<h3>新增商品</h3><div class="bd">
+    <div class="grid2">
+      <div><label class="field"><span>中文标题</span><input class="inp" id="n_cn" placeholder="例：日产N7 后视镜"></label></div>
+      <div><label class="field"><span>俄文标题</span><input class="inp" id="n_ru" placeholder="例：Зеркало Nissan N7"></label></div>
+      <div><label class="field"><span>分类</span><select class="inp" id="n_cat">
+        ${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
+      <div><label class="field"><span>人民币价 ¥（可留空=面议）</span><input class="inp" id="n_price" type="number" step="0.01"></label></div>
+      <div><label class="field"><span>俄方报价 BYN（可留空）</span><input class="inp" id="n_byn" type="number" step="0.01"></label></div>
+      <div><label class="field"><span>下架（先不显示）</span><input type="checkbox" id="n_hidden" style="width:18px;height:18px"></label></div>
+    </div>
+    <label class="field"><span>图片（可多选，自动压缩到 900px）</span>
+      <input class="inp" id="n_files" type="file" accept="image/*" multiple></label>
+    <div class="thumbs" id="n_thumbs"></div>
+    <div class="small" id="n_msg" style="margin-top:8px"></div>
+  </div><div class="ft">
+    <button class="btn" onclick="closeModal()">取消</button>
+    <button class="btn pri" id="n_ok" onclick="createNew()">添加</button>
+  </div>`);
+  $('#n_files').onchange=previewFiles;
+}
+let pendingFiles=[];
+async function previewFiles(){
+  pendingFiles=[...$('#n_files').files].slice(0,6);
+  const box=$('#n_thumbs');box.innerHTML='';
+  for(const f of pendingFiles){
+    const b=await shrink(f);
+    const img=document.createElement('img');img.src=b.data;box.appendChild(img);
+  }
+}
+function shrink(file,max=900,q=.75){
+  return new Promise((res,rej)=>{
+    const img=new Image();const fr=new FileReader();
+    fr.onload=()=>{img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const data=c.toDataURL('image/jpeg',q);
+      res({data,raw:data.split(',')[1]});};
+      img.onerror=rej;img.src=fr.result;};
+    fr.onerror=rej;fr.readAsDataURL(file);
+  });
+}
+async function createNew(){
+  const cn=$('#n_cn').value.trim(), ru=$('#n_ru').value.trim();
+  if(!cn&&!ru){alert('至少要填一个标题');return}
+  if(!token){alert('先在「设置」里填 GitHub token');return}
+  const id='new_'+Date.now().toString(36);
+  const rec={id,img:id,cat:$('#n_cat').value,cn,ru,price:$('#n_price').value===''?null:Number($('#n_price').value),
+    priceBYN:$('#n_byn').value===''?null:Number($('#n_byn').value),hidden:$('#n_hidden').checked,
+    images:[],at:new Date().toISOString(),by:who||'admin',kw:(cn+' '+ru).trim()};
+  const btn=$('#n_ok');btn.disabled=true;
+  try{
+    for(let i=0;i<pendingFiles.length;i++){
+      $('#n_msg').textContent='上传图片 '+(i+1)+'/'+pendingFiles.length+'…';
+      const img=await shrink(pendingFiles[i]);
+      const path='imgs/'+id+'/t'+(i+1)+'.jpg';
+      await ghPut(path,img.raw,'上传图片 '+path);
+      rec.images.push(path);
+    }
+    ov.added.unshift(rec);chg.add(id);pendingFiles=[];
+    closeModal();renderTable();msg('已添加，记得点「保存并上线」','ok');
+  }catch(e){alert('上传失败：'+e.message)}
+  btn.disabled=false;
+}
+async function ghPut(path,b64,message){
+  const api='https://api.github.com/repos/'+REPO+'/contents/'+path;
+  let sha=null;
+  try{const g=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+      if(g.ok)sha=(await g.json()).sha}catch(e){}
+  const r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+    body:JSON.stringify({message:message||('上传 '+path),content:b64,sha:sha||undefined})});
+  if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+' '+t.slice(0,120))}
+}
 
 /* ================= 保存 ================= */
-function setSt(txt,cls){const e=$('#st');e.textContent=txt;e.className='pill '+(cls||'')}
-function msg(t,cls){const e=$('#savemsg');if(e){e.textContent=t;e.className='small '+(cls||'')}}
 async function saveAll(){
   if(!token){openCfg();return}
   $('#save').disabled=true;setSt('保存中…','');
   try{
-    ov.updated_at=new Date().toISOString(); ov.by=who||'admin';
+    ov.v=2;ov.updated_at=new Date().toISOString();ov.by=who||'admin';
     const body=JSON.stringify(ov,null,1);
-    let sha=null;
     const api='https://api.github.com/repos/'+REPO+'/contents/'+OVER;
-    try{
-      const g=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
-      if(g.ok){sha=(await g.json()).sha}
-    }catch(e){}
-    const put=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+    let sha=null;
+    try{const g=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+        if(g.ok)sha=(await g.json()).sha}catch(e){}
+    const r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
       body:JSON.stringify({message:(who||'admin')+' 改商品信息',content:btoa(unescape(encodeURIComponent(body))),sha:sha||undefined})});
-    if(!put.ok){const t=await put.text();throw new Error('HTTP '+put.status+' '+t.slice(0,140))}
-    chg.clear();setSt('已上线','ok');msg('已提交，约 1 分钟后线上生效（Ctrl+F5 强刷）','ok');
-    renderTable();
+    if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+' '+t.slice(0,140))}
+    chg.clear();setSt('已上线','ok');msg('已提交，约 1 分钟后线上生效（Ctrl+F5 强刷）','ok');renderTable();
   }catch(e){setSt('保存失败','bad');msg('保存失败：'+e.message,'bad')}
   $('#save').disabled=false;
 }
@@ -209,23 +307,15 @@ async function saveAll(){
 /* ================= 设置 ================= */
 function openCfg(){
   const c=loadLS();
-  const t=prompt('GitHub Token（只给 '+REPO+' 的 Contents 读写权限；留空=清除）', c.token||'');
+  const t=prompt('GitHub Token（只给 '+REPO+' 的 Contents 读写权限；留空=清除）',c.token||'');
   if(t===null)return;
-  const w=prompt('你的名字（提交时会写在记录里）', c.who||'');
-  c.token=t.trim(); c.who=(w||'').trim(); saveLS(c); token=c.token; who=c.who;
-  msg(c.token?'Token 已保存到本机浏览器':'已清除 token','ok');
+  const w=prompt('你的名字（会写在修改记录里）',c.who||'');
+  c.token=t.trim();c.who=(w||'').trim();saveLS(c);token=c.token;who=c.who;
+  msg(c.token?'Token 已保存':'已清除 token','ok');
   if(c.token)reload(true);
 }
-function exportJSON(){
-  const b=new Blob([JSON.stringify(ov,null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='overrides.json';a.click();
-}
 
-/* 已登录过就直接进 */
-(function(){
-  const c=loadLS();
-  if(c.auth){$('#login').classList.add('hide');$('#app').classList.remove('hide');token=c.token||'';who=c.who||'';reload()}
-})();
+(function(){const c=loadLS();if(c.auth){$('#login').classList.add('hide');$('#app').classList.remove('hide');token=c.token||'';who=c.who||'';reload()}})();
 </script>
 </body>
 </html>
