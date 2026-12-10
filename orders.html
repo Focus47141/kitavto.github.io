@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汽配订单同步 · KitAvto</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --line:#e6e8ec; --txt:#1b1f24; --dim:#78808c;
+  --acc:#1f9d55; --acc2:#e8f6ee; --warn:#d9822b; --warn2:#fdf2e4; --bad:#d64545; --bad2:#fdeaea;
+  --blue:#2f6fed; --blue2:#eaf1fe; --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+.app{display:flex;min-height:100vh}
+/* 侧边 */
+.side{width:196px;flex:0 0 196px;background:#11161d;color:#c9d1d9;padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:700;color:#fff;font-size:16px;padding:6px 10px 14px;display:flex;align-items:center;gap:8px}
+.logo b{background:var(--acc);color:#fff;border-radius:8px;padding:2px 7px;font-size:13px}
+.nav{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;color:#c9d1d9;background:none;border:0;text-align:left;width:100%}
+.nav:hover{background:#1b232c}
+.nav.on{background:var(--acc);color:#fff;font-weight:600}
+.nav .ic{width:18px;text-align:center}
+.side .foot{margin-top:auto;font-size:11px;color:#66707c;padding:10px}
+/* 主区 */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.top h1{margin:0;font-size:17px;font-weight:700}
+.sp{flex:1}
+.btn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#cfd4db}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.pri:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.wrap{padding:16px 18px 40px;max-width:1280px;width:100%}
+/* 统计 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}
+.card .k{font-size:12px;color:var(--dim)}
+.card .v{font-size:24px;font-weight:700;margin-top:2px}
+.card.acc{border-left:4px solid var(--acc)}
+.card.warn{border-left:4px solid var(--warn)}
+.card.bad{border-left:4px solid var(--bad)}
+.card.blue{border-left:4px solid var(--blue)}
+/* 工具条 */
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools input[type=search],.tools select{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-width:180px}
+/* 表格 */
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#fafbfc;font-size:12px;color:var(--dim);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfcfd}
+.no{font-weight:700}
+.sub{color:var(--dim);font-size:12.5px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-draft{background:#eef1f5;color:#5b6672}
+.t-paid{background:var(--blue2);color:#2657c4}
+.t-bought{background:#efe9fd;color:#5d3fbe}
+.t-cn{background:#e7f6fb;color:#177a94}
+.t-intl{background:var(--warn2);color:#a95c0c}
+.t-customs{background:#fdf0e6;color:#a75f14}
+.t-minsk{background:var(--acc2);color:#158044}
+.t-done{background:#e3ece6;color:#3a6b4c}
+.t-late{background:var(--bad2);color:#b33535}
+/* 移动端卡片 */
+.mcards{display:none;gap:10px;flex-direction:column}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.mc .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mc .rows{margin-top:6px;font-size:13px;color:#333}
+.mc .rows div{display:flex;gap:6px;margin-top:3px}
+.mc .rows b{color:var(--dim);font-weight:500;min-width:52px;display:inline-block}
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(15,20,26,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:24px 12px;overflow:auto}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:760px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{margin:0;padding:15px 18px;border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.modal .bd{padding:16px 18px}
+.modal .ft{padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px}
+label.f{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+.fld{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff}
+.fld:focus{outline:2px solid #cfe6d8;border-color:#9ed3b3}
+.items{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.items .ir{display:grid;grid-template-columns:1fr 70px 90px 34px;gap:6px;padding:7px 8px;border-bottom:1px solid var(--line);align-items:center}
+.items .ir:last-child{border-bottom:0}
+.items .ir input{border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%}
+.items .ir button{border:0;background:#fdeaea;color:#b33535;border-radius:7px;padding:6px}
+/* 时间线 */
+.tl{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.tl .ev{display:flex;gap:8px;font-size:12.5px;color:#444;padding:4px 0}
+.tl .ev .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:6px;flex:0 0 7px}
+.tl .ev time{color:var(--dim);white-space:nowrap}
+.hint{background:#f8fafc;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;color:var(--dim);font-size:12.5px}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dotlive{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block}
+.dotlive.ok{background:var(--acc)}
+.dotlive.off{background:var(--bad)}
+@media (max-width:860px){
+  .side{position:fixed;left:0;bottom:0;right:0;top:auto;width:100%;flex-direction:row;justify-content:space-around;padding:6px;z-index:30;border-top:1px solid #222}
+  .side .logo,.side .foot{display:none}
+  .nav{flex-direction:column;gap:2px;font-size:10px;padding:6px 4px;text-align:center;border-radius:8px}
+  .nav .ic{font-size:16px}
+  .main{padding-bottom:58px}
+  .wrap{padding:12px}
+  .tbl{display:none}
+  .mcards{display:flex}
+  .top h1{font-size:15px}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top">
+      <h1 id="ttl">仪表盘</h1>
+      <span class="sp"></span>
+      <span class="bar" id="syncbar"></span>
+      <button class="btn sm" onclick="setLang(state.lang==='zh'?'ru':'zh')" id="langbtn">RU</button>
+      <button class="btn sm" onclick="openSync()" id="btnSync">同步</button>
+      <button class="btn pri sm" onclick="newOrder()" id="btnNew">+ 新建订单</button>
+    </header>
+    <div class="wrap" id="view"></div>
+  </div>
+</div>
+
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()"></div>
+
+<script>
+/* ============================================================
+   KitAvto 订单同步 —— 单文件、无依赖、离线可用
+   两个人（中国采购 + 白俄销售）共用一份数据：
+   · 默认存本机浏览器（localStorage）
+   · 配好 GitHub 私有仓库 + token 后，两边点「同步」即可对齐
+   合并规则：按 id 取 updated_at 较新的那条；删除是软删除（不复活）
+   ============================================================ */
+const STAGES=['draft','paid','bought','cn','intl','customs','minsk','done'];
+const I18N={
+ zh:{dash:'仪表盘',orders:'订单',goods:'商品',logi:'物流',clients:'客户',setup:'设置',
+   all:'全部订单',doing:'进行中',done:'已完成',attn:'需要关注',
+   search:'搜索单号、客户、配件、车型、物流、负责人',allstage:'全部进度',
+   no_cust:'单号 / 客户',part_model:'配件 / 车型',qty:'数量',owner:'负责人',stage:'进度',eta:'预计交期',act:'操作',
+   view:'查看 / 更新',edit:'编辑',del:'删除',save:'保存',cancel:'取消',
+   new_order:'新建订单',export_csv:'导出 Excel(CSV)',backup:'导出完整备份',restore:'导入备份',
+   client:'客户',model:'车型',note:'备注',track:'运单号',carrier:'承运',price:'金额(USD)',cost:'进价(CNY)',
+   timeline:'时间线',additem:'+ 添加商品行',item:'商品名',unit:'单价',sum:'合计',
+   sync:'双向同步',syncing:'同步中…',synced:'已同步',never:'还没同步过',local:'仅本机',
+   repo:'仓库（owner/repo）',token:'Token（只给这个仓库读写权限）',path:'数据文件路径',
+   synchint:'两边都填同一套仓库+Token，点同步就用同一份数据。Token 只存在本机浏览器里。',
+   csvdone:'已导出 CSV',saved:'已保存',deleted:'已删除',confirm_del:'确定删除这条？',
+   empty:'还没有订单，点右上角「+ 新建订单」',emptyg:'还没有商品',emptyc:'还没有客户',
+   name:'名称',contact:'联系方式',country:'国家/城市',stale:'超过 7 天没更新',
+   late:'已过预计交期',need_attn:'要盯的',quick:'快捷添加',copy:'复制',
+   stage_draft:'待确认',stage_paid:'已付款',stage_bought:'已采购',stage_cn:'国内仓',
+   stage_intl:'国际运输',stage_customs:'清关',stage_minsk:'已到明斯克',stage_done:'已交付',
+   total:'全部',today:'今天更新',lang:'语言',who:'我',partner:'合伙人',
+   login_hint:'第一次用：填一次仓库和 Token，之后就一直记着。'},
+ ru:{dash:'Обзор',orders:'Заказы',goods:'Товары',logi:'Логистика',clients:'Клиенты',setup:'Настройки',
+   all:'Все заказы',doing:'В работе',done:'Выполнено',attn:'Требуют внимания',
+   search:'Поиск: № заказа, клиент, деталь, модель, трек, ответственный',allstage:'Все этапы',
+   no_cust:'№ / Клиент',part_model:'Деталь / Модель',qty:'Кол-во',owner:'Ответственный',stage:'Этап',eta:'Срок',act:'',
+   view:'Открыть',edit:'Изменить',del:'Удалить',save:'Сохранить',cancel:'Отмена',
+   new_order:'Новый заказ',export_csv:'Экспорт CSV',backup:'Резервная копия',restore:'Импорт копии',
+   client:'Клиент',model:'Модель',note:'Примечание',track:'Трек-номер',carrier:'Перевозчик',price:'Сумма (USD)',cost:'Закуп (CNY)',
+   timeline:'История',additem:'+ Добавить позицию',item:'Наименование',unit:'Цена',sum:'Итого',
+   sync:'Синхронизация',syncing:'Синхронизация…',synced:'Синхронизировано',never:'ещё не синхр.',local:'Только локально',
+   repo:'Репозиторий (owner/repo)',token:'Токен (доступ к этому репозиторию)',path:'Путь к файлу данных',
+   synchint:'Укажите одинаковые репозиторий и токен на обоих устройствах — данные будут общими. Токен хранится только в браузере.',
+   csvdone:'CSV сохранён',saved:'Сохранено',deleted:'Удалено',confirm_del:'Удалить запись?',
+   empty:'Заказов пока нет — нажмите «+ Новый заказ»',emptyg:'Товаров пока нет',emptyc:'Клиентов пока нет',
+   name:'Название',contact:'Контакт',country:'Страна/город',stale:'не обновлялся 7+ дней',
+   late:'просрочен срок',need_attn:'Контроль',quick:'Быстрое добавление',copy:'Копировать',
+   stage_draft:'Черновик',stage_paid:'Оплачен',stage_bought:'Закуплен',stage_cn:'Склад КНР',
+   stage_intl:'В пути',stage_customs:'Таможня',stage_minsk:'В Минске',stage_done:'Выдан',
+   total:'Всего',today:'Обновлено сегодня',lang:'Язык',who:'Я',partner:'Партнёр',
+   login_hint:'Первый запуск: введите репозиторий и токен один раз — дальше сохранится.'}
+};
+const SKEY='kitavto_sync_v1', CKEY='kitavto_cfg_v1';
+let state={lang:'zh',view:'dash',q:'',stage:'',data:null,cfg:null};
+
+const $=s=>document.querySelector(s);
+const uid=p=>(p||'o')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const now=()=>new Date().toISOString();
+const t=k=>(I18N[state.lang][k]||k);
+const fmt=d=>d?d.slice(0,10):'';
+
+function blank(){return{meta:{v:1,updated_at:now(),by:''},orders:[],goods:[],clients:[]}}
+function load(){
+  try{state.data=JSON.parse(localStorage.getItem(SKEY))||blank()}catch(e){state.data=blank()}
+  if(!state.data.meta)state.data.meta=blank().meta;
+  try{state.cfg=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){state.cfg={}}
+  // 和商品后台共用同一个仓库 + 同一个 token（同域名下 localStorage 共享）
+  if(!state.cfg.repo)state.cfg.repo='Focus47141/kitavto.github.io';
+  if(!state.cfg.path)state.cfg.path='data/orders.json';
+  if(!state.cfg.token){
+    try{const a=JSON.parse(localStorage.getItem('kitavto_admin_v1')||'{}');
+        if(a.token){state.cfg.token=a.token;if(!state.cfg.who&&a.who)state.cfg.who=a.who}}catch(e){}
+  }
+  if(!state.cfg.lang){state.lang=(navigator.language||'zh').slice(0,2)==='ru'?'ru':'zh'}
+  else state.lang=state.cfg.lang;
+}
+function save(){state.data.meta.updated_at=now();localStorage.setItem(SKEY,JSON.stringify(state.data))}
+function saveCfg(){localStorage.setItem(CKEY,JSON.stringify(state.cfg))}
+function setLang(l){state.lang=l;state.cfg.lang=l;saveCfg();render()}
+
+/* ---------- 数据小工具 ---------- */
+function orderSum(o){return (o.items||[]).reduce((s,i)=>s+(+i.qty||0)*(+i.price||0),0)}
+function stageIdx(s){return Math.max(0,STAGES.indexOf(s))}
+function isLate(o){return o.eta&&o.stage!=='done'&&o.eta<new Date().toISOString().slice(0,10)}
+function isStale(o){if(!o.updated_at)return false;return (Date.now()-new Date(o.updated_at))/864e5>7&&o.stage!=='done'}
+function needAttn(o){return isLate(o)||isStale(o)}
+function touch(o,what){
+  o.updated_at=now();o.updated_by=state.cfg.who||t('who');
+  o.log=o.log||[];o.log.push({at:now(),by:o.updated_by,what:what});
+}
+
+/* ---------- 渲染 ---------- */
+function nav(){
+  const items=[['dash','📊'],['orders','📦'],['goods','🏷'],['logi','🚚'],['clients','👥'],['setup','⚙️']];
+  $('#side').innerHTML='<div class="logo"><b>Kit</b>Avto</div>'+
+    items.map(([k,ic])=>`<button class="nav ${state.view===k?'on':''}" onclick="go('${k}')"><span class="ic">${ic}</span>${t(k)}</button>`).join('')+
+    `<div class="foot">${t('lang')}: ${state.lang.toUpperCase()}</div>`;
+}
+function go(v){state.view=v;render();window.scrollTo(0,0)}
+function syncBar(){
+  const c=state.cfg, ok=c.repo&&c.token;
+  const when=c.lastSync?new Date(c.lastSync).toLocaleString():t('never');
+  $('#syncbar').innerHTML=`<span class="dotlive ${ok?'ok':'off'}"></span><span class="sub">${ok?t('synced')+' · '+when:t('local')}</span>`;
+}
+function render(){
+  nav();syncBar();
+  $('#ttl').textContent=t(state.view);
+  $('#langbtn').textContent=state.lang==='zh'?'RU':'中文';
+  $('#btnSync').textContent=t('sync');
+  $('#btnNew').textContent=t('new_order');
+  const v=$('#view');
+  if(state.view==='dash')v.innerHTML=vDash();
+  else if(state.view==='orders')v.innerHTML=vOrders();
+  else if(state.view==='goods')v.innerHTML=vGoods();
+  else if(state.view==='logi')v.innerHTML=vLogi();
+  else if(state.view==='clients')v.innerHTML=vClients();
+  else v.innerHTML=vSetup();
+}
+
+function vDash(){
+  const O=state.data.orders.filter(o=>!o.deleted);
+  const doing=O.filter(o=>o.stage!=='done').length, done=O.filter(o=>o.stage==='done').length;
+  const attn=O.filter(needAttn).length;
+  const money=O.filter(o=>o.stage!=='done').reduce((s,o)=>s+orderSum(o),0);
+  const byStage=STAGES.map(s=>({s,n:O.filter(o=>o.stage===s).length})).filter(x=>x.n);
+  return `<div class="cards">
+    <div class="card acc"><div class="k">${t('all')}</div><div class="v">${O.length}</div></div>
+    <div class="card blue"><div class="k">${t('doing')}</div><div class="v">${doing}</div></div>
+    <div class="card"><div class="k">${t('done')}</div><div class="v">${done}</div></div>
+    <div class="card warn"><div class="k">${t('attn')}</div><div class="v">${attn}</div></div>
+    <div class="card"><div class="k">${t('price')} · ${t('doing')}</div><div class="v">$${money.toFixed(0)}</div></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="k" style="margin-bottom:8px">${t('stage')}</div>
+    <div class="bar">${byStage.map(x=>`<span class="tag t-${x.s}">${t('stage_'+x.s)} · ${x.n}</span>`).join('')||'<span class="sub">—</span>'}</div>
+  </div>
+  <div class="card">
+    <div class="k" style="margin-bottom:10px">${t('need_attn')}</div>
+    ${O.filter(needAttn).map(o=>`<div class="bar" style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <b>#${o.no||''} ${esc(o.client||'')}</b>
+      <span class="sub">${esc((o.items||[]).map(i=>i.name).join(' + ').slice(0,40))}</span>
+      <span class="sp" style="flex:1"></span>
+      ${isLate(o)?`<span class="tag t-late">${t('late')} ${o.eta}</span>`:''}
+      ${isStale(o)?`<span class="tag t-intl">${t('stale')}</span>`:''}
+      <button class="btn sm" onclick="openOrder('${o.id}')">${t('view')}</button></div>`).join('')||'<div class="sub">—</div>'}
+  </div>`;
+}
+
+function vOrders(){
+  let O=state.data.orders.filter(o=>!o.deleted);
+  if(state.stage)O=O.filter(o=>o.stage===state.stage);
+  const q=state.q.trim().toLowerCase();
+  if(q)O=O.filter(o=>JSON.stringify(o).toLowerCase().includes(q));
+  O.sort((a,b)=>(b.updated_at||'').localeCompare(a.updated_at||''));
+  const stageSel=`<select onchange="state.stage=this.value;render()">
+    <option value="">${t('allstage')}</option>
+    ${STAGES.map(s=>`<option value="${s}" ${state.stage===s?'selected':''}>${t('stage_'+s)}</option>`).join('')}
+  </select>`;
+  const rows=O.map(o=>`<tr onclick="openOrder('${o.id}')" style="cursor:pointer">
+    <td><div class="no">#${o.no||''}</div><div class="sub">${esc(o.client||'')}</div></td>
+    <td>${esc((o.items||[]).map(i=>i.name).join(' · ')).slice(0,60)}<div class="sub">${esc(o.model||'')}</div></td>
+    <td>${(o.items||[]).reduce((s,i)=>s+(+i.qty||0),0)}</td>
+    <td>${esc(o.owner||'')}</td>
+    <td><span class="tag t-${o.stage}">${t('stage_'+o.stage)}</span>${isLate(o)?' <span class="tag t-late">!</span>':''}</td>
+    <td class="${isLate(o)?'':''}">${o.eta||'—'}</td>
+    <td><button class="btn sm" onclick="event.stopPropagation();openOrder('${o.id}')">${t('view')}</button></td></tr>`).join('');
+  const cards=O.map(o=>`<div class="mc" onclick="openOrder('${o.id}')">
+    <div class="h"><div><b>#${o.no||''}</b> ${esc(o.client||'')}</div>
+      <span class="tag t-${o.stage}">${t('stage_'+o.stage)}</span></div>
+    <div class="rows">
+      <div><b>${t('part_model')}</b><span>${esc((o.items||[]).map(i=>i.name).join(' · ')).slice(0,70)}</span></div>
+      <div><b>${t('model')}</b><span>${esc(o.model||'')}</span></div>
+      <div><b>${t('eta')}</b><span>${o.eta||'—'}${isLate(o)?' <span class="tag t-late">'+t('late')+'</span>':''}</span></div>
+      <div><b>${t('owner')}</b><span>${esc(o.owner||'')}</span></div>
+    </div></div>`).join('');
+  return `<div class="tools">
+    <input type="search" placeholder="${t('search')}" value="${esc(state.q)}" oninput="state.q=this.value;render()">
+    ${stageSel}
+    <span class="sp" style="flex:1"></span>
+    <button class="btn sm" onclick="exportCSV()">${t('export_csv')}</button>
+    <button class="btn sm" onclick="backup()">${t('backup')}</button>
+    <button class="btn sm" onclick="restore()">${t('restore')}</button>
+  </div>
+  ${O.length?`<div class="tbl"><table><thead><tr>
+    <th>${t('no_cust')}</th><th>${t('part_model')}</th><th>${t('qty')}</th><th>${t('owner')}</th>
+    <th>${t('stage')}</th><th>${t('eta')}</th><th>${t('act')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="mcards">${cards}</div>`
+   :`<div class="card"><div class="sub">${t('empty')}</div></div>`}`;
+}
+
+function vGoods(){
+  const G=state.data.goods.filter(g=>!g.deleted);
+  return `<div class="tools"><span class="sub">${G.length} · ${t('goods')}</span><span class="sp" style="flex:1"></span>
+    <button class="btn sm pri" onclick="editGoods()">+ ${t('goods')}</button></div>
+   ${G.length?`<div class="tbl"><table><thead><tr><th>${t('item')}</th><th>${t('model')}</th>
+     <th>${t('cost')}</th><th>${t('price')}</th><th>${t('note')}</th><th></th></tr></thead><tbody>
+     ${G.map(g=>`<tr onclick="editGoods('${g.id}')" style="cursor:pointer">
+       <td>${esc(g.name||'')}</td><td>${esc(g.model||'')}</td><td>${g.cost||'—'}</td><td>${g.price||'—'}</td>
+       <td class="sub">${esc(g.note||'')}</td><td><button class="btn sm" onclick="event.stopPropagation();editGoods('${g.id}')">${t('edit')}</button></td></tr>`).join('')}
+     </tbody></table></div><div class="mcards">${G.map(g=>`<div class="mc"><b>${esc(g.name||'')}</b>
+       <div class="rows"><div><b>${t('model')}</b>${esc(g.model||'')}</div>
+       <div><b>${t('cost')}</b>${g.cost||'—'}</div><div><b>${t('price')}</b>${g.price||'—'}</div>
+       <div><b>${t('note')}</b>${esc(g.note||'')}</div></div></div>`).join('')}</div>`
+   :`<div class="card"><div class="sub">${t('emptyg')}</div></div>`}`;
+}
+
+function vLogi(){
+  const O=state.data.orders.filter(o=>!o.deleted&&(o.track||['intl','customs','minsk','done'].includes(o.stage)));
+  O.sort((a,b)=>(a.eta||'9999').localeCompare(b.eta||'9999'));
+  if(!O.length)return `<div class="card"><div class="sub">${t('empty')}</div></div>`;
+  return `<div class="tbl"><table><thead><tr><th>${t('no_cust')}</th><th>${t('part_model')}</th>
+    <th>${t('carrier')}</th><th>${t('track')}</th><th>${t('stage')}</th><th>${t('eta')}</th></tr></thead><tbody>
+    ${O.map(o=>`<tr onclick="openOrder('${o.id}')" style="cursor:pointer">
+      <td><b>#${o.no||''}</b><div class="sub">${esc(o.client||'')}</div></td>
+      <td>${esc((o.items||[]).map(i=>i.name).join(' · ')).slice(0,40)}</td>
+      <td>${esc(o.carrier||'')}</td>
+      <td>${o.track?`<span class="sub" onclick="event.stopPropagation();copyText('${esc(o.track)}')">${esc(o.track)}</span>`:'—'}</td>
+      <td><span class="tag t-${o.stage}">${t('stage_'+o.stage)}</span></td>
+      <td>${o.eta||'—'}${isLate(o)?' <span class="tag t-late">'+t('late')+'</span>':''}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="mcards">${O.map(o=>`<div class="mc" onclick="openOrder('${o.id}')">
+      <div class="h"><b>#${o.no||''} ${esc(o.client||'')}</b><span class="tag t-${o.stage}">${t('stage_'+o.stage)}</span></div>
+      <div class="rows"><div><b>${t('track')}</b>${esc(o.track||'—')}</div>
+      <div><b>${t('carrier')}</b>${esc(o.carrier||'')}</div>
+      <div><b>${t('eta')}</b>${o.eta||'—'}</div></div></div>`).join('')}</div>`;
+}
+
+function vClients(){
+  const C=state.data.clients.filter(c=>!c.deleted);
+  return `<div class="tools"><span class="sub">${C.length} · ${t('clients')}</span><span class="sp" style="flex:1"></span>
+    <button class="btn sm pri" onclick="editClient()">+ ${t('clients')}</button></div>
+   ${C.length?`<div class="tbl"><table><thead><tr><th>${t('name')}</th><th>${t('contact')}</th>
+     <th>${t('country')}</th><th>${t('orders')}</th><th>${t('note')}</th><th></th></tr></thead><tbody>
+     ${C.map(c=>{const n=state.data.orders.filter(o=>!o.deleted&&o.client===c.name).length
+       return `<tr onclick="editClient('${c.id}')" style="cursor:pointer"><td>${esc(c.name||'')}</td>
+       <td>${esc(c.contact||'')}</td><td>${esc(c.country||'')}</td><td>${n}</td>
+       <td class="sub">${esc(c.note||'')}</td>
+       <td><button class="btn sm" onclick="event.stopPropagation();editClient('${c.id}')">${t('edit')}</button></td></tr>`}).join('')}
+     </tbody></table></div><div class="mcards">${C.map(c=>`<div class="mc"><b>${esc(c.name||'')}</b>
+       <div class="rows"><div><b>${t('contact')}</b>${esc(c.contact||'')}</div>
+       <div><b>${t('country')}</b>${esc(c.country||'')}</div>
+       <div><b>${t('note')}</b>${esc(c.note||'')}</div></div></div>`).join('')}</div>`
+   :`<div class="card"><div class="sub">${t('emptyc')}</div></div>`}`;
+}
+
+function vSetup(){
+  const c=state.cfg;
+  return `<div class="card">
+    <div class="hint" style="margin-bottom:12px">${t('synchint')}</div>
+    <div class="grid2">
+      <div><label class="f">${t('repo')}</label><input class="fld" id="s_repo" value="${esc(c.repo||'')}" placeholder="focus47141/kitavto-sync"></div>
+      <div><label class="f">${t('path')}</label><input class="fld" id="s_path" value="${esc(c.path||'data.json')}" placeholder="data.json"></div>
+      <div><label class="f">${t('token')}</label><input class="fld" id="s_token" type="password" value="${esc(c.token||'')}" placeholder="已经登录过商品后台的话这里会自动带出"></div>
+      <div><label class="f">${t('who')}</label><input class="fld" id="s_who" value="${esc(c.who||'')}" placeholder="Сяо / Дима"></div>
+    </div>
+    <div class="bar" style="margin-top:14px">
+      <button class="btn pri" onclick="saveSetup()">${t('save')}</button>
+      <button class="btn" onclick="pull(true)">${t('sync')}</button>
+      <span class="sub" id="setupmsg"></span>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="k">${t('backup')} / ${t('restore')}</div>
+    <div class="bar" style="margin-top:8px">
+      <button class="btn sm" onclick="backup()">${t('backup')}</button>
+      <button class="btn sm" onclick="restore()">${t('restore')}</button>
+      <button class="btn sm" onclick="exportCSV()">${t('export_csv')}</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- 订单编辑 ---------- */
+function nextNo(){const n=state.data.orders.filter(o=>!o.deleted).map(o=>+o.no||0);return (Math.max(0,...n)+1)}
+function newOrder(){
+  const o={id:uid('o'),no:nextNo(),client:'',model:'',owner:state.cfg.who||'',stage:'draft',eta:'',
+    items:[{name:'',qty:1,price:''}],track:'',carrier:'',note:'',created_at:now(),updated_at:now(),log:[]};
+  touch(o,'created');
+  state.data.orders.push(o);save();openOrder(o.id);
+}
+function openOrder(id){
+  const o=state.data.orders.find(x=>x.id===id);if(!o)return;
+  const items=(o.items||[]).map((it,i)=>`<div class="ir">
+    <input value="${esc(it.name||'')}" placeholder="${t('item')}" oninput="setItem('${o.id}',${i},'name',this.value)">
+    <input type="number" min="0" value="${it.qty||''}" placeholder="${t('qty')}" oninput="setItem('${o.id}',${i},'qty',this.value)">
+    <input type="number" min="0" step="0.01" value="${it.price||''}" placeholder="${t('price')}" oninput="setItem('${o.id}',${i},'price',this.value)">
+    <button onclick="delItem('${o.id}',${i})">✕</button></div>`).join('');
+  const tl=(o.log||[]).slice().reverse().map(e=>`<div class="ev"><span class="dot"></span>
+    <time>${(e.at||'').slice(0,16).replace('T',' ')}</time><span>${esc(e.by||'')} · ${esc(e.what||'')}</span></div>`).join('');
+  modal(`<h3><span>#${o.no||''} ${esc(o.client||'')}</span><span class="sub">${t('stage_'+o.stage)}</span></h3>
+   <div class="bd">
+     <div class="grid2">
+       <div><label class="f">${t('client')}</label><input class="fld" id="o_client" value="${esc(o.client||'')}" list="dl_clients"></div>
+       <div><label class="f">${t('model')}</label><input class="fld" id="o_model" value="${esc(o.model||'')}"></div>
+     </div>
+     <div class="grid3" style="margin-top:10px">
+       <div><label class="f">${t('qty')}</label><input class="fld" id="o_qty" type="number" value="${(o.items||[]).reduce((s,i)=>s+(+i.qty||0),0)}" readonly></div>
+       <div><label class="f">${t('price')}</label><input class="fld" id="o_sum" value="$${orderSum(o).toFixed(2)}" readonly></div>
+       <div><label class="f">${t('owner')}</label><input class="fld" id="o_owner" value="${esc(o.owner||'')}"></div>
+     </div>
+     <div style="margin-top:10px"><label class="f">${t('part_model')}</label>
+       <div class="items" id="items">${items}</div>
+       <button class="btn sm" style="margin-top:6px" onclick="addItem('${o.id}')">${t('additem')}</button></div>
+     <div class="grid3" style="margin-top:10px">
+       <div><label class="f">${t('stage')}</label><select class="fld" id="o_stage">
+         ${STAGES.map(s=>`<option value="${s}" ${o.stage===s?'selected':''}>${t('stage_'+s)}</option>`).join('')}</select></div>
+       <div><label class="f">${t('eta')}</label><input class="fld" id="o_eta" type="date" value="${o.eta||''}"></div>
+       <div><label class="f">${t('carrier')}</label><input class="fld" id="o_carrier" value="${esc(o.carrier||'')}"></div>
+     </div>
+     <div style="margin-top:10px"><label class="f">${t('track')}</label><input class="fld" id="o_track" value="${esc(o.track||'')}"></div>
+     <div style="margin-top:10px"><label class="f">${t('note')}</label><textarea class="fld" id="o_note" rows="2">${esc(o.note||'')}</textarea></div>
+     <div class="tl"><div class="k" style="font-size:12px;color:var(--dim);margin-bottom:4px">${t('timeline')}</div>${tl||'<div class="sub">—</div>'}</div>
+   </div>
+   <div class="ft">
+     <button class="btn" onclick="delOrder('${o.id}')">${t('del')}</button>
+     <span class="sp" style="flex:1"></span>
+     <button class="btn" onclick="closeModal()">${t('cancel')}</button>
+     <button class="btn pri" onclick="saveOrder('${o.id}')">${t('save')}</button>
+   </div>`);
+  fillClientsDL();
+}
+function fillClientsDL(){
+  const old=document.getElementById('dl_clients');if(old)old.remove();
+  const dl=document.createElement('datalist');dl.id='dl_clients';
+  dl.innerHTML=state.data.clients.filter(c=>!c.deleted).map(c=>`<option value="${esc(c.name)}">`).join('');
+  document.body.appendChild(dl);
+}
+function setItem(id,i,k,v){const o=state.data.orders.find(x=>x.id===id);if(!o)return;
+  o.items[i]=o.items[i]||{name:'',qty:1,price:''};o.items[i][k]=v;
+  const s=$('#o_sum'),q=$('#o_qty');
+  if(s)s.value='$'+orderSum(o).toFixed(2);
+  if(q)q.value=(o.items||[]).reduce((a,b)=>a+(+b.qty||0),0);
+}
+function addItem(id){const o=state.data.orders.find(x=>x.id===id);o.items=(o.items||[]).concat([{name:'',qty:1,price:''}]);save();openOrder(id)}
+function delItem(id,i){const o=state.data.orders.find(x=>x.id===id);o.items.splice(i,1);save();openOrder(id)}
+function saveOrder(id){
+  const o=state.data.orders.find(x=>x.id===id);if(!o)return;
+  const g=x=>(document.getElementById(x)||{}).value||'';
+  const before=o.stage;
+  o.client=g('o_client');o.model=g('o_model');o.owner=g('o_owner');o.stage=g('o_stage')||'draft';
+  o.eta=g('o_eta');o.track=g('o_track');o.carrier=g('o_carrier');o.note=g('o_note');
+  o.items=(o.items||[]).map(i=>({name:(i.name||'').trim(),qty:+i.qty||0,price:+i.price||0})).filter(i=>i.name);
+  const what=before!==o.stage?('stage: '+t('stage_'+before)+' → '+t('stage_'+o.stage)):'updated';
+  touch(o,what);
+  // 客户不存在就顺手建
+  if(o.client&&!state.data.clients.some(c=>c.name===o.client&&!c.deleted))
+    state.data.clients.push({id:uid('c'),name:o.client,contact:'',country:'',note:'',updated_at:now()});
+  save();closeModal();render();toast(t('saved'));
+}
+function delOrder(id){
+  if(!confirm(t('confirm_del')))return;
+  const o=state.data.orders.find(x=>x.id===id);o.deleted=true;touch(o,'deleted');
+  save();closeModal();render();toast(t('deleted'));
+}
+
+/* ---------- 商品 / 客户 ---------- */
+function editGoods(id){
+  const g=id?state.data.goods.find(x=>x.id===id):{id:uid('g'),name:'',model:'',cost:'',price:'',note:''};
+  modal(`<h3>${t('goods')}</h3><div class="bd">
+    <div class="grid2">
+      <div><label class="f">${t('item')}</label><input class="fld" id="g_name" value="${esc(g.name||'')}"></div>
+      <div><label class="f">${t('model')}</label><input class="fld" id="g_model" value="${esc(g.model||'')}"></div>
+      <div><label class="f">${t('cost')}</label><input class="fld" id="g_cost" type="number" step="0.01" value="${g.cost||''}"></div>
+      <div><label class="f">${t('price')}</label><input class="fld" id="g_price" type="number" step="0.01" value="${g.price||''}"></div>
+    </div>
+    <div style="margin-top:10px"><label class="f">${t('note')}</label><textarea class="fld" id="g_note" rows="2">${esc(g.note||'')}</textarea></div>
+   </div><div class="ft">
+     ${id?`<button class="btn" onclick="delGoods('${g.id}')">${t('del')}</button>`:''}
+     <span class="sp" style="flex:1"></span><button class="btn" onclick="closeModal()">${t('cancel')}</button>
+     <button class="btn pri" onclick="saveGoods('${g.id}')">${t('save')}</button></div>`);
+}
+function saveGoods(id){
+  const g=x=>(document.getElementById(x)||{}).value||'';
+  let it=state.data.goods.find(x=>x.id===id);
+  if(!it){it={id:id};state.data.goods.push(it)}
+  Object.assign(it,{name:g('g_name'),model:g('g_model'),cost:g('g_cost'),price:g('g_price'),note:g('g_note'),updated_at:now()});
+  save();closeModal();render();toast(t('saved'));
+}
+function delGoods(id){if(!confirm(t('confirm_del')))return;const it=state.data.goods.find(x=>x.id===id);it.deleted=true;it.updated_at=now();save();closeModal();render()}
+
+function editClient(id){
+  const c=id?state.data.clients.find(x=>x.id===id):{id:uid('c'),name:'',contact:'',country:'',note:''};
+  modal(`<h3>${t('clients')}</h3><div class="bd">
+    <div class="grid2">
+      <div><label class="f">${t('name')}</label><input class="fld" id="c_name" value="${esc(c.name||'')}"></div>
+      <div><label class="f">${t('contact')}</label><input class="fld" id="c_contact" value="${esc(c.contact||'')}" placeholder="+375… / @telegram"></div>
+      <div><label class="f">${t('country')}</label><input class="fld" id="c_country" value="${esc(c.country||'')}" placeholder="Минск"></div>
+    </div>
+    <div style="margin-top:10px"><label class="f">${t('note')}</label><textarea class="fld" id="c_note" rows="3">${esc(c.note||'')}</textarea></div>
+   </div><div class="ft">
+     ${id?`<button class="btn" onclick="delClient('${c.id}')">${t('del')}</button>`:''}
+     <span class="sp" style="flex:1"></span><button class="btn" onclick="closeModal()">${t('cancel')}</button>
+     <button class="btn pri" onclick="saveClient('${c.id}')">${t('save')}</button></div>`);
+}
+function saveClient(id){
+  const g=x=>(document.getElementById(x)||{}).value||'';
+  let it=state.data.clients.find(x=>x.id===id);
+  if(!it){it={id:id};state.data.clients.push(it)}
+  Object.assign(it,{name:g('c_name'),contact:g('c_contact'),country:g('c_country'),note:g('c_note'),updated_at:now()});
+  save();closeModal();render();toast(t('saved'));
+}
+function delClient(id){if(!confirm(t('confirm_del')))return;const it=state.data.clients.find(x=>x.id===id);it.deleted=true;it.updated_at=now();save();closeModal();render()}
+
+/* ---------- 导出 / 备份 ---------- */
+function exportCSV(){
+  const O=state.data.orders.filter(o=>!o.deleted);
+  const head=['No','Client','Model','Items','Qty','SumUSD','Owner','Stage','ETA','Carrier','Track','Note','Updated'];
+  const esc2=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lines=[head.map(esc2).join(',')].concat(O.map(o=>[o.no,o.client,o.model,
+    (o.items||[]).map(i=>i.name+' x'+i.qty).join('; '),
+    (o.items||[]).reduce((s,i)=>s+(+i.qty||0),0),orderSum(o).toFixed(2),o.owner,t('stage_'+o.stage),
+    o.eta,o.carrier,o.track,o.note,(o.updated_at||'').slice(0,16)].map(esc2).join(',')));
+  dl('kitavto_orders_'+new Date().toISOString().slice(0,10)+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+  toast(t('csvdone'));
+}
+function backup(){dl('kitavto_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(state.data,null,1),'application/json')}
+function restore(){
+  const i=document.createElement('input');i.type='file';i.accept='.json';
+  i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.orders)throw 0;
+      d.meta=d.meta||{};d.meta.updated_at=now();state.data=merge(state.data,d);save();render();toast(t('saved'))}
+      catch(e){alert('JSON?')}};r.readAsText(f)};
+  i.click();
+}
+function dl(name,txt,mime){
+  const b=new Blob([txt],{type:mime||'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function copyText(s){navigator.clipboard&&navigator.clipboard.writeText(s);toast('OK')}
+
+/* ---------- 同步（GitHub 私有仓库当共享盘） ---------- */
+async function ghReq(method,url,body,token){
+  const r=await fetch(url,{method,headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const txt=await r.text();let js={};try{js=JSON.parse(txt)}catch(e){}
+  if(!r.ok)throw new Error(js.message||('HTTP '+r.status));
+  return js;
+}
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+function merge(a,b){
+  // 按 id 取 updated_at 更新的那条；软删除保留
+  const out={meta:{v:1,updated_at:now(),by:''},orders:[],goods:[],clients:[]};
+  ['orders','goods','clients'].forEach(k=>{
+    const m=new Map();
+    (a[k]||[]).forEach(x=>m.set(x.id,x));
+    (b[k]||[]).forEach(x=>{
+      const old=m.get(x.id);
+      if(!old||(x.updated_at||'')>(old.updated_at||''))m.set(x.id,x);
+    });
+    out[k]=[...m.values()];
+  });
+  return out;
+}
+async function pull(manual){
+  const c=state.cfg;
+  if(!c.repo||!c.token){if(manual)openSync();return false}
+  const api='https://api.github.com/repos/'+c.repo+'/contents/'+(c.path||'data.json');
+  $('#syncbar').innerHTML='<span class="dotlive"></span><span class="sub">'+t('syncing')+'</span>';
+  try{
+    let remote=null,sha=null;
+    try{const g=await ghReq('GET',api,null,c.token);sha=g.sha;remote=JSON.parse(b64d(g.content||''))}
+    catch(e){ if(!/Not Found/i.test(e.message))throw e }
+    if(remote)state.data=merge(state.data,remote);
+    const body={message:'sync '+(c.who||'')+' '+new Date().toISOString(),content:b64e(JSON.stringify(state.data,null,1)),
+      sha:sha||undefined,branch:c.branch||undefined};
+    if(sha){const cur=await ghReq('GET',api,null,c.token);body.sha=cur.sha}
+    await ghReq('PUT',api,body,c.token);
+    save();c.lastSync=now();saveCfg();render();if(manual)toast(t('synced'));
+    return true;
+  }catch(e){
+    $('#syncbar').innerHTML='<span class="dotlive off"></span><span class="sub">'+esc(e.message).slice(0,40)+'</span>';
+    if(manual)alert('Sync: '+e.message);
+    return false;
+  }
+}
+async function push(){
+  const c=state.cfg;
+  if(!c.repo||!c.token)return openSync();
+  const api='https://api.github.com/repos/'+c.repo+'/contents/'+(c.path||'data.json');
+  try{
+    let sha=null;
+    try{const g=await ghReq('GET',api,null,c.token);sha=g.sha}catch(e){}
+    await ghReq('PUT',api,{message:'sync '+(c.who||'')+' '+new Date().toISOString(),
+      content:b64e(JSON.stringify(state.data,null,1)),sha:sha||undefined},c.token);
+    c.lastSync=now();saveCfg();syncBar();toast(t('synced'));
+  }catch(e){alert('Sync: '+e.message)}
+}
+
+/* ---------- 弹层 / 提示 ---------- */
+function modal(html){$('#mask').innerHTML='<div class="modal">'+html+'</div>';$('#mask').classList.add('on');document.body.style.overflow='hidden'}
+function closeModal(){$('#mask').classList.remove('on');$('#mask').innerHTML='';document.body.style.overflow=''}
+function toast(msg){
+  const d=document.createElement('div');
+  d.textContent=msg;
+  d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1f24;color:#fff;padding:9px 16px;border-radius:10px;z-index:99;font-size:13px;opacity:.96';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1600);
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ---------- 启动 ---------- */
+function openSync(){
+  modal(`<h3>${t('sync')}</h3><div class="bd">
+    <div class="hint">${t('synchint')}</div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label class="f">${t('repo')}</label><input class="fld" id="y_repo" value="${esc(state.cfg.repo||'')}" placeholder="owner/repo"></div>
+      <div><label class="f">${t('path')}</label><input class="fld" id="y_path" value="${esc(state.cfg.path||'data.json')}"></div>
+      <div><label class="f">${t('token')}</label><input class="fld" id="y_token" type="password" value="${esc(state.cfg.token||'')}"></div>
+      <div><label class="f">${t('who')}</label><input class="fld" id="y_who" value="${esc(state.cfg.who||'')}"></div>
+    </div></div>
+    <div class="ft"><button class="btn" onclick="closeModal()">${t('cancel')}</button>
+      <button class="btn pri" onclick="saveSetup(true)">${t('sync')}</button></div>`);
+}
+function saveSetup(thenSync){
+  const g=x=>(document.getElementById(x)||{}).value||'';
+  state.cfg.repo=g('y_repo')||g('s_repo');state.cfg.token=g('y_token')||g('s_token');
+  state.cfg.path=g('y_path')||g('s_path')||'data.json';state.cfg.who=g('y_who')||g('s_who');
+  saveCfg();
+  if(thenSync){closeModal();pull(true)}else{render();toast(t('saved'))}
+}
+
+load();render();
+// 有配置就在后台静默拉一次
+if(state.cfg.repo&&state.cfg.token)setTimeout(()=>pull(false),800);
+window.addEventListener('online',()=>{if(state.cfg.repo&&state.cfg.token)pull(false)});
+</script>
+</body>
+</html>

@@ -41,13 +41,16 @@ td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
 .stickybar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:9}
 .mask{position:fixed;inset:0;background:rgba(15,20,26,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:20px 10px;overflow:auto}
 .mask.on{display:flex}
-.modal{background:#fff;border-radius:14px;width:100%;max-width:620px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:640px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .modal h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}
 .modal .bd{padding:14px 18px}
 .modal .ft{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .thumbs img{width:70px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.logrow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.logrow time{color:var(--dim);white-space:nowrap;font-size:12px}
+.logrow b{min-width:70px}
 @media(max-width:820px){.wrap{padding:8px}th:nth-child(1),td:nth-child(1){display:none}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -55,36 +58,37 @@ td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
 
 <div id="login" class="center">
   <div class="card">
-    <h2 style="margin:0 0 4px">商品管理 · KitAvto</h2>
-    <div class="small" style="margin-bottom:14px">管理员登录后才能改价格和文案</div>
-    <label class="field"><span>管理员密码</span>
+    <h2 style="margin:0 0 4px" id="lgTitle">商品管理 · KitAvto</h2>
+    <div class="small" style="margin-bottom:14px" id="lgHint">管理员登录后才能改价格和文案</div>
+    <label class="field"><span id="lgPw">管理员密码</span>
       <input class="inp" id="pw" type="password" onkeydown="if(event.key==='Enter')doLogin()"></label>
-    <button class="btn pri" style="width:100%" onclick="doLogin()">登录</button>
+    <button class="btn pri" style="width:100%" onclick="doLogin()" id="lgBtn">登录</button>
     <div class="msg" id="loginmsg"></div>
+    <div style="margin-top:10px;text-align:center"><button class="btn sm" onclick="toggleLang()" id="lgLang">RU</button></div>
   </div>
 </div>
 
 <div id="app" class="hide">
   <div class="top">
-    <b>商品管理</b><span class="pill" id="st"></span>
+    <b id="hdr">商品管理</b><span class="pill" id="st"></span>
     <span class="sp"></span>
-    <input class="inp" id="q" placeholder="搜索标题 / ID" style="max-width:200px" oninput="renderTable()">
-    <button class="btn sm" onclick="openCfg()">设置</button>
-    <button class="btn sm" onclick="reload(true)">重新读取</button>
-    <button class="btn pri sm" onclick="openNew()">＋ 新增商品</button>
-    <button class="btn pri sm" id="save" onclick="saveAll()">保存并上线</button>
+    <input class="inp" id="q" style="max-width:200px" oninput="renderTable()">
+    <button class="btn sm" onclick="openLog()" id="btnLog">修改记录</button>
+    <button class="btn sm" onclick="openCfg()" id="btnCfg">设置</button>
+    <button class="btn sm" onclick="reload(true)" id="btnReload">重新读取</button>
+    <button class="btn pri sm" onclick="openNew()" id="btnNew">＋ 新增商品</button>
+    <button class="btn pri sm" id="btnSave" onclick="saveAll()">保存并上线</button>
+    <button class="btn sm" onclick="toggleLang()" id="btnLang">RU</button>
   </div>
   <div class="wrap">
-    <div class="card" style="padding:9px 13px;margin-bottom:10px">
-      <span class="small">改完点「保存并上线」，约 1 分钟线上生效。<b>俄方报价（BYN）</b>填了就按卢布报价显示，不填就按人民币价+汇率自动换算。</span>
-    </div>
+    <div class="card" style="padding:9px 13px;margin-bottom:10px"><span class="small" id="hint"></span></div>
     <div class="card" style="padding:0;overflow:auto;max-height:calc(100vh - 210px)">
       <table>
         <thead><tr>
-          <th style="width:52px">图</th><th style="width:120px">ID</th>
-          <th>中文标题</th><th>俄文标题</th><th style="width:100px">分类</th>
-          <th style="width:80px">人民币¥</th><th style="width:90px">俄方报价 BYN</th>
-          <th style="width:52px">下架</th><th style="width:46px"></th>
+          <th style="width:52px" id="thImg">图</th><th style="width:120px" id="thId">ID</th>
+          <th id="thCn">中文标题</th><th id="thRu">俄文标题</th><th style="width:100px" id="thCat">分类</th>
+          <th style="width:80px" id="thPrice">人民币¥</th><th style="width:92px" id="thByn">俄方报价 BYN</th>
+          <th style="width:52px" id="thHide">下架</th><th style="width:46px"></th>
         </tr></thead>
         <tbody id="tb"></tbody>
       </table>
@@ -94,7 +98,7 @@ td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
     <span class="pill" id="cnt"></span>
     <span class="small" id="savemsg"></span>
     <span class="sp"></span>
-    <button class="btn pri" onclick="saveAll()">保存并上线</button>
+    <button class="btn pri" onclick="saveAll()" id="btnSave2">保存并上线</button>
   </div>
 </div>
 
@@ -106,27 +110,82 @@ const PW_HASH='89cbd7feca59af40f44c61bf8f991dd994e30a3e8ef07777e420bc89f8105c62'
 const REPO='Focus47141/kitavto.github.io';
 const BASE='data/products.json';
 const OVER='data/overrides.json';
-const RATE=2.2;                                  // 1 BYN = 2.2 CNY（跟站点 CONFIG.rateBYNtoCNY 保持一致）
-const CATS={body:'车身/外观',light:'灯具',wheel:'轮毂轮胎',glass:'玻璃',acc:'配饰',chassis:'底盘',elec:'其他/电器',service:'保养油液'};
-const LS='kitavto_admin_v1';
+const RATE=2.2;
+const CATS={body:{zh:'车身/外观',ru:'Кузов'},light:{zh:'灯具',ru:'Оптика'},wheel:{zh:'轮毂轮胎',ru:'Диски и шины'},
+  glass:{zh:'玻璃',ru:'Стёкла'},acc:{zh:'配饰',ru:'Аксессуары'},chassis:{zh:'底盘',ru:'Подвеска'},
+  elec:{zh:'其他/电器',ru:'Электрика'},service:{zh:'保养油液',ru:'Расходники'}};
+const LS='kitavto_admin_v1', LSK='kitavto_admin_lang';
 
-let base=[], ov={v:2,items:{},added:[],removed:[]}, chg=new Set(), token='', who='';
+const L={zh:{hdr:'商品管理',login:'登录',pwLabel:'管理员密码',lgHint:'管理员登录后才能改价格和文案',wrongPw:'密码不对',
+  hint:'改完点「保存并上线」，约 1 分钟线上生效。俄方报价（BYN）填了就按卢布报价显示，不填就按人民币价+汇率自动换算。',
+  search:'搜索标题 / ID',log:'修改记录',cfg:'设置',reload:'重新读取',add:'＋ 新增商品',save:'保存并上线',
+  thImg:'图',thId:'ID',thCn:'中文标题',thRu:'俄文标题',thCat:'分类',thPrice:'人民币¥',thByn:'俄方报价 BYN',thHide:'下架',
+  reading:'读取中…',loaded:'已读取 %s 个商品',readFail:'读取失败',readFailMsg:'读取失败：%s（用线上地址打开，别用 file://）',
+  saved:'已上线',savedMsg:'已提交，约 1 分钟后线上生效（Ctrl+F5 强刷）',saveFail:'保存失败',saving:'保存中…',
+  cnt:'共 %s 个（新增 %s），改了 %s 个',cleared:'已清除 %s 的覆盖（记得保存）',clearedOk:'已清除覆盖',
+  newTitle:'新增商品',eCn:'中文标题',eRu:'俄文标题',eCat:'分类',ePrice:'人民币价 ¥（可留空=面议）',
+  eByn:'俄方报价 BYN（可留空）',eHide:'下架（先不显示）',eImg:'图片（可多选，自动压缩到 900px）',
+  cancel:'取消',addBtn:'添加',needTitle:'至少要填一个标题',needToken:'先在「设置」里填 GitHub token',
+  uploading:'上传图片 %s/%s…',added:'已添加，记得点「保存并上线」',upFail:'上传失败：%s',delConfirm:'删除这个新增商品？',
+  delOk:'已删除，记得点保存',logTitle:'修改记录',logEmpty:'还没有记录',noCol:'未取名',
+  logAdd:'新增 %s 个商品',logEdit:'修改 %s 个商品',logDel:'删除 %s 个商品',
+  cfgTitle:'设置',cfgHint:'Token 只存在本机浏览器，不会上传。两个人各填各的，或者共用同一个也行。',
+  cfgWho:'你的名字（会写进修改记录）',cfgSave:'保存',cfgToken:'GitHub Token（Contents 读写权限）',savedOk:'已保存'},
+ ru:{hdr:'Товары',login:'Войти',pwLabel:'Пароль администратора',lgHint:'Изменять цены и тексты может только администратор',wrongPw:'Неверный пароль',
+  hint:'После правок нажмите «Сохранить и опубликовать» — изменения появятся на сайте через минуту. Если заполнить цену в BYN, клиент увидит именно её; иначе цена считается из юаней по курсу.',
+  search:'Поиск по названию / ID',log:'История',cfg:'Настройки',reload:'Обновить',add:'＋ Новый товар',save:'Сохранить и опубликовать',
+  thImg:'Фото',thId:'ID',thCn:'Название (CN)',thRu:'Название (RU)',thCat:'Категория',thPrice:'Цена ¥',thByn:'Цена BYN',thHide:'Скрыть',
+  reading:'Загрузка…',loaded:'Загружено товаров: %s',readFail:'Ошибка загрузки',readFailMsg:'Ошибка: %s (открывайте по адресу сайта, не через file://)',
+  saved:'Опубликовано',savedMsg:'Отправлено, через минуту будет на сайте (Ctrl+F5)',saveFail:'Не удалось сохранить',saving:'Сохранение…',
+  cnt:'Всего %s (новых %s), изменено %s',cleared:'Сброшено для %s (не забудьте сохранить)',clearedOk:'Сброшено',
+  newTitle:'Новый товар',eCn:'Название (CN)',eRu:'Название (RU)',eCat:'Категория',ePrice:'Цена ¥ (пусто = по запросу)',
+  eByn:'Цена BYN (можно пусто)',eHide:'Скрыть (не показывать)',eImg:'Фото (можно несколько, сжимаются до 900px)',
+  cancel:'Отмена',addBtn:'Добавить',needTitle:'Введите хотя бы одно название',needToken:'Сначала укажите GitHub token в «Настройках»',
+  uploading:'Загрузка фото %s/%s…',added:'Добавлено — не забудьте сохранить',upFail:'Ошибка загрузки: %s',delConfirm:'Удалить этот товар?',
+  delOk:'Удалено — не забудьте сохранить',logTitle:'История изменений',logEmpty:'Записей пока нет',noCol:'без имени',
+  logAdd:'Добавлено товаров: %s',logEdit:'Изменено товаров: %s',logDel:'Удалено товаров: %s',
+  cfgTitle:'Настройки',cfgHint:'Токен хранится только в браузере и никуда не отправляется. У каждого свой или один общий.',
+  cfgWho:'Ваше имя (попадёт в историю)',cfgSave:'Сохранить',cfgToken:'GitHub Token (доступ Contents)',savedOk:'Сохранено'}};
+
+let state={lang:localStorage.getItem(LSK)||'zh'};
+const t=(k,...a)=>{let s=(L[state.lang][k]||L.zh[k]||k);a.forEach(v=>s=s.replace('%s',v));return s};
+const catName=k=>((CATS[k]||{})[state.lang]||k);
+
+let base=[], ov={v:2,items:{},added:[],removed:[],log:[]}, chg=new Set(), token='', who='';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function sha256(t){const b=new TextEncoder().encode(t);const h=await crypto.subtle.digest('SHA-256',b);
+async function sha256(t2){const b=new TextEncoder().encode(t2);const h=await crypto.subtle.digest('SHA-256',b);
   return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const loadLS=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
 const saveLS=o=>localStorage.setItem(LS,JSON.stringify(o));
-const setSt=(t,c)=>{const e=$('#st');e.textContent=t;e.className='pill '+(c||'')};
-const msg=(t,c)=>{const e=$('#savemsg');if(e){e.textContent=t;e.className='small '+(c||'')}};
+const setSt=(tx,c)=>{const e=$('#st');e.textContent=tx;e.className='pill '+(c||'')};
+const msg=(tx,c)=>{const e=$('#savemsg');if(e){e.textContent=tx;e.className='small '+(c||'')}};
 function closeModal(){$('#mask').classList.remove('on');$('#mask').innerHTML=''}
 function modal(html){$('#mask').innerHTML='<div class="modal">'+html+'</div>';$('#mask').classList.add('on')}
+
+/* ================= 语言 ================= */
+function toggleLang(){state.lang=state.lang==='zh'?'ru':'zh';localStorage.setItem(LSK,state.lang);paint()}
+function paint(){
+  document.documentElement.lang=state.lang;
+  $('#lgTitle').textContent=(state.lang==='zh'?'商品管理':'Товары')+' · KitAvto';
+  $('#lgHint').textContent=t('lgHint');$('#lgPw').textContent=t('pwLabel');$('#lgBtn').textContent=t('login');
+  $('#lgLang').textContent=state.lang==='zh'?'RU':'中文';
+  $('#hdr').textContent=t('hdr');$('#q').placeholder=t('search');
+  $('#btnLog').textContent=t('log');$('#btnCfg').textContent=t('cfg');$('#btnReload').textContent=t('reload');
+  $('#btnNew').textContent=t('add');$('#btnSave').textContent=t('save');$('#btnSave2').textContent=t('save');
+  $('#btnLang').textContent=state.lang==='zh'?'RU':'中文';
+  $('#hint').textContent=t('hint');
+  $('#thImg').textContent=t('thImg');$('#thId').textContent=t('thId');$('#thCn').textContent=t('thCn');
+  $('#thRu').textContent=t('thRu');$('#thCat').textContent=t('thCat');$('#thPrice').textContent=t('thPrice');
+  $('#thByn').textContent=t('thByn');$('#thHide').textContent=t('thHide');
+  if(base.length||ov.added.length)renderTable();
+}
 
 /* ================= 登录 ================= */
 async function doLogin(){
   const v=$('#pw').value.trim();if(!v)return;
-  if(await sha256(v)!==PW_HASH){$('#loginmsg').className='msg bad';$('#loginmsg').textContent='密码不对';return}
+  if(await sha256(v)!==PW_HASH){$('#loginmsg').className='msg bad';$('#loginmsg').textContent=t('wrongPw');return}
   const c=loadLS();c.auth=1;saveLS(c);
   $('#login').classList.add('hide');$('#app').classList.remove('hide');
   token=c.token||'';who=c.who||'';
@@ -136,19 +195,19 @@ async function doLogin(){
 /* ================= 读写 ================= */
 async function fetchJ(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function reload(manual){
-  setSt('读取中…','');
+  setSt(t('reading'),'');
   const c=loadLS();token=c.token||token;who=c.who||who;
   try{
     base=await fetchJ(BASE);
-    try{ov=await fetchJ(OVER)}catch(e){ov={v:2,items:{},added:[],removed:[]}}
-    ov.items=ov.items||{};ov.added=ov.added||[];ov.removed=ov.removed||[];
-    chg.clear();renderTable();setSt('已读取 '+base.length+' 个商品','ok');
-    if(manual)msg('已重新读取','ok');
-  }catch(e){setSt('读取失败','bad');msg('读取失败：'+e.message+'（用线上地址打开，别用 file://）','bad')}
+    try{ov=await fetchJ(OVER)}catch(e){ov={v:2,items:{},added:[],removed:[],log:[]}}
+    ov.items=ov.items||{};ov.added=ov.added||[];ov.removed=ov.removed||[];ov.log=ov.log||[];
+    chg.clear();renderTable();setSt(t('loaded',base.length),'ok');
+    if(manual)msg(t('loaded',base.length),'ok');
+  }catch(e){setSt(t('readFail'),'bad');msg(t('readFailMsg',e.message),'bad')}
 }
 
 /* ================= 表格 ================= */
-function rowOf(p){                                  // 合并「基准 + 覆盖」后的显示值
+function rowOf(p){
   const o=ov.items[p.id]||{};
   const byn=(o.priceBYN!==undefined&&o.priceBYN!==null&&o.priceBYN!=='')?o.priceBYN:'';
   return {id:p.id,img:p.img||p.id,cn:o.cn!==undefined?o.cn:p.cn,ru:o.ru!==undefined?o.ru:p.ru,
@@ -162,26 +221,26 @@ function renderTable(){
   const show=rows.filter(r=>!q||((r.id||'')+(r.cn||'')+(r.ru||'')).toLowerCase().includes(q));
   $('#tb').innerHTML=show.map(r=>{
     const isChg=chg.has(r.id)||r.isNew;
+    const imgSrc=r.isNew?esc(((ov.added.find(a=>a.id===r.id)||{}).images||[''])[0]):('imgs/'+esc(r.img)+'/t1.jpg');
     return `<tr class="${isChg?'chg':''}">
-      <td><img class="img" src="${r.isNew?esc((ov.added.find(a=>a.id===r.id)||{}).images?.[0]||''):('imgs/'+esc(r.img)+'/t1.jpg')}" onerror="this.style.visibility='hidden'"></td>
-      <td><code style="font-size:11px">${esc(r.id)}</code>${r.isNew?'<div class="pill new">新增</div>':(Object.keys(ov.items[r.id]||{}).length?'<div class="pill">已改</div>':'')}</td>
+      <td><img class="img" src="${imgSrc}" onerror="this.style.visibility='hidden'"></td>
+      <td><code style="font-size:11px">${esc(r.id)}</code>${r.isNew?`<div class="pill new">${state.lang==='zh'?'新增':'новый'}</div>`:(Object.keys(ov.items[r.id]||{}).length?`<div class="pill">${state.lang==='zh'?'已改':'изм.'}</div>`:'')}</td>
       <td><input type="text" value="${esc(r.cn)}" oninput="edit('${esc(r.id)}','cn',this.value)"></td>
       <td><input type="text" value="${esc(r.ru)}" oninput="edit('${esc(r.id)}','ru',this.value)"></td>
       <td><select onchange="edit('${esc(r.id)}','cat',this.value)">
-        ${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${r.cat===k?'selected':''}>${v}</option>`).join('')}</select></td>
-      <td><input type="number" step="0.01" value="${r.price==null?'':r.price}" placeholder="面议" oninput="edit('${esc(r.id)}','price',this.value)"></td>
-      <td><input type="number" step="0.01" value="${r.byn}" placeholder="自动换算" oninput="edit('${esc(r.id)}','priceBYN',this.value)"></td>
+        ${Object.keys(CATS).map(k=>`<option value="${k}" ${r.cat===k?'selected':''}>${catName(k)}</option>`).join('')}</select></td>
+      <td><input type="number" step="0.01" value="${r.price==null?'':r.price}" oninput="edit('${esc(r.id)}','price',this.value)"></td>
+      <td><input type="number" step="0.01" value="${r.byn}" oninput="edit('${esc(r.id)}','priceBYN',this.value)"></td>
       <td style="text-align:center"><input type="checkbox" ${r.hidden?'checked':''} onchange="edit('${esc(r.id)}','hidden',this.checked)"></td>
       <td>${r.isNew?`<button class="btn sm" onclick="delNew('${esc(r.id)}')">✕</button>`
               :(Object.keys(ov.items[r.id]||{}).length?`<button class="btn sm" onclick="clearOne('${esc(r.id)}')">↺</button>`:'')}</td>
     </tr>`;
   }).join('');
-  $('#cnt').textContent='共 '+rows.length+' 个（新增 '+ov.added.length+'），改了 '+chg.size+' 个';
+  $('#cnt').textContent=t('cnt',rows.length,ov.added.length,chg.size);
 }
 function edit(id,k,v){
-  const isNew=ov.added.some(a=>a.id===id);
-  if(isNew){
-    const a=ov.added.find(x=>x.id===id);
+  const a=ov.added.find(x=>x.id===id);
+  if(a){
     if(k==='price')a.price=(v===''?null:Number(v));
     else if(k==='priceBYN')a.priceBYN=(v===''?null:Number(v));
     else if(k==='hidden')a.hidden=!!v;
@@ -200,33 +259,32 @@ function edit(id,k,v){
   if(real.length){ov.items[id]=o;chg.add(id)}else{delete ov.items[id];chg.delete(id)}
   renderTable();
 }
-function clearOne(id){delete ov.items[id];chg.delete(id);renderTable();msg('已清除 '+id+' 的覆盖（记得保存）','ok')}
+function clearOne(id){delete ov.items[id];chg.delete(id);renderTable();msg(t('cleared',id),'ok')}
 function delNew(id){
-  if(!confirm('删除这个新增商品？'))return;
+  if(!confirm(t('delConfirm')))return;
   ov.added=ov.added.filter(a=>a.id!==id);
   if(!ov.removed.includes(id))ov.removed.push(id);
-  chg.delete(id);renderTable();msg('已删除，记得点保存','ok');
+  chg.delete(id);renderTable();msg(t('delOk'),'ok');
 }
 
 /* ================= 新增商品 ================= */
 function openNew(){
-  modal(`<h3>新增商品</h3><div class="bd">
+  modal(`<h3>${t('newTitle')}</h3><div class="bd">
     <div class="grid2">
-      <div><label class="field"><span>中文标题</span><input class="inp" id="n_cn" placeholder="例：日产N7 后视镜"></label></div>
-      <div><label class="field"><span>俄文标题</span><input class="inp" id="n_ru" placeholder="例：Зеркало Nissan N7"></label></div>
-      <div><label class="field"><span>分类</span><select class="inp" id="n_cat">
-        ${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
-      <div><label class="field"><span>人民币价 ¥（可留空=面议）</span><input class="inp" id="n_price" type="number" step="0.01"></label></div>
-      <div><label class="field"><span>俄方报价 BYN（可留空）</span><input class="inp" id="n_byn" type="number" step="0.01"></label></div>
-      <div><label class="field"><span>下架（先不显示）</span><input type="checkbox" id="n_hidden" style="width:18px;height:18px"></label></div>
+      <div><label class="field"><span>${t('eCn')}</span><input class="inp" id="n_cn"></label></div>
+      <div><label class="field"><span>${t('eRu')}</span><input class="inp" id="n_ru"></label></div>
+      <div><label class="field"><span>${t('eCat')}</span><select class="inp" id="n_cat">
+        ${Object.keys(CATS).map(k=>`<option value="${k}">${catName(k)}</option>`).join('')}</select></label></div>
+      <div><label class="field"><span>${t('ePrice')}</span><input class="inp" id="n_price" type="number" step="0.01"></label></div>
+      <div><label class="field"><span>${t('eByn')}</span><input class="inp" id="n_byn" type="number" step="0.01"></label></div>
+      <div><label class="field"><span>${t('eHide')}</span><input type="checkbox" id="n_hidden" style="width:18px;height:18px"></label></div>
     </div>
-    <label class="field"><span>图片（可多选，自动压缩到 900px）</span>
-      <input class="inp" id="n_files" type="file" accept="image/*" multiple></label>
+    <label class="field"><span>${t('eImg')}</span><input class="inp" id="n_files" type="file" accept="image/*" multiple></label>
     <div class="thumbs" id="n_thumbs"></div>
     <div class="small" id="n_msg" style="margin-top:8px"></div>
   </div><div class="ft">
-    <button class="btn" onclick="closeModal()">取消</button>
-    <button class="btn pri" id="n_ok" onclick="createNew()">添加</button>
+    <button class="btn" onclick="closeModal()">${t('cancel')}</button>
+    <button class="btn pri" id="n_ok" onclick="createNew()">${t('addBtn')}</button>
   </div>`);
   $('#n_files').onchange=previewFiles;
 }
@@ -234,45 +292,40 @@ let pendingFiles=[];
 async function previewFiles(){
   pendingFiles=[...$('#n_files').files].slice(0,6);
   const box=$('#n_thumbs');box.innerHTML='';
-  for(const f of pendingFiles){
-    const b=await shrink(f);
-    const img=document.createElement('img');img.src=b.data;box.appendChild(img);
-  }
+  for(const f of pendingFiles){const b=await shrink(f);const im=document.createElement('img');im.src=b.data;box.appendChild(im)}
 }
 function shrink(file,max=900,q=.75){
   return new Promise((res,rej)=>{
-    const img=new Image();const fr=new FileReader();
+    const img=new Image(),fr=new FileReader();
     fr.onload=()=>{img.onload=()=>{
       const k=Math.min(1,max/Math.max(img.width,img.height));
-      const c=document.createElement('canvas');
-      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      const data=c.toDataURL('image/jpeg',q);
-      res({data,raw:data.split(',')[1]});};
-      img.onerror=rej;img.src=fr.result;};
-    fr.onerror=rej;fr.readAsDataURL(file);
-  });
+      const data=c.toDataURL('image/jpeg',q);res({data,raw:data.split(',')[1]})};
+      img.onerror=rej;img.src=fr.result};
+    fr.onerror=rej;fr.readAsDataURL(file)});
 }
 async function createNew(){
-  const cn=$('#n_cn').value.trim(), ru=$('#n_ru').value.trim();
-  if(!cn&&!ru){alert('至少要填一个标题');return}
-  if(!token){alert('先在「设置」里填 GitHub token');return}
+  const cn=$('#n_cn').value.trim(),ru=$('#n_ru').value.trim();
+  if(!cn&&!ru){alert(t('needTitle'));return}
+  if(!token){alert(t('needToken'));return}
   const id='new_'+Date.now().toString(36);
-  const rec={id,img:id,cat:$('#n_cat').value,cn,ru,price:$('#n_price').value===''?null:Number($('#n_price').value),
-    priceBYN:$('#n_byn').value===''?null:Number($('#n_byn').value),hidden:$('#n_hidden').checked,
-    images:[],at:new Date().toISOString(),by:who||'admin',kw:(cn+' '+ru).trim()};
+  const rec={id,img:id,cat:$('#n_cat').value,cn,ru,
+    price:$('#n_price').value===''?null:Number($('#n_price').value),
+    priceBYN:$('#n_byn').value===''?null:Number($('#n_byn').value),
+    hidden:$('#n_hidden').checked,images:[],at:new Date().toISOString(),by:who||'admin',kw:(cn+' '+ru).trim()};
   const btn=$('#n_ok');btn.disabled=true;
   try{
     for(let i=0;i<pendingFiles.length;i++){
-      $('#n_msg').textContent='上传图片 '+(i+1)+'/'+pendingFiles.length+'…';
+      $('#n_msg').textContent=t('uploading',i+1,pendingFiles.length);
       const img=await shrink(pendingFiles[i]);
       const path='imgs/'+id+'/t'+(i+1)+'.jpg';
-      await ghPut(path,img.raw,'上传图片 '+path);
+      await ghPut(path,img.raw,'upload '+path);
       rec.images.push(path);
     }
     ov.added.unshift(rec);chg.add(id);pendingFiles=[];
-    closeModal();renderTable();msg('已添加，记得点「保存并上线」','ok');
-  }catch(e){alert('上传失败：'+e.message)}
+    closeModal();renderTable();msg(t('added'),'ok');
+  }catch(e){alert(t('upFail',e.message))}
   btn.disabled=false;
 }
 async function ghPut(path,b64,message){
@@ -281,15 +334,18 @@ async function ghPut(path,b64,message){
   try{const g=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
       if(g.ok)sha=(await g.json()).sha}catch(e){}
   const r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
-    body:JSON.stringify({message:message||('上传 '+path),content:b64,sha:sha||undefined})});
-  if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+' '+t.slice(0,120))}
+    body:JSON.stringify({message:message||('upload '+path),content:b64,sha:sha||undefined})});
+  if(!r.ok){const x=await r.text();throw new Error('HTTP '+r.status+' '+x.slice(0,110))}
 }
 
-/* ================= 保存 ================= */
+/* ================= 保存（含修改记录） ================= */
 async function saveAll(){
   if(!token){openCfg();return}
-  $('#save').disabled=true;setSt('保存中…','');
+  $('#btnSave').disabled=true;setSt(t('saving'),'');
   try{
+    const add=ov.added.length, edit=Object.keys(ov.items).length, del=ov.removed.length;
+    ov.log=(ov.log||[]).concat([{at:new Date().toISOString(),by:who||'admin',add,edit,del,
+      ids:Object.keys(ov.items).slice(0,8).concat(ov.added.slice(0,8).map(a=>a.id))}]).slice(-200);
     ov.v=2;ov.updated_at=new Date().toISOString();ov.by=who||'admin';
     const body=JSON.stringify(ov,null,1);
     const api='https://api.github.com/repos/'+REPO+'/contents/'+OVER;
@@ -297,24 +353,48 @@ async function saveAll(){
     try{const g=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
         if(g.ok)sha=(await g.json()).sha}catch(e){}
     const r=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
-      body:JSON.stringify({message:(who||'admin')+' 改商品信息',content:btoa(unescape(encodeURIComponent(body))),sha:sha||undefined})});
-    if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+' '+t.slice(0,140))}
-    chg.clear();setSt('已上线','ok');msg('已提交，约 1 分钟后线上生效（Ctrl+F5 强刷）','ok');renderTable();
-  }catch(e){setSt('保存失败','bad');msg('保存失败：'+e.message,'bad')}
-  $('#save').disabled=false;
+      body:JSON.stringify({message:(who||'admin')+' edit products',content:btoa(unescape(encodeURIComponent(body))),sha:sha||undefined})});
+    if(!r.ok){const x=await r.text();throw new Error('HTTP '+r.status+' '+x.slice(0,140))}
+    chg.clear();setSt(t('saved'),'ok');msg(t('savedMsg'),'ok');renderTable();
+  }catch(e){setSt(t('saveFail'),'bad');msg(t('saveFail')+'：'+e.message,'bad')}
+  $('#btnSave').disabled=false;
+}
+
+/* ================= 修改记录 ================= */
+function openLog(){
+  const rows=(ov.log||[]).slice().reverse();
+  modal(`<h3>${t('logTitle')}</h3><div class="bd">
+    ${rows.length?rows.map(e=>{
+      const who=e.by||t('noCol');
+      const parts=[];
+      if(e.add)parts.push(t('logAdd',e.add));
+      if(e.edit)parts.push(t('logEdit',e.edit));
+      if(e.del)parts.push(t('logDel',e.del));
+      return `<div class="logrow"><time>${(e.at||'').slice(0,16).replace('T',' ')}</time>
+        <b>${esc(who)}</b><span>${parts.join(' · ')||'—'}</span></div>`}).join('')
+      :`<div class="small">${t('logEmpty')}</div>`}
+  </div><div class="ft"><button class="btn" onclick="closeModal()">${t('cancel')}</button></div>`);
 }
 
 /* ================= 设置 ================= */
 function openCfg(){
   const c=loadLS();
-  const t=prompt('GitHub Token（只给 '+REPO+' 的 Contents 读写权限；留空=清除）',c.token||'');
-  if(t===null)return;
-  const w=prompt('你的名字（会写在修改记录里）',c.who||'');
-  c.token=t.trim();c.who=(w||'').trim();saveLS(c);token=c.token;who=c.who;
-  msg(c.token?'Token 已保存':'已清除 token','ok');
-  if(c.token)reload(true);
+  modal(`<h3>${t('cfgTitle')}</h3><div class="bd">
+    <div class="hint small" style="background:#f8fafc;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:12px">${t('cfgHint')}</div>
+    <label class="field"><span>${t('cfgToken')}</span><input class="inp" id="c_token" type="password" value="${esc(c.token||'')}"></label>
+    <label class="field"><span>${t('cfgWho')}</span><input class="inp" id="c_who" value="${esc(c.who||'')}"></label>
+  </div><div class="ft"><button class="btn" onclick="closeModal()">${t('cancel')}</button>
+    <button class="btn pri" onclick="saveCfg()">${t('cfgSave')}</button></div>`);
+}
+function saveCfg(){
+  const c=loadLS();
+  c.token=$('#c_token').value.trim();c.who=$('#c_who').value.trim();c.auth=c.auth||1;
+  saveLS(c);token=c.token;who=c.who;closeModal();msg(t('savedOk'),'ok');
+  if(token)reload(true);
 }
 
+/* 启动 */
+paint();
 (function(){const c=loadLS();if(c.auth){$('#login').classList.add('hide');$('#app').classList.remove('hide');token=c.token||'';who=c.who||'';reload()}})();
 </script>
 </body>
