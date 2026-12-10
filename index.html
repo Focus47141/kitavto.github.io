@@ -141,6 +141,10 @@
         var p={id:a.id,img:a.img||a.id,cat:a.cat||'acc',price:(a.priceBYN?a.priceBYN*R:(a.price==null?null:a.price)),
                cur:'CNY',cn:a.cn||'',ru:a.ru||'',kw:a.kw||((a.cn||'')+' '+(a.ru||'')).trim()};
         if(a.images&&a.images.length){ GAL[p.img]=a.images.slice(); THUMB[p.img]=a.images.slice(); }
+        else{ // 没有图片时给一个占位图，别让卡片裂开
+          var ph='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#eef1f5"/><text x="200" y="158" font-size="15" fill="#9aa4b5" text-anchor="middle">NO PHOTO</text></svg>');
+          GAL[p.img]=[ph]; THUMB[p.img]=[ph];
+        }
         if(a.hidden)return;
         PRODUCTS.unshift(p);
         try{NEW_IDS.add(p.id)}catch(e){}

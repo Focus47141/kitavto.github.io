@@ -64,7 +64,6 @@ td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
       <input class="inp" id="pw" type="password" onkeydown="if(event.key==='Enter')doLogin()"></label>
     <button class="btn pri" style="width:100%" onclick="doLogin()" id="lgBtn">登录</button>
     <div class="msg" id="loginmsg"></div>
-    <div style="margin-top:10px;text-align:center"><button class="btn sm" onclick="toggleLang()" id="lgLang">RU</button></div>
   </div>
 </div>
 
@@ -77,8 +76,8 @@ td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
     <button class="btn sm" onclick="openCfg()" id="btnCfg">设置</button>
     <button class="btn sm" onclick="reload(true)" id="btnReload">重新读取</button>
     <button class="btn pri sm" onclick="openNew()" id="btnNew">＋ 新增商品</button>
+    <button class="btn sm" onclick="openImport()" id="btnImp">⬆ 批量导入</button>
     <button class="btn pri sm" id="btnSave" onclick="saveAll()">保存并上线</button>
-    <button class="btn sm" onclick="toggleLang()" id="btnLang">RU</button>
   </div>
   <div class="wrap">
     <div class="card" style="padding:9px 13px;margin-bottom:10px"><span class="small" id="hint"></span></div>
@@ -147,7 +146,7 @@ const L={zh:{hdr:'商品管理',login:'登录',pwLabel:'管理员密码',lgHint:
   cfgTitle:'Настройки',cfgHint:'Токен хранится только в браузере и никуда не отправляется. У каждого свой или один общий.',
   cfgWho:'Ваше имя (попадёт в историю)',cfgSave:'Сохранить',cfgToken:'GitHub Token (доступ Contents)',savedOk:'Сохранено'}};
 
-let state={lang:localStorage.getItem(LSK)||'zh'};
+let state={lang:'zh'};
 const t=(k,...a)=>{let s=(L[state.lang][k]||L.zh[k]||k);a.forEach(v=>s=s.replace('%s',v));return s};
 const catName=k=>((CATS[k]||{})[state.lang]||k);
 
@@ -165,16 +164,15 @@ function closeModal(){$('#mask').classList.remove('on');$('#mask').innerHTML=''}
 function modal(html){$('#mask').innerHTML='<div class="modal">'+html+'</div>';$('#mask').classList.add('on')}
 
 /* ================= 语言 ================= */
-function toggleLang(){state.lang=state.lang==='zh'?'ru':'zh';localStorage.setItem(LSK,state.lang);paint()}
+function toggleLang(){state.lang='zh'}   // 只保留中文界面（2026-12-10 用户要求回退）
 function paint(){
   document.documentElement.lang=state.lang;
   $('#lgTitle').textContent=(state.lang==='zh'?'商品管理':'Товары')+' · KitAvto';
   $('#lgHint').textContent=t('lgHint');$('#lgPw').textContent=t('pwLabel');$('#lgBtn').textContent=t('login');
-  $('#lgLang').textContent=state.lang==='zh'?'RU':'中文';
+  $('#btnImp').textContent='⬆ 批量导入';
   $('#hdr').textContent=t('hdr');$('#q').placeholder=t('search');
   $('#btnLog').textContent=t('log');$('#btnCfg').textContent=t('cfg');$('#btnReload').textContent=t('reload');
   $('#btnNew').textContent=t('add');$('#btnSave').textContent=t('save');$('#btnSave2').textContent=t('save');
-  $('#btnLang').textContent=state.lang==='zh'?'RU':'中文';
   $('#hint').textContent=t('hint');
   $('#thImg').textContent=t('thImg');$('#thId').textContent=t('thId');$('#thCn').textContent=t('thCn');
   $('#thRu').textContent=t('thRu');$('#thCat').textContent=t('thCat');$('#thPrice').textContent=t('thPrice');
@@ -391,6 +389,192 @@ function saveCfg(){
   c.token=$('#c_token').value.trim();c.who=$('#c_who').value.trim();c.auth=c.auth||1;
   saveLS(c);token=c.token;who=c.who;closeModal();msg(t('savedOk'),'ok');
   if(token)reload(true);
+}
+
+
+/* ================= 批量导入（Excel / CSV） ================= */
+let impRows=[], impFiles=[];
+
+function openImport(){
+  modal(`<h3>批量导入商品</h3><div class="bd">
+    <div class="small" style="background:#f8fafc;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:12px">
+      支持 .xlsx / .csv。表头能认出这些列（名字大致对就行）：<b>中文标题、俄文标题、分类、价格(¥)、俄方报价(BYN)、ID</b>。<br>
+      图片可以一起选，文件名里带商品 ID 或中文标题就会自动对上（例如 <code>n7_mirror.jpg</code>、<code>日产N7后视镜.jpg</code>）。
+    </div>
+    <label class="field"><span>表格文件</span><input class="inp" id="i_file" type="file" accept=".xlsx,.csv"></label>
+    <label class="field"><span>图片（可选，可多选）</span><input class="inp" id="i_imgs" type="file" accept="image/*" multiple></label>
+    <label class="field"><span>没写分类的行默认归到</span><select class="inp" id="i_cat">
+      ${Object.keys(CATS).map(k=>`<option value="${k}" ${k==='acc'?'selected':''}>${catName(k)}</option>`).join('')}</select></label>
+    <div id="i_prev" class="small" style="margin-top:8px"></div>
+    <div class="small" id="i_msg" style="margin-top:8px"></div>
+  </div><div class="ft">
+    <button class="btn" onclick="closeModal()">取消</button>
+    <button class="btn pri" id="i_ok" onclick="doImport()" disabled>导入</button>
+  </div>`);
+  $('#i_file').onchange=()=>parseTable();
+  $('#i_imgs').onchange=()=>{impFiles=[...$('#i_imgs').files]};
+}
+
+async function parseTable(){
+  const f=$('#i_file').files[0]; if(!f)return;
+  $('#i_msg').textContent='解析中…';
+  try{
+    let rows;
+    if(/\.csv$/i.test(f.name)) rows=parseCSV(await f.text());
+    else rows=await parseXLSX(await f.arrayBuffer());
+    if(!rows.length)throw new Error('没读到数据');
+    const head=rows[0].map(x=>String(x||'').trim());
+    const idx={
+      cn:findCol(head,['中文标题','中文','名称','品名','商品名']),
+      ru:findCol(head,['俄文标题','俄文','рус']),
+      cat:findCol(head,['分类','类别','cat']),
+      price:findCol(head,['人民币','卖价','价格','售价','¥']),
+      byn:findCol(head,['卢布','BYN','白俄','报价']),
+      id:findCol(head,['id','编号','货号'])
+    };
+    if(idx.cn<0&&idx.ru<0)throw new Error('表头里找不到"中文标题"或"俄文标题"列');
+    impRows=rows.slice(1).filter(r=>r.some(x=>String(x||'').trim())).map(r=>{
+      const g=i=>i<0?'':String(r[i]==null?'':r[i]).trim();
+      return {cn:g(idx.cn),ru:g(idx.ru),cat:g(idx.cat),price:g(idx.price),byn:g(idx.byn),id:g(idx.id)};
+    }).filter(x=>x.cn||x.ru);
+    const prev=impRows.slice(0,6).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.cn)}</td><td>${esc(x.ru)}</td>
+      <td>${esc(x.cat)}</td><td>${esc(x.price)}</td><td>${esc(x.byn)}</td></tr>`).join('');
+    $('#i_prev').innerHTML=`<div>识别到 <b>${impRows.length}</b> 行，预览前 6 行：</div>
+      <table style="margin-top:6px"><thead><tr><th>#</th><th>中文标题</th><th>俄文标题</th><th>分类</th><th>¥</th><th>BYN</th></tr></thead><tbody>${prev}</tbody></table>`;
+    $('#i_msg').textContent='';
+    $('#i_ok').disabled=false;
+  }catch(e){$('#i_msg').textContent='解析失败：'+e.message;$('#i_ok').disabled=true}
+}
+function findCol(head,kw){for(let i=0;i<head.length;i++){const h=head[i].toLowerCase();
+  if(kw.some(k=>h.includes(k.toLowerCase())))return i}return -1}
+
+function parseCSV(txt){
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){ if(c==='"'){ if(txt[i+1]==='"'){cur+='"';i++} else q=false } else cur+=c }
+    else if(c==='"')q=true;
+    else if(c===','||c===';'){row.push(cur);cur=''}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}
+    else if(c!=='\r')cur+=c;
+  }
+  if(cur||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+
+/* --- 纯前端解析 xlsx：zip + DecompressionStream，不引第三方库 --- */
+async function parseXLSX(buf){
+  const files=await unzip(buf);
+  const dec=new TextDecoder();
+  let shared=[];
+  if(files['xl/sharedStrings.xml']){
+    const xml=await inflate(files['xl/sharedStrings.xml'],dec);
+    const doc=new DOMParser().parseFromString(xml,'text/xml');
+    shared=[...doc.getElementsByTagName('si')].map(si=>
+      [...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+  }
+  const sheetName=Object.keys(files).find(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k));
+  if(!sheetName)throw new Error('xlsx 里没有工作表');
+  const xml=await inflate(files[sheetName],dec);
+  const doc=new DOMParser().parseFromString(xml,'text/xml');
+  const rows=[];
+  for(const r of doc.getElementsByTagName('row')){
+    const cells=[];
+    for(const c of r.getElementsByTagName('c')){
+      const ref=(c.getAttribute('r')||'').replace(/\d+/g,'');
+      const ci=colIdx(ref);
+      const t=c.getAttribute('t');
+      let v='';
+      if(t==='s'){const n=+c.getElementsByTagName('v')[0]?.textContent||0;v=shared[n]||''}
+      else if(t==='inlineStr'){v=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('')}
+      else {v=c.getElementsByTagName('v')[0]?.textContent||''}
+      cells[ci]=v;
+    }
+    rows.push(cells.map(x=>x==null?'':x));
+  }
+  return rows;
+}
+function colIdx(s){let n=0;for(const ch of s.toUpperCase())n=n*26+(ch.charCodeAt(0)-64);return Math.max(0,n-1)}
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  let eo=-1;
+  for(let i=u8.length-22;i>=0&&i>u8.length-66000;i--){if(dv.getUint32(i,true)===0x06054b50){eo=i;break}}
+  if(eo<0)throw new Error('不是有效的 xlsx（建议另存为 .xlsx 或 .csv）');
+  const n=dv.getUint16(eo+10,true);let p=dv.getUint32(eo+16,true);
+  const out={};
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true);
+    const nlen=dv.getUint16(p+28,true),elen=dv.getUint16(p+30,true),clen=dv.getUint16(p+32,true);
+    const lho=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nlen));
+    const lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+    const ds=lho+30+lnlen+lelen;
+    out[name]={method,data:u8.subarray(ds,ds+csize)};
+    p+=46+nlen+elen+clen;
+  }
+  return out;
+}
+async function inflate(e,dec){
+  if(e.method===0)return dec.decode(e.data);
+  const st=new Blob([e.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return dec.decode(await new Response(st).arrayBuffer());
+}
+
+async function doImport(){
+  if(!token){alert(t('needToken'));return}
+  const defCat=$('#i_cat').value;
+  const btn=$('#i_ok');btn.disabled=true;
+  const made=[];
+  try{
+    for(let i=0;i<impRows.length;i++){
+      const r=impRows[i];
+      const id=(r.id||('new_'+Date.now().toString(36)+'_'+i)).replace(/[^\w.-]/g,'_');
+      const cat=catFrom(r.cat)||defCat;
+      const rec={id,img:id,cat,cn:r.cn,ru:r.ru,
+        price:r.price===''?null:Number(r.price),
+        priceBYN:r.byn===''?null:Number(r.byn),
+        hidden:false,images:[],at:new Date().toISOString(),by:who||'admin',kw:(r.cn+' '+r.ru).trim()};
+      made.push(rec);
+      if(ov.added.some(a=>a.id===id))continue;
+      chg.add(id);
+    }
+    // 图片：按文件名匹配 ID 或中文标题
+    let up=0;
+    for(const f of impFiles){
+      const name=f.name.replace(/\.[^.]+$/,'').toLowerCase();
+      const hit=made.find(m=>(m.id.toLowerCase()&&name.includes(m.id.toLowerCase()))||
+                              (m.cn&&name.includes(m.cn.toLowerCase()))||
+                              (m.ru&&name.includes(m.ru.toLowerCase())));
+      if(!hit)continue;
+      $('#i_msg').textContent=`上传图片 ${++up}/${impFiles.length}…`;
+      const img=await shrink(f);
+      const path='imgs/'+hit.id+'/t'+(hit.images.length+1)+'.jpg';
+      await ghPut(path,img.raw,'import '+path);
+      hit.images.push(path);
+    }
+    const add=made.filter(m=>!ov.added.some(a=>a.id===m.id));
+    ov.added=add.concat(ov.added);
+    add.forEach(a=>chg.add(a.id));
+    closeModal();renderTable();
+    msg(`已导入 ${add.length} 个商品${up?'，上传图片 '+up+' 张':''}，记得点「保存并上线」`,'ok');
+  }catch(e){$('#i_msg').textContent='导入失败：'+e.message;btn.disabled=false}
+}
+function catFrom(v){
+  const s=String(v||'').trim().toLowerCase();
+  if(!s)return '';
+  if(CATS[s])return s;
+  for(const k of Object.keys(CATS)){
+    if(s===CATS[k].zh.toLowerCase()||s===String(CATS[k].ru).toLowerCase())return k;
+  }
+  if(/壳|身|外观|body/.test(s))return 'body';
+  if(/灯|light|optic/.test(s))return 'light';
+  if(/轮|胎|wheel|шин|диск/.test(s))return 'wheel';
+  if(/玻璃|glass|стекл/.test(s))return 'glass';
+  if(/底盘|悬|chassis|подвес/.test(s))return 'chassis';
+  if(/油|保养|service|расход/.test(s))return 'service';
+  if(/电|elec|электр/.test(s))return 'elec';
+  return 'acc';
 }
 
 /* 启动 */
