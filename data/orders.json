@@ -1,1 +1,10 @@
-{"meta": {"v": 1, "updated_at": "", "by": ""}, "orders": [], "goods": [], "clients": []}
+{
+ "meta": {
+  "v": 1,
+  "updated_at": "2026-12-10T15:34:11.131Z",
+  "by": ""
+ },
+ "orders": [],
+ "goods": [],
+ "clients": []
+}
