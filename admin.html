@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商品管理 · KitAvto</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--line:#e5e8ed;--txt:#1b1f24;--dim:#7a828e;--acc:#1f9d55;--bad:#d64545;--warn:#d9822b}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+button,input,select{font:inherit;color:inherit}
+.hide{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.top b{font-size:16px}
+.sp{flex:1}
+.btn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer}
+.btn:hover{border-color:#cfd4db}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+.inp{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#fafbfc;font-size:12px;color:var(--dim);position:sticky;top:0}
+tbody tr:hover{background:#fbfcfd}
+td input[type=text],td input[type=number],td select{border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%;background:#fff}
+td.chg input,td.chg select{border-color:var(--warn);background:#fffaf3}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;background:#eef1f5;color:#5b6672}
+.pill.ok{background:#e8f6ee;color:#158044}
+.pill.bad{background:#fdeaea;color:#b33535}
+.img{width:44px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#eee}
+.small{font-size:12px;color:var(--dim)}
+.center{max-width:420px;margin:12vh auto}
+.msg{margin-top:10px;font-size:13px}
+.msg.ok{color:#158044}
+.msg.bad{color:#b33535}
+.stickybar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.wrap{padding:10px}th:nth-child(1),td:nth-child(1){display:none}}
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="login" class="center">
+  <div class="card">
+    <h2 style="margin:0 0 4px">商品管理 · KitAvto</h2>
+    <div class="small" style="margin-bottom:14px">管理员登录后才能改价格和文案</div>
+    <label class="field"><span>管理员密码</span>
+      <input class="inp" id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+    <button class="btn pri" style="width:100%" onclick="doLogin()">登录</button>
+    <div class="msg" id="loginmsg"></div>
+  </div>
+</div>
+
+<!-- 管理 -->
+<div id="app" class="hide">
+  <div class="top">
+    <b>商品管理</b><span class="pill" id="st"></span>
+    <span class="sp"></span>
+    <input class="inp" id="q" placeholder="搜索标题 / ID" style="max-width:220px" oninput="renderTable()">
+    <button class="btn sm" onclick="openCfg()">设置</button>
+    <button class="btn sm" onclick="reload(true)">重新读取</button>
+    <button class="btn pri sm" id="save" onclick="saveAll()">保存并上线</button>
+  </div>
+  <div class="wrap">
+    <div class="card" style="padding:10px 14px;margin-bottom:12px">
+      <span class="small" id="hint">改动会写成 data/overrides.json 提交到仓库，1 分钟后线上生效。原始数据来自 data/products.json（每次发布时更新）。</span>
+    </div>
+    <div class="card" style="padding:0;overflow:auto;max-height:calc(100vh - 230px)">
+      <table>
+        <thead><tr>
+          <th style="width:56px">图片</th><th style="width:140px">ID</th>
+          <th>中文标题</th><th>俄文标题</th><th style="width:110px">分类</th>
+          <th style="width:90px">价格(¥)</th><th style="width:60px">下架</th><th style="width:60px"></th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="stickybar">
+    <span class="pill" id="cnt"></span>
+    <span class="small" id="savemsg"></span>
+    <span class="sp"></span>
+    <button class="btn sm" onclick="exportJSON()">导出 overrides.json</button>
+    <button class="btn pri" onclick="saveAll()">保存并上线</button>
+  </div>
+</div>
+
+<script>
+/* ================= 配置 ================= */
+const PW_HASH='89cbd7feca59af40f44c61bf8f991dd994e30a3e8ef07777e420bc89f8105c62';                 // 管理员密码的 sha256（改密码就换这一行）
+const REPO='Focus47141/kitavto.github.io';
+const BASE='data/products.json';             // 线上全量快照（发布时生成）
+const OVER='data/overrides.json';            // 只存改过的字段，发布不会覆盖
+const CATS={body:'车身/外观',light:'灯具',wheel:'轮毂轮胎',glass:'玻璃',acc:'配饰',chassis:'底盘',elec:'其他/电器',service:'保养油液'};
+const LS='kitavto_admin_v1';
+
+let base=[], ov={items:{}}, chg=new Set(), token='', who='';
+
+/* ================= 工具 ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function sha256(t){const b=new TextEncoder().encode(t);const h=await crypto.subtle.digest('SHA-256',b);
+  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function loadLS(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
+function saveLS(o){localStorage.setItem(LS,JSON.stringify(o))}
+
+/* ================= 登录 ================= */
+async function doLogin(){
+  const v=$('#pw').value.trim(); if(!v){return}
+  const h=await sha256(v);
+  if(h!==PW_HASH){$('#loginmsg').className='msg bad';$('#loginmsg').textContent='密码不对';return}
+  const c=loadLS(); c.auth=1; saveLS(c);
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+  if(c.token){token=c.token; who=c.who||''}
+  await reload();
+}
+
+/* ================= 读取数据 ================= */
+async function fetchJ(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error('HTTP '+r.status); return r.json()}
+async function reload(manual){
+  setSt('读取中…','');
+  const c=loadLS(); if(c.token){token=c.token;who=c.who||''}
+  try{
+    try{base=await fetchJ(BASE)}catch(e){base=await viaAPI(BASE)}
+    try{ov=await fetchJ(OVER)}catch(e){ ov={items:{}} }
+    if(!ov.items)ov.items={};
+    chg.clear(); renderTable(); setSt('已读取 '+base.length+' 个商品','ok'); if(manual)msg('已重新读取','ok');
+  }catch(e){
+    setSt('读取失败','bad'); msg('读取失败：'+e.message+'（本地打开 file:// 时读不到，请用线上地址）','bad');
+  }
+}
+async function viaAPI(path){
+  if(!token)throw new Error('需要 token');
+  const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));
+}
+
+/* ================= 渲染表格 ================= */
+function val(p,o,k){
+  if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];
+  return p[k];
+}
+function renderTable(){
+  const q=$('#q').value.trim().toLowerCase();
+  const rows=base.filter(p=>!q||((p.id||'')+(p.cn||'')+(p.ru||'')).toLowerCase().includes(q));
+  $('#tb').innerHTML=rows.map(p=>{
+    const o=ov.items[p.id]||{};
+    const cn=val(p,o,'cn'),ru=val(p,o,'ru'),cat=val(p,o,'cat'),pr=(o.price!==undefined?o.price:p.price);
+    const hidden=!!o.hidden, isChg=chg.has(p.id);
+    return `<tr data-id="${esc(p.id)}" class="${isChg?'chg':''}">
+      <td><img class="img" src="imgs/${esc(p.img||p.id)}/t1.jpg" onerror="this.style.visibility='hidden'"></td>
+      <td><code style="font-size:11.5px">${esc(p.id)}</code>${Object.keys(o).length?'<div class="pill" style="margin-top:3px">已改</div>':''}</td>
+      <td><input type="text" value="${esc(cn)}" oninput="onEdit('${esc(p.id)}','cn',this.value)"></td>
+      <td><input type="text" value="${esc(ru)}" oninput="onEdit('${esc(p.id)}','ru',this.value)"></td>
+      <td><select onchange="onEdit('${esc(p.id)}','cat',this.value)">
+        ${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${cat===k?'selected':''}>${v}</option>`).join('')}</select></td>
+      <td><input type="number" step="0.01" value="${pr==null?'':pr}" placeholder="面议" oninput="onEdit('${esc(p.id)}','price',this.value)"></td>
+      <td style="text-align:center"><input type="checkbox" ${hidden?'checked':''} onchange="onEdit('${esc(p.id)}','hidden',this.checked)"></td>
+      <td>${Object.keys(o).length?`<button class="btn sm" title="清除这条的覆盖" onclick="clearOne('${esc(p.id)}')">↺</button>`:''}</td>
+    </tr>`;
+  }).join('');
+  $('#cnt').textContent='共 '+base.length+' 个商品，改了 '+chg.size+' 个';
+}
+function onEdit(id,k,v){
+  const p=base.find(x=>x.id===id); if(!p)return;
+  const o=ov.items[id]||{};
+  if(k==='price'){ v=(v===''||v==null)?null:Number(v); if(v===p.price)delete o.price; else o.price=v; }
+  else if(k==='hidden'){ if(v)o.hidden=true; else delete o.hidden }
+  else { if(v===p[k])delete o[k]; else o[k]=v }
+  o.at=new Date().toISOString(); o.by=who||'admin';
+  ov.items[id]=o;
+  if(!Object.keys(o).filter(x=>x!=='at'&&x!=='by').length){delete ov.items[id];chg.delete(id)}
+  else chg.add(id);
+  renderTable();
+}
+function clearOne(id){delete ov.items[id];chg.delete(id);renderTable();msg('已清除 '+id+' 的覆盖（记得保存）','ok')}
+
+/* ================= 保存 ================= */
+function setSt(txt,cls){const e=$('#st');e.textContent=txt;e.className='pill '+(cls||'')}
+function msg(t,cls){const e=$('#savemsg');if(e){e.textContent=t;e.className='small '+(cls||'')}}
+async function saveAll(){
+  if(!token){openCfg();return}
+  $('#save').disabled=true;setSt('保存中…','');
+  try{
+    ov.updated_at=new Date().toISOString(); ov.by=who||'admin';
+    const body=JSON.stringify(ov,null,1);
+    let sha=null;
+    const api='https://api.github.com/repos/'+REPO+'/contents/'+OVER;
+    try{
+      const g=await fetch(api+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+      if(g.ok){sha=(await g.json()).sha}
+    }catch(e){}
+    const put=await fetch(api,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({message:(who||'admin')+' 改商品信息',content:btoa(unescape(encodeURIComponent(body))),sha:sha||undefined})});
+    if(!put.ok){const t=await put.text();throw new Error('HTTP '+put.status+' '+t.slice(0,140))}
+    chg.clear();setSt('已上线','ok');msg('已提交，约 1 分钟后线上生效（Ctrl+F5 强刷）','ok');
+    renderTable();
+  }catch(e){setSt('保存失败','bad');msg('保存失败：'+e.message,'bad')}
+  $('#save').disabled=false;
+}
+
+/* ================= 设置 ================= */
+function openCfg(){
+  const c=loadLS();
+  const t=prompt('GitHub Token（只给 '+REPO+' 的 Contents 读写权限；留空=清除）', c.token||'');
+  if(t===null)return;
+  const w=prompt('你的名字（提交时会写在记录里）', c.who||'');
+  c.token=t.trim(); c.who=(w||'').trim(); saveLS(c); token=c.token; who=c.who;
+  msg(c.token?'Token 已保存到本机浏览器':'已清除 token','ok');
+  if(c.token)reload(true);
+}
+function exportJSON(){
+  const b=new Blob([JSON.stringify(ov,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='overrides.json';a.click();
+}
+
+/* 已登录过就直接进 */
+(function(){
+  const c=loadLS();
+  if(c.auth){$('#login').classList.add('hide');$('#app').classList.remove('hide');token=c.token||'';who=c.who||'';reload()}
+})();
+</script>
+</body>
+</html>
